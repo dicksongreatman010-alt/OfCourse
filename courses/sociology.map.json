@@ -1,0 +1,30 @@
+{"note":"Based on the typical Nigerian sociology curriculum. Course titles, codes and the year of any placement differ between universities, so check your own course handbook. The skills are free online extras to build alongside your lectures.",
+"levels":[
+{"n":"100L","t":"Foundations of the discipline","f":"Learn the vocabulary of sociology, build good study and writing habits and start the digital basics.","c":[
+["Introduction to Sociology I and II","The core ideas: culture, socialisation, institutions and inequality. Keep a glossary you will reuse for years.",["so-lit"]],
+["Service courses: Psychology, Economics or Political Science","Neighbouring subjects teach you to look at one issue from several angles. Notice where the figures on a topic come from.",["so-data"]],
+["GST: Use of English and Communication","Clear writing starts here and carries into every report and application.",["so-write"]],
+["GST: Computing and digital skills","Start the spreadsheet habit now.",["so-excel"]],
+["GST: Nigerian Peoples and Culture; Philosophy and Logic","Useful for fieldwork and for building an argument. Learn the vocabulary people use for community work.",["so-dev"]]]},
+{"n":"200L","t":"Theory and methods begin","f":"Theory and research methods start here. Pick up one data tool now so your project years are easier.","c":[
+["Classical sociological theory","Durkheim, Marx, Weber and the questions they raised. Practise summarising a theorist in 150 words.",["so-write"]],
+["Introduction to social research methods","Questions, sampling and ethics. This is the base for your final-year project.",["so-design"]],
+["Social statistics I","Descriptive statistics and basic tests. Try every example in a spreadsheet as well.",["so-stats","so-excel"]],
+["Social problems and population studies","Poverty, inequality, family and urban life. Find the national data behind each topic.",["so-data"]],
+["Criminology and the sociology of the family","Core topics that lead into justice and welfare work.",["so-justice","so-safe"]],
+["Entrepreneurship and venture creation","Meet people and practise pitching an idea and yourself.",["so-network","so-cv"]]]},
+{"n":"300L","t":"Methods in practice","f":"Move from learning methods to using them. Lean towards an area and plan your placement early.","c":[
+["Contemporary sociological theory","Modern debates on gender, power and globalisation. Link each theory to a real Nigerian example.",["so-lit"]],
+["Research methods II and social statistics II","Questionnaires, interviews and software analysis. Practise on real data, not only textbook examples.",["so-kobo","so-jamovi"]],
+["Qualitative methods and fieldwork","Interviews, focus groups and observation. Code a few transcripts yourself.",["so-qual"]],
+["Industrial and organisational sociology","Work, organisations and labour relations, which are the base of HR careers.",["so-hr"]],
+["Sociology of development, social policy and planning","How programmes and policies are designed and judged. Learn how projects are evaluated.",["so-me","so-policy"]],
+["Criminology, deviance and the sociology of law","Crime patterns, the justice system and victims' rights.",["so-justice"]],
+["Industrial attachment or field placement","Some departments place it here, others later or not at all. Choose a placement that fits your target field.",["so-intern"]]]},
+{"n":"400L","t":"Specialise and finish your project","f":"Specialise, finish your project well and start applying.","c":[
+["Final-year research project","Literature, data collection, analysis and a clear write-up. Treat it as your best portfolio piece.",["so-lit","so-design","so-write"]],
+["Seminar and advanced research methods","Practise presenting findings simply to people outside your field.",["so-vis","so-media"]],
+["Social policy, planning and development","Link evidence to decisions. Practise writing a short brief.",["so-policy"]],
+["Electives: population, urban or political sociology","Choose the option that matches your target field.",["so-me"]],
+["After the degree","NYSC, CVs, job boards and postgraduate applications.",["so-cv","so-grad","so-intern"]]]}
+]}

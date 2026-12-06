@@ -1,0 +1,41 @@
+/* Premium layer: sits on top of theme.css. Surfaces, depth, glass and tactile feedback. */
+:root{--hl:rgba(255,255,255,.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--hl:rgba(255,255,255,.05)}}
+:root[data-theme='dark']{--hl:rgba(255,255,255,.05)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(52rem 28rem at 90% -8%,color-mix(in srgb,var(--teal) 13%,transparent),transparent 65%),radial-gradient(36rem 22rem at -8% 30%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 65%)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.big,.pc,.ocs b,.meta,.fm{font-variant-numeric:tabular-nums}
+.hero .lbl,#app>.lbl{display:inline-flex;align-items:center;gap:9px}
+.hero .lbl::before,#app>.lbl::before{content:'';width:18px;height:2px;border-radius:2px;background:var(--accent)}
+.panel,.fc,.rk,.xc>div{box-shadow:var(--sh),inset 0 1px 0 var(--hl)}
+.fc{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .25s}
+.fc:hover{border-color:var(--teal);box-shadow:var(--sh),0 22px 40px -22px color-mix(in srgb,var(--teal) 55%,transparent),inset 0 1px 0 var(--hl)}
+.rk.first{box-shadow:var(--sh),0 0 0 4px color-mix(in srgb,var(--teal) 14%,transparent)}
+.hero{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px rgba(6,64,60,.7)}
+.hero::before,.hero::after{content:'';position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.hero::before{width:30rem;height:30rem;right:-9rem;top:-13rem;background:radial-gradient(closest-side,rgba(255,138,61,.3),transparent)}
+.hero::after{width:26rem;height:26rem;left:-9rem;bottom:-14rem;background:radial-gradient(closest-side,rgba(76,194,179,.28),transparent)}
+.hero .panel{--ink:#fff;--muted:#A8CBC5;--line:rgba(255,255,255,.22);--accent:#FF8A3D;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 40px -20px rgba(0,0,0,.5)}
+.btn{transition:filter .15s,background .15s,transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 94%,#fff),var(--accent))}
+.ck{transition:transform .15s,background .2s,border-color .2s}
+.ck:hover{border-color:var(--teal)}
+.ck:active{transform:scale(.88)}
+button.chip{transition:border-color .15s,background .15s}
+button.chip:hover{border-color:var(--teal)}
+.opt{border-radius:16px;transition:transform .15s,border-color .15s,background .15s,box-shadow .2s}
+.opt:hover{transform:translateY(-1px);box-shadow:var(--sh)}
+.bar{height:7px}
+.bar>i{background:linear-gradient(90deg,var(--teal),color-mix(in srgb,var(--teal) 60%,#fff));box-shadow:0 0 12px -2px color-mix(in srgb,var(--teal) 70%,transparent)}
+.oc-in:focus,.oc-inp:focus,.cvf input:focus,.cvf textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 18%,transparent)}
+@media (max-width:719px){
+.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:0;border:1px solid var(--line);border-radius:26px;box-shadow:0 18px 40px -14px rgba(8,40,36,.45);overflow:hidden}
+.tabs a{margin:5px 3px;min-height:50px;border-radius:20px;padding:7px 0 6px;transition:background .2s,color .2s}
+.tabs a[aria-current='page']{background:var(--tealsoft)}
+.tabs a[aria-current='page']::before{display:none}
+main{padding-bottom:120px!important}
+#oc-t,#oc-at{bottom:98px!important}
+}
+@media print{body::before,body::after{display:none}}

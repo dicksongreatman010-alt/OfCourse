@@ -1,0 +1,201 @@
+(function(){
+'use strict';
+/* OfCourse accounts: Supabase email-code sign-in and cloud sync of local progress. */
+var SB_URL='https://qjxxdlmvudvnjvfxwndr.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqeHhkbG12dWR2bmp2Znh3bmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MDA2MzksImV4cCI6MjExMTk3NjYzOX0.dYr6r3uNy6ngefFucKXCVvaaBlz78I5N6r6gImu8RwQ';
+var LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+var AK='biochem-catalyst-v1',GK='ofcourse-gamify-v1',XK='ofcourse-extras-v1',MK='ofcourse-sync-v1';
+var WATCH={};WATCH[AK]=1;WATCH[GK]=1;WATCH[XK]=1;
+var rawSet=Storage.prototype.setItem,applying=false;
+var sb=null,user=null,libFail=false,pushT=null,pushing=false,lastPull=0,status='';
+var ui={open:false,step:'email',email:'',msg:'',err:'',busy:false,cool:0},coolT=null,lastFocus=null;
+
+/* ---------- storage helpers ---------- */
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,v){applying=true;try{if(v===null||v===undefined)localStorage.removeItem(k);else rawSet.call(localStorage,k,JSON.stringify(v))}catch(e){}applying=false}
+function meta(){var m=rd(MK);return m&&typeof m==='object'?{uid:m.uid||null,at:m.at||0,dirty:!!m.dirty}:{uid:null,at:0,dirty:false}}
+function setMeta(m){wr(MK,m)}
+function snapshot(){return{v:1,base:rd(AK),gamify:rd(GK),extras:rd(XK)}}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+
+Storage.prototype.setItem=function(k,v){
+  var old=null;
+  try{old=this.getItem(k)}catch(e){}
+  rawSet.call(this,k,v);
+  if(this===window.localStorage&&WATCH[k]&&!applying&&old!==v){var m=meta();m.dirty=true;setMeta(m);schedule()}
+};
+
+/* ---------- merge (union, never loses work) ---------- */
+function uniq(a){var s={},o=[];a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x)}});return o}
+function mergeSnap(a,b){
+  a=a||{};b=b||{};
+  var ab=a.base||{},bb=b.base||{},ag=a.gamify||{},bg=b.gamify||{},ae=a.extras||{},be=b.extras||{};
+  var done=Object.assign({},bb.done||{},ab.done||{});
+  var base={done:done,target:ab.target||bb.target||null,quiz:ab.quiz||bb.quiz||null};
+  var days=uniq((ag.days||[]).concat(bg.days||[])).sort();
+  var all=(ag.comp||[]).concat(bg.comp||[]).sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});
+  var seen={},comp=[];all.forEach(function(c){if(!seen[c.id]){seen[c.id]=1;comp.push(c)}});
+  var got=Object.assign({},bg.got||{},ag.got||{});
+  var gamify={days:days,comp:comp,goal:Math.max(ag.goal||1,bg.goal||1),name:ag.name||bg.name||'',got:got,known:Object.keys(done)};
+  var extras={proj:Object.assign({},be.proj||{},ae.proj||{})};
+  return{v:1,base:base,gamify:gamify,extras:extras};
+}
+function applySnap(s){
+  wr(AK,s.base);wr(GK,s.gamify);wr(XK,s.extras);
+}
+function clearLocal(){wr(AK,null);wr(GK,null);wr(XK,null)}
+
+/* ---------- sync ---------- */
+function stamp(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function setStatus(s){status=s;var e=document.getElementById('oc-st');if(e)e.textContent=s;header()}
+function schedule(){if(!user)return;clearTimeout(pushT);pushT=setTimeout(function(){push()},1500)}
+async function push(){
+  if(!sb||!user)return false;
+  if(pushing){schedule();return false}
+  pushing=true;setStatus('Saving…');
+  var snap=snapshot(),r;
+  try{r=await sb.from('user_state').upsert({user_id:user.id,state:snap,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('updated_at').single()}catch(e){r={error:e}}
+  pushing=false;
+  if(r.error||!r.data){setStatus('Offline. Changes will sync when you reconnect.');return false}
+  var m=meta();m.uid=user.id;m.at=Date.parse(r.data.updated_at);m.dirty=!same(snapshot(),snap);setMeta(m);
+  if(m.dirty)schedule();
+  setStatus('Saved at '+stamp());
+  return true;
+}
+async function pull(){
+  if(!sb||!user)return;
+  lastPull=Date.now();setStatus('Syncing…');
+  var r;
+  try{r=await sb.from('user_state').select('state,updated_at').eq('user_id',user.id).maybeSingle()}catch(e){r={error:e}}
+  if(r.error){setStatus('Could not sync. Will retry when you are back online.');return}
+  var m=meta(),local=snapshot(),remote=r.data?r.data.state:null,rat=r.data?Date.parse(r.data.updated_at):0,next,reload=false;
+  if(m.uid&&m.uid!==user.id){clearLocal();local=snapshot();m={uid:null,at:0,dirty:false};reload=true}
+  if(!remote){next=local}
+  else if(m.uid!==user.id){next=mergeSnap(local,remote)}
+  else if(!m.dirty&&rat>m.at){next=remote}
+  else if(m.dirty&&rat>m.at){next=mergeSnap(local,remote)}
+  else{next=local}
+  if(!same(next,local)){applySnap(next);reload=true}
+  var needPush=!remote||!same(next,remote);
+  if(needPush){await push()}
+  else{var mm=meta();mm.uid=user.id;mm.at=rat;mm.dirty=false;setMeta(mm);setStatus('Synced at '+stamp())}
+  if(reload){try{sessionStorage.setItem('oc-msg','Signed in. Your progress is synced.')}catch(e){}location.reload()}
+}
+
+/* ---------- auth ---------- */
+function mapErr(e){
+  var t=(e&&(e.message||e.error_description))||'Something went wrong.';
+  if(/rate limit|too many|over_email/i.test(t+(e&&e.code||'')))return 'Too many emails sent. Wait a few minutes and try again.';
+  if(/expired|invalid/i.test(t))return 'That code is wrong or has expired. Check the latest email, or request a new code.';
+  if(/network|fetch/i.test(t))return 'No connection. Check your data and try again.';
+  return t;
+}
+async function sendCode(email){
+  ui.busy=true;ui.err='';mrender();
+  var r;
+  try{r=await sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}})}catch(e){r={error:e}}
+  ui.busy=false;
+  if(r.error){ui.err=mapErr(r.error);mrender();return}
+  ui.email=email;ui.step='code';ui.msg='We sent a code to '+email+'. It can take a minute. Check spam too.';ui.cool=30;
+  clearInterval(coolT);coolT=setInterval(function(){ui.cool--;if(ui.cool<=0){clearInterval(coolT)}if(ui.open&&!user&&ui.step==='code')mrender(true)},1000);
+  mrender();
+}
+async function verify(code){
+  ui.busy=true;ui.err='';mrender();
+  var r;
+  try{r=await sb.auth.verifyOtp({email:ui.email,token:code,type:'email'})}catch(e){r={error:e}}
+  ui.busy=false;
+  if(r.error){ui.err=mapErr(r.error);mrender();return}
+  ui.step='email';ui.msg='';ui.err='';
+}
+
+/* ---------- UI ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){
+  var t=document.getElementById('oc-at');
+  if(!t){t=document.createElement('div');t.id='oc-at';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.textContent=m;t.className='show';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className=''},4200);
+}
+function header(){
+  var b=document.getElementById('oc-ab');if(!b)return;
+  if(user){var ini=(user.email||'?').charAt(0).toUpperCase();b.className='oc-av';b.innerHTML=esc(ini)+'<i class="oc-dot'+(/Saving|Syncing/.test(status)?' w':/Offline|Could not/.test(status)?' x':'')+'"></i>';b.setAttribute('aria-label','Account: '+(user.email||'')+'. '+(status||'Signed in'))}
+  else{b.className='btn sm';b.textContent='Sign in';b.setAttribute('aria-label','Sign in to save your progress')}
+}
+function card(title,body){
+  return '<div class="oc-card"><div class="oc-h"><h3 id="oc-mt">'+title+'</h3><button class="oc-x" data-oa="close" aria-label="Close">&times;</button></div>'+body+'</div>';
+}
+function mhtml(){
+  if(!sb&&!libFail)return card('Sign in','<p class="mut">Loading…</p>');
+  if(libFail||!sb)return card('Sign-in unavailable','<p class="mut">We could not reach the sign-in service. Your progress is still saved on this device.</p><div class="row" style="margin-top:14px"><button class="btn sm" data-oa="close">Close</button></div>');
+  if(user)return card('Your account','<p>Signed in as <b>'+esc(user.email||'')+'</b></p><p class="mut" id="oc-st" style="margin:6px 0 14px">'+esc(status||'Synced')+'</p><p class="mut" style="font-size:.88rem;margin-bottom:14px">Your skills, streaks, badges and projects are saved to your account and follow you to other devices.</p><div class="row"><button class="btn sm pri" data-oa="sync">Sync now</button><button class="btn sm" data-oa="out">Sign out</button></div>');
+  var err=ui.err?'<p class="oc-err" role="alert">'+esc(ui.err)+'</p>':'';
+  if(ui.step==='code')return card('Enter your code','<form data-f="code" novalidate><p class="mut" style="margin-bottom:12px">'+esc(ui.msg)+'</p><label class="lbl" for="oc-code">Code from your email</label><input id="oc-code" class="oc-in" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required placeholder="123456">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Checking…':'Verify and sign in')+'</button></div><div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-oa="resend"'+(ui.cool>0||ui.busy?' disabled':'')+'>'+(ui.cool>0?'Resend in '+ui.cool+'s':'Resend code')+'</button><button class="btn sm" type="button" data-oa="back">Change email</button></div></form>');
+  return card('Save your progress','<form data-f="email" novalidate><p class="mut" style="margin-bottom:12px">Sign in to keep your skills, streaks and projects on every device. You can keep using OfCourse without an account.</p><label class="lbl" for="oc-email">Email</label><input id="oc-email" class="oc-in" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="'+esc(ui.email)+'">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending…':'Email me a code')+'</button></div><p class="mut" style="font-size:.8rem;margin-top:12px">We store your email and your progress, and nothing else. No password needed.</p></form>');
+}
+function modal(){
+  var m=document.getElementById('oc-m');
+  if(!m){m=document.createElement('div');m.id='oc-m';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','oc-mt');m.hidden=true;document.body.appendChild(m);
+    m.addEventListener('click',function(e){if(e.target===m){closeM();return}var t=e.target.closest('[data-oa]');if(t)act(t.dataset.oa)});
+    m.addEventListener('submit',function(e){e.preventDefault();var f=e.target.getAttribute('data-f');
+      if(f==='email'){var v=(document.getElementById('oc-email').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ui.err='Enter a valid email address.';mrender();return}sendCode(v)}
+      else if(f==='code'){var c=(document.getElementById('oc-code').value||'').replace(/\D/g,'');if(c.length<6){ui.err='Enter the code from the email.';mrender();return}verify(c)}});
+    m.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
+  }
+  return m;
+}
+function mrender(keepFocus){
+  if(!ui.open)return;
+  var m=modal(),act=document.activeElement,id=act&&m.contains(act)?act.id:'',val=act&&act.value;
+  m.innerHTML=mhtml();
+  if(keepFocus&&id){var e=document.getElementById(id);if(e){e.focus();if(val!==undefined&&e.tagName==='INPUT')e.value=val}}
+  else{var f=m.querySelector('input,button.btn.pri,button');if(f)f.focus()}
+}
+function openM(){lastFocus=document.activeElement;ui.open=true;ui.err='';var m=modal();m.hidden=false;mrender()}
+function closeM(){ui.open=false;var m=document.getElementById('oc-m');if(m)m.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function act(a){
+  if(a==='close')closeM();
+  else if(a==='back'){ui.step='email';ui.err='';mrender()}
+  else if(a==='resend'){if(ui.cool<=0&&ui.email)sendCode(ui.email)}
+  else if(a==='sync'){pull()}
+  else if(a==='out'){sb.auth.signOut().then(function(){closeM();toast('Signed out. Your progress stays on this device.')})}
+}
+
+function mountHeader(){
+  var bar=document.querySelector('.top-in');if(!bar||document.getElementById('oc-ab'))return;
+  var b=document.createElement('button');b.id='oc-ab';b.type='button';bar.appendChild(b);
+  b.addEventListener('click',openM);header();
+}
+function css(){
+  var s=document.createElement('style');
+  s.textContent='#oc-m{position:fixed;inset:0;z-index:60;background:rgba(5,12,11,.55);display:flex;align-items:center;justify-content:center;padding:16px}#oc-m[hidden]{display:none}'+
+  '.oc-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}'+
+  '.oc-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.oc-x{background:none;border:0;color:var(--muted);font-size:1.8rem;line-height:1;cursor:pointer;min-width:40px;min-height:40px}'+
+  '.oc-in{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 1rem var(--body)}.oc-in:focus-visible{outline:3px solid var(--teal);outline-offset:1px}'+
+  '.oc-err{color:var(--accent);font-size:.9rem;margin-top:10px}.btn[disabled]{opacity:.6;cursor:default}'+
+  '.oc-av{position:relative;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--teal);background:var(--tealsoft);color:var(--teal);font:700 1rem var(--display);cursor:pointer;padding:0}'+
+  '.oc-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#2e9e6b;border:2px solid var(--bg)}.oc-dot.w{background:#d9a21b}.oc-dot.x{background:#c2410c}'+
+  '#oc-at{position:fixed;left:50%;bottom:78px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font:600 .9rem var(--body);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;max-width:90vw;text-align:center}#oc-at.show{opacity:1;transform:translate(-50%,0)}';
+  document.head.appendChild(s);
+}
+
+/* ---------- boot ---------- */
+window.__ocMerge=mergeSnap;
+css();mountHeader();
+try{var pm=sessionStorage.getItem('oc-msg');if(pm){sessionStorage.removeItem('oc-msg');toast(pm)}}catch(e){}
+window.addEventListener('online',function(){if(user)pull()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&user&&Date.now()-lastPull>30000)pull()});
+var sc=document.createElement('script');sc.src=LIB;
+sc.onload=function(){
+  try{
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sb.auth.onAuthStateChange(function(ev,session){
+      var was=user;user=session?session.user:null;header();
+      if(user&&(!was||was.id!==user.id)){setTimeout(function(){closeM();pull()},0)}
+      else if(!user&&ui.open)mrender();
+    });
+    mrender();
+  }catch(e){libFail=true;header();mrender()}
+};
+sc.onerror=function(){libFail=true;mrender()};
+document.head.appendChild(sc);
+})();

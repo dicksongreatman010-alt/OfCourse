@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OfCourse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: single-column app shell, sticky header, bottom tabs on phones. Motif: a reaction energy profile; orange is the catalysed path, and every finished skill lowers it. */
+:root{--bg:#F2F6F4;--surface:#fff;--ink:#0F1F1D;--muted:#52645F;--line:#D5E0DC;--teal:#0B6B63;--tealsoft:#DDEFEB;--accent:#C2410C;--on-accent:#fff;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1413;--surface:#121E1C;--ink:#E6F0ED;--muted:#9DB3AD;--line:#24352F;--teal:#4FC3B5;--tealsoft:#15302C;--accent:#FF8A3D;--on-accent:#1A0E05;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1413;--surface:#121E1C;--ink:#E6F0ED;--muted:#9DB3AD;--line:#24352F;--teal:#4FC3B5;--tealsoft:#15302C;--accent:#FF8A3D;--on-accent:#1A0E05;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font:800 1.2rem var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:auto}
+.dnav{display:none;gap:2px}
+.dnav a{padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.dnav a:hover{color:var(--ink)}
+.dnav a[aria-current="page"]{color:var(--teal);background:var(--tealsoft);font-weight:600}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:.7rem;color:var(--muted);text-decoration:none;min-height:54px}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current="page"]{color:var(--teal);font-weight:600}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+@media (min-width:720px){.dnav{display:flex}.tabs{display:none}main{padding-bottom:56px!important}}
+</style>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#home" aria-label="OfCourse home">
+    <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 19C12 19 14 3 20 3S28 15 38 15" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><path d="M2 19C12 19 13 11 20 11S28 15 38 15" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
+    OfCourse
+  </a>
+  <nav class="dnav" id="dnav" aria-label="Main"></nav>
+</div></header>
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+
+<style>
+main{max-width:960px;margin:0 auto;padding:22px 16px 100px;outline:none}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,7.4vw,3.4rem);font-weight:800}
+h2{font-size:1.55rem;font-weight:700;margin-bottom:14px}
+h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--teal)}
+.lbl{font:500 .72rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:56ch;margin-top:14px}
+.mut{color:var(--muted)}
+.sec{margin-top:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 .95rem var(--body);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.88rem}
+.btn[aria-pressed="true"]{background:var(--tealsoft);border-color:var(--teal);color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chip{display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:.86rem;color:var(--ink);cursor:default}
+button.chip{cursor:pointer;min-height:38px;font-family:var(--body)}
+button.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:3px}
+</style>
+<main id="app" tabindex="-1"><noscript>This app needs JavaScript to run.</noscript></main>
+
+<style>
+.hero{display:grid;gap:26px;align-items:center;padding-top:8px}
+@media (min-width:800px){.hero{grid-template-columns:1.05fr 1fr;gap:40px}}
+.eg{display:block;width:100%;height:auto}
+.eg .ax{stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 5;fill:none}
+.eg .base{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6;opacity:.75}
+.eg .cat{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.eg .ea{stroke:var(--accent);stroke-width:1.6}
+.eg text{fill:var(--muted);font:500 12px var(--mono)}
+.eg .eat{fill:var(--accent);font-weight:500}
+.eg.mini .base{stroke-width:7}.eg.mini .cat{stroke-width:11}.eg.mini .ax{stroke-width:4}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg i{display:inline-block;width:22px;height:0;border-top:2px dashed var(--muted)}
+.lg i.o{border-top:4px solid var(--accent);border-radius:2px}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px}
+.steps{display:grid;gap:12px;padding:0;margin:0;list-style:none;counter-reset:s}
+@media (min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:10px}
+.steps li::before{content:"Step " counter(s);font:500 .72rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.steps b{display:block;font:700 1.05rem var(--display);margin-bottom:2px}
+.steps span{font-size:.92rem;color:var(--muted)}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.fc{display:flex;flex-direction:column;gap:8px;padding:14px 16px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.fc:hover{border-color:var(--teal)}
+.fc .eg{width:92px;margin-bottom:2px}
+.fc p{font-size:.92rem;color:var(--muted)}
+.fm{display:flex;justify-content:space-between;font:500 .72rem var(--mono);letter-spacing:.04em;color:var(--muted);margin-top:auto;padding-top:6px;text-transform:uppercase}
+.fc .bar{margin-top:2px}
+.sks{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);background:transparent;color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0;margin-top:1px}
+.ck[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+.sk details{min-width:0}
+.sk summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding-right:26px;position:relative}
+.sk summary::-webkit-details-marker{display:none}
+.sk summary::after{content:"";position:absolute;right:6px;top:7px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.sk details[open] summary::after{transform:rotate(-135deg);top:11px}
+.st{font-weight:600}
+.sk.done .st{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.meta{font:500 .72rem var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.sb{display:grid;gap:8px;padding:10px 0 4px;font-size:.95rem;max-width:68ch}
+.res{margin:0;padding-left:18px;display:grid;gap:3px}
+.res span{color:var(--muted)}
+.two{display:grid;gap:28px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.dot{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.dot li{padding-left:18px;position:relative}
+.dot li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.path{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.path li{display:grid;grid-template-columns:116px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.path li:last-child{border-bottom:1px solid var(--line)}
+.note{border-left:4px solid var(--teal);background:var(--tealsoft);padding:14px 16px;border-radius:0 10px 10px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;font-size:.9rem;text-decoration:none}
+.big{font:800 clamp(2.4rem,10vw,3.6rem) var(--display);letter-spacing:-.03em;line-height:1}
+.fhead{display:grid;gap:22px;align-items:end}
+@media (min-width:800px){.fhead{grid-template-columns:1.1fr 1fr;gap:40px}}
+.opt{display:flex;width:100%;text-align:left;gap:12px;align-items:center;min-height:54px;padding:12px 16px;margin-top:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;font:500 1rem var(--body);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--tealsoft)}
+.qh{font-size:clamp(1.5rem,5.5vw,2.1rem);margin:12px 0 8px}
+.res-top{display:grid;gap:10px;margin-top:12px}
+.rk{display:grid;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.rk.first{border-color:var(--teal);border-width:2px}
+.rk .bar{height:8px}
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);max-width:70ch}
+</style>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data ---------- */
+var SKILLS=[
+{id:"excel",cat:"Digital",title:"Spreadsheets for lab data",hrs:6,why:"Labs, factories and hospitals record results in spreadsheets. Clean tables, formulas and charts are expected from your first week.",first:"Rebuild the results table from one of your practical reports with formulas and a chart.",res:[{t:"Excel Easy",u:"https://www.excel-easy.com",n:"Free step-by-step tutorials."}]},
+{id:"stats",cat:"Digital",title:"Biostatistics essentials",hrs:10,why:"Reading a paper, validating an assay or comparing two batches all depend on picking the right test and knowing what a p-value says.",first:"Watch StatQuest on p-values, then rerun a t-test on your own practical data in JASP.",res:[{t:"StatQuest on YouTube",u:"https://www.youtube.com/@statquest",n:"Clear, short statistics videos."},{t:"JASP",u:"https://jasp-stats.org",n:"Free point-and-click statistics software."},{t:"Khan Academy statistics",u:"https://www.khanacademy.org/math/statistics-probability"}]},
+{id:"python",cat:"Digital",title:"Python for science",hrs:20,why:"The most common language in bioinformatics, drug discovery and data work, and the fastest route to remote jobs.",first:"Finish the first two chapters of Python for Everybody, then solve three Rosalind problems.",res:[{t:"Python for Everybody",u:"https://www.py4e.com",n:"Free course and book."},{t:"Kaggle Learn: Python",u:"https://www.kaggle.com/learn/python"},{t:"Rosalind",u:"https://rosalind.info",n:"Bioinformatics puzzles you solve in code."}]},
+{id:"r",cat:"Digital",title:"R for data analysis",hrs:15,why:"Standard in biostatistics and academic labs. A good second language after Python, or a first one if you lean towards statistics.",first:"Install R and RStudio, then work through the first chapters of R for Data Science using a dataset from your course.",res:[{t:"R for Data Science",u:"https://r4ds.hadley.nz",n:"Free online book."}]},
+{id:"bioinfo",cat:"Digital",title:"Biological databases and BLAST",hrs:6,why:"Searching sequences, proteins and structures is daily work in molecular biology, research and drug discovery, and it needs only a browser.",first:"Take one enzyme from your notes, find it in UniProt, BLAST its sequence and compare two species.",res:[{t:"NCBI BLAST",u:"https://blast.ncbi.nlm.nih.gov"},{t:"UniProt",u:"https://www.uniprot.org"},{t:"EMBL-EBI online training",u:"https://www.ebi.ac.uk/training/online",n:"Free courses."}]},
+{id:"galaxy",cat:"Digital",title:"No-code analysis with Galaxy",hrs:8,why:"Run real genomics pipelines in the browser before you can code. A quick way to build portfolio work.",first:"Follow the Introduction to Galaxy tutorial and save your finished workflow.",res:[{t:"Galaxy Training Network",u:"https://training.galaxyproject.org",n:"Free tutorials."}]},
+{id:"structure",cat:"Digital",title:"Protein structure visualisation",hrs:5,why:"Seeing an active site makes mechanisms and drug binding click, and structure figures are expected in theses and papers.",first:"Open lysozyme from the PDB in ChimeraX and make a labelled image of its active site.",res:[{t:"RCSB Protein Data Bank",u:"https://www.rcsb.org"},{t:"UCSF ChimeraX",u:"https://www.cgl.ucsf.edu/chimerax/",n:"Free for academic use."}]},
+{id:"sql",cat:"Digital",title:"SQL basics",hrs:6,why:"Lab information systems, clinical records and large biological databases are queried with SQL. It is quick to learn and valued in data roles.",first:"Complete the SQLBolt lessons, then query a small sample dataset of your own.",res:[{t:"SQLBolt",u:"https://sqlbolt.com"}]},
+{id:"cheminfo",cat:"Digital",title:"Compound databases and docking basics",hrs:10,why:"Drug discovery teams screen compounds on computers before anything reaches a bench. The first steps use free tools.",first:"Pick a known drug in ChEMBL, look up its target and activity data, then follow an AutoDock Vina tutorial to dock it.",res:[{t:"ChEMBL",u:"https://www.ebi.ac.uk/chembl"},{t:"PubChem",u:"https://pubchem.ncbi.nlm.nih.gov"},{t:"Open Targets Platform",u:"https://platform.opentargets.org"}]},
+{id:"plasmid",cat:"Digital",title:"Molecular cloning design",hrs:8,why:"Designing primers, plasmids and CRISPR guides on screen is the planning step behind most biotech experiments.",first:"Open a standard plasmid in SnapGene Viewer, mark its features and design a primer pair for one gene.",res:[{t:"SnapGene Viewer",u:"https://www.snapgene.com/snapgene-viewer",n:"Free."},{t:"Benchling",u:"https://www.benchling.com",n:"Free for academic users."},{t:"CRISPOR",u:"https://crispor.tefor.net",n:"CRISPR guide design."}]},
+{id:"lit",cat:"Knowledge",title:"Literature search and referencing",hrs:3,why:"Every project, application and thesis starts with finding and managing the right papers.",first:"Search PubMed for your project topic, save ten papers in Zotero and write one line on each.",res:[{t:"PubMed",u:"https://pubmed.ncbi.nlm.nih.gov"},{t:"Zotero",u:"https://www.zotero.org",n:"Free reference manager."}]},
+{id:"sciwrite",cat:"Knowledge",title:"Scientific and medical writing",hrs:10,why:"Reports, SOPs, grant applications and regulatory documents are all writing. Clear writers move up faster in every field and can freelance.",first:"Rewrite one paper's abstract in 150 plain words, then rewrite the introduction of your last lab report.",res:[{t:"AuthorAID",u:"https://www.authoraid.info",n:"Free guides and mentoring for researchers in developing countries."}]},
+{id:"datavis",cat:"Digital",title:"Data visualisation",hrs:5,why:"A clear figure shows a result at a glance, in a paper, a presentation or a quality report.",first:"Redraw one figure from a paper with proper labels, units and error bars.",res:[{t:"Kaggle Learn: Data Visualization",u:"https://www.kaggle.com/learn/data-visualization"}]},
+{id:"present",cat:"Career",title:"Posters and presentations",hrs:4,why:"Seminars, conferences and job interviews all reward people who can present results simply.",first:"Present your final-year project in five slides to a friend from outside your course.",res:[{t:"Better Posters",u:"https://betterposters.blogspot.com",n:"Practical poster design advice."}]},
+{id:"glp",cat:"Lab & quality",title:"Good Laboratory Practice and record keeping",hrs:5,why:"Industry and regulators check that work is traceable, so notebooks, labels and calibration records matter from day one.",first:"Keep a dated, signed notebook for every practical and write each step so someone else could repeat it.",res:[{t:"OECD",u:"https://www.oecd.org",n:"Search for the OECD principles of good laboratory practice."},{t:"WHO",u:"https://www.who.int",n:"Search for the WHO/TDR GLP handbook."}]},
+{id:"gmpqc",cat:"Lab & quality",title:"GMP and quality control basics",hrs:6,why:"Pharma, food and drinks companies hire many graduates into QC. Knowing GMP vocabulary, SOPs and deviations sets you apart.",first:"Read a sample SOP and list its parts: purpose, scope, procedure and records.",res:[{t:"NAFDAC",u:"https://www.nafdac.gov.ng",n:"Guidelines for manufacturers and registration."},{t:"WHO",u:"https://www.who.int",n:"Search for WHO GMP training modules."}]},
+{id:"biosafety",cat:"Lab & quality",title:"Lab safety and biosafety",hrs:3,why:"Employers ask about safety in interviews, and some check it before letting you near a bench.",first:"Write a one-page risk assessment for a practical you have done: hazards, controls and waste.",res:[{t:"WHO Laboratory Biosafety Manual",u:"https://www.who.int",n:"Search the title on who.int."}]},
+{id:"virtuallab",cat:"Lab & quality",title:"Virtual lab practice",hrs:6,why:"If your department has limited equipment, simulations still build technique and show initiative.",first:"Complete one PCR or gel electrophoresis simulation and write the protocol in your own words.",res:[{t:"LabXchange",u:"https://www.labxchange.org"},{t:"Learn.Genetics (Utah)",u:"https://learn.genetics.utah.edu"},{t:"HHMI BioInteractive",u:"https://www.biointeractive.org"}]},
+{id:"assay",cat:"Lab & quality",title:"Core assay and instrument methods",hrs:12,why:"Spectrophotometry, ELISA, PCR, chromatography and electrophoresis turn up in nearly every field. Know how each works and what can go wrong.",first:"For each method, write what it measures, one common error and one control you would include.",res:[{t:"HHMI BioInteractive",u:"https://www.biointeractive.org"},{t:"Khan Academy biology",u:"https://www.khanacademy.org/science/biology"}]},
+{id:"clinchem",cat:"Knowledge",title:"Clinical chemistry basics",hrs:10,why:"Liver, kidney, glucose and lipid tests are the core of chemical pathology. The job is knowing reference ranges and what shifts them.",first:"Pick five common blood tests and note what each means clinically and what can cause a false result.",res:[{t:"Lab Tests Online",u:"https://labtestsonline.org"}]},
+{id:"foodchem",cat:"Knowledge",title:"Food analysis and nutrition biochemistry",hrs:8,why:"Proximate analysis, vitamins, additives and shelf life are the everyday questions in food and drink labs.",first:"Learn the proximate analysis steps (moisture, ash, protein, fat, fibre) and work through one example.",res:[{t:"FAO",u:"https://www.fao.org",n:"Search the nutrition section for training material."}]},
+{id:"regs",cat:"Knowledge",title:"Nigerian regulators and licences",hrs:4,why:"NAFDAC, SON, NESREA and MLSCN decide who may make, test and sign off products and results. Knowing which applies to your target saves wrong turns.",first:"For your target field, write down which regulator applies and what registration a first job might ask for.",res:[{t:"NAFDAC",u:"https://www.nafdac.gov.ng"},{t:"Standards Organisation of Nigeria",u:"https://son.gov.ng"},{t:"NESREA",u:"https://www.nesrea.gov.ng"},{t:"Medical Laboratory Science Council of Nigeria",u:"https://www.mlscn.gov.ng"}]},
+{id:"intern",cat:"Career",title:"Make the most of SIWES",hrs:4,why:"SIWES is the main structured route into a real workplace. Placement quality varies a lot, so choose with your target field in mind.",first:"List five organisations in your target field, find a contact at each and email a short request before placement season.",res:[{t:"Industrial Training Fund (SIWES)",u:"https://itf.gov.ng"}]},
+{id:"cv",cat:"Career",title:"Science CV, LinkedIn and job boards",hrs:3,why:"Recruiters skim. A one-page CV that lists methods, software and projects gets read.",first:"Draft a one-page CV with Methods, Software and Projects sections, then mirror it on LinkedIn.",res:[{t:"Jobberman",u:"https://www.jobberman.com"},{t:"MyJobMag",u:"https://www.myjobmag.com"},{t:"LinkedIn",u:"https://www.linkedin.com"}]},
+{id:"network",cat:"Career",title:"Talk to working biochemists",hrs:5,why:"Real jobs differ from course descriptions. Three short conversations tell you more than a month of reading.",first:"Ask lecturers, alumni and SIWES supervisors for 15 minutes each, with three prepared questions.",res:[{t:"Your department's alumni group",n:"Ask your course representative or head of department how to reach them."}]},
+{id:"grad",cat:"Career",title:"Postgraduate and scholarship planning",hrs:6,why:"Many fields reward an MSc, and research careers need one. Scholarship deadlines can fall a year or more before you start.",first:"Make a table of five programmes with deadline, grade requirement and documents needed.",res:[{t:"Chevening",u:"https://www.chevening.org"},{t:"Commonwealth Scholarships",u:"https://cscuk.fcdo.gov.uk"},{t:"DAAD",u:"https://www.daad.de"},{t:"Mastercard Foundation",u:"https://mastercardfdn.org"}]}
+];
+
+var FIELDS=[
+{id:"clinical",name:"Clinical and diagnostic biochemistry",tag:"Test, interpret and help doctors decide.",
+ does:["Run and validate blood, urine and other body-fluid tests","Check quality control results and flag faulty analyser runs","Discuss unusual results with clinicians"],
+ day:"You start with quality control on the analysers, then work through the morning's samples. A doctor calls about an unexpected potassium result, so you check for a haemolysed sample before anything is reported.",
+ roles:["Chemical pathology lab analyst","Diagnostic lab assistant","Hospital research assistant"],
+ where:["Teaching and general hospitals","Private diagnostic labs and chains","Research institutes such as NIMR"],
+ core:["clinchem","assay","glp","biosafety","excel","regs"],help:["stats","virtuallab","intern","sciwrite","grad"],
+ path:[["In school","Learn enzymology and chemical pathology well, and keep a one-page note on each common test."],["SIWES","Ask for a hospital or diagnostic lab and learn how results are verified before release."],["After graduation","Confirm with MLSCN what your degree qualifies you for, then apply for analyst or research-assistant roles while you decide on further study."]],
+ real:"Licensing is the big gate. Registration as a medical laboratory scientist is tied to particular degree routes, so check what yours allows before planning around hospital bench roles. Research and analyst roles stay open."},
+{id:"pharma",name:"Pharma and drug discovery",tag:"Find, test and make medicines.",
+ does:["Test how compounds act on enzymes and cells","Support formulation, stability and analytical work","Screen compounds on computers before lab tests"],
+ day:"You prepare enzyme assay plates, run them on the plate reader and plot dose-response curves. After lunch you compare your curves with last week's batch and record anything odd in the lab notebook.",
+ roles:["QC analyst","Research associate","Formulation or analytical assistant","Regulatory affairs assistant"],
+ where:["Local manufacturers such as Fidson, May & Baker and Emzor","NIPRD in Abuja","Universities and research groups","Distributor and multinational offices"],
+ core:["assay","gmpqc","glp","stats","cheminfo","excel"],help:["bioinfo","structure","python","regs","sciwrite","grad"],
+ path:[["In school","Master enzyme kinetics and inhibition. They sit behind most drug assays."],["SIWES","Target a manufacturer's QC or R&D lab, or a research institute such as NIPRD."],["After graduation","Start in QC or production support, then move toward R&D or an MSc in pharmacology or medicinal chemistry."]],
+ real:"Most entry roles are in quality control rather than discovery. Real discovery work usually needs postgraduate study, but computational skills let you start practising now."},
+{id:"biotech",name:"Biotech and molecular biology",tag:"Read, edit and engineer DNA.",
+ does:["Extract DNA and RNA, run PCR and cloning","Develop diagnostic tests and assays","Support genomics and gene-expression projects"],
+ day:"You set up PCR reactions from yesterday's extractions and load a gel. While it runs, you design primers for next week's gene and log everything in the lab notebook.",
+ roles:["Research assistant","Molecular lab technician","Genomics lab analyst","Assay development assistant"],
+ where:["Genomics centres such as ACEGID at Redeemer's University","NIMR, IITA Ibadan and agricultural research institutes","NABDA","University research groups"],
+ core:["assay","plasmid","bioinfo","glp","biosafety","lit"],help:["galaxy","python","stats","virtuallab","sciwrite","grad"],
+ path:[["In school","Ask a lecturer if you can join their project for final-year work, and keep a methods log."],["SIWES","Apply to research centres and university labs that do molecular work."],["After graduation","Take a research assistant role, then build toward an MSc or PhD at home or abroad."]],
+ real:"Most roles sit in a few research centres and are competitive, with funding that comes and goes. Visible project experience and a strong reference count for more than grades alone."},
+{id:"bioinf",name:"Bioinformatics and data",tag:"Turn biological data into answers.",
+ does:["Analyse sequencing and protein data with code","Build pipelines others can rerun","Visualise and explain results to lab teams"],
+ day:"You pull a sequencing dataset, run quality checks and align the reads. Then you plot the variants you found and write a short note so the wet-lab team knows which to validate.",
+ roles:["Bioinformatics assistant or analyst","Research data analyst","Genomics data technician","Remote freelance data analyst"],
+ where:["Genomics and infectious-disease centres","NCDC and public-health labs","Universities","Remote roles with international teams"],
+ core:["python","bioinfo","stats","galaxy","sql","datavis"],help:["r","structure","cheminfo","lit","sciwrite","cv"],
+ path:[["In school","Start Python now and finish one small project a month, posted publicly with a clear write-up."],["SIWES","Look for labs that generate sequence data and offer to help with the analysis."],["After graduation","Apply for analyst and research-assistant roles, plus remote internships with international teams."]],
+ real:"This is the most laptop-friendly path, so a portfolio counts for more than a certificate. The catch is that few courses teach it, so you will be learning alongside your degree."},
+{id:"food",name:"Food, agriculture and nutrition",tag:"Make food and drink safe and consistent.",
+ does:["Test raw materials and finished products","Help develop and improve recipes and processes","Check shelf life, additives and nutrition claims"],
+ day:"You run moisture and protein tests on the day's batch, compare the results with the specification and approve or hold the lot. Later you help the R&D team trial a new fortified recipe.",
+ roles:["QC analyst","Product development assistant","Nutrition research assistant","Brewing lab analyst"],
+ where:["Food and beverage manufacturers","Breweries and soft-drink bottlers","FIIRO in Oshodi","IITA and agricultural research institutes"],
+ core:["foodchem","assay","gmpqc","glp","regs","excel"],help:["stats","biosafety","intern","present","grad"],
+ path:[["In school","Take food chemistry and nutrition electives and learn proximate analysis."],["SIWES","Target a manufacturer's QC lab, a brewery or FIIRO."],["After graduation","Apply to graduate and trainee programmes at food and beverage firms, then consider an MSc in food science."]],
+ real:"Large manufacturers hire steadily for QC, and the work is stable. Moving into R&D usually needs a postgraduate degree or standout project experience."},
+{id:"qa",name:"Quality, regulatory and standards",tag:"Make sure products and results can be trusted.",
+ does:["Write and audit SOPs and batch records","Prepare registration documents for regulators","Investigate deviations and out-of-spec results"],
+ day:"You review a batch record, spot a missing signature and trace it back to a calibration check. Then you update an SOP and assemble documents for a product registration.",
+ roles:["QA or QC officer","Regulatory affairs assistant","Documentation officer","Compliance trainee"],
+ where:["Pharma, food and cosmetics companies","NAFDAC and SON","NESREA for environmental compliance","Consultancies and testing labs"],
+ core:["gmpqc","glp","regs","sciwrite","excel","biosafety"],help:["stats","assay","present","cv","network"],
+ path:[["In school","Learn how SOPs, batch records and deviations work, and write an SOP for a practical you do."],["SIWES","Ask for a QA or QC unit and shadow a documentation officer."],["After graduation","Apply for QC or QA trainee roles, then add regulatory affairs knowledge."]],
+ real:"Often the easiest way into industry, and a route to senior roles later. It is detail-heavy work that suits careful, organised people more than anyone who wants a new experiment every week."},
+{id:"research",name:"Academia and research",tag:"Ask new questions and train the next group.",
+ does:["Design experiments and analyse results","Write papers, grants and theses","Supervise students and teach"],
+ day:"You review your students' gels, then write the methods section of a manuscript. In the afternoon you teach a practical and plan the next experiment with your supervisor.",
+ roles:["Graduate assistant","Research assistant","MSc or PhD student","Lecturer (after postgraduate study)"],
+ where:["Nigerian universities and research institutes","International PhD programmes","Research centres and fellowships"],
+ core:["lit","stats","sciwrite","assay","grad","present"],help:["python","r","datavis","network","plasmid"],
+ path:[["In school","Aim for strong grades, get to know supervisors early and join a research project."],["SIWES","Choose a research institute or university lab over a purely routine placement."],["After graduation","Apply for graduate assistant posts and MSc or PhD scholarships, with deadlines mapped a year ahead."]],
+ real:"A strong class of degree, a supervisor who backs you and funding all matter. Start early on research experience and scholarship applications, because deadlines fall long before you graduate."},
+{id:"comms",name:"Science writing and communication",tag:"Explain science so people can use it.",
+ does:["Write health and science articles","Draft medical, regulatory or marketing copy","Make explainers, videos and posts"],
+ day:"You read a new study, interview its lead author and turn it into a 700-word piece for a general audience. Then you edit a client's product leaflet for accuracy.",
+ roles:["Science writer or journalist","Medical writing assistant","Content specialist for health or biotech firms","Communications officer"],
+ where:["Outlets such as The Conversation Africa and SciDev.Net","Health NGOs","Pharma and biotech marketing teams","Freelance, often remote"],
+ core:["sciwrite","lit","datavis","present","cv","network"],help:["stats","regs","bioinfo"],
+ path:[["In school","Write one short piece a month about your coursework for a campus or student platform."],["SIWES","Ask a media outlet, NGO or health organisation whether they take science interns."],["After graduation","Pitch articles, build a clips page and apply for communications roles in health and biotech."]],
+ real:"Income is uneven at first, and strong published pieces matter more than a certificate. It pairs well with another job, and the writing skills help in every other field."}
+];
+
+var AB={c:"clinical",p:"pharma",b:"biotech",i:"bioinf",f:"food",q:"qa",r:"research",w:"comms"};
+var Q=[
+{q:"Which task could you happily do for hours?",o:[["Run samples and interpret the results","c2 q1 f1"],["Design an experiment to answer a new question","r2 b2"],["Look for patterns in a big dataset","i3 r1"],["Explain a hard idea so anyone can follow it","w3"],["Check that a product meets its standard","q3 f1 p1"],["Hunt for molecules that could become medicines","p3 i1"]]},
+{q:"Where would you like to spend most of your working day?",o:[["In a hospital or diagnostic lab","c3"],["On a production site or factory lab","f2 q2 p1"],["At a university or research institute","r3 b1"],["Anywhere with a laptop and internet","i3 w2"],["Split between a lab and an office","p1 b1 q1 f1"]]},
+{q:"How do you feel about coding?",o:[["Keen to learn it properly","i3 p1"],["Spreadsheets and basic stats are enough","c1 q1 f1 r1"],["I prefer hands-on work with samples","b2 c1 f1"],["I would rather write and explain","w3"]]},
+{q:"Which topic did you enjoy most in your courses?",o:[["Enzymes and metabolism","c2 f1 p1"],["Molecular biology and genetics","b3 r1"],["Protein structure and drug action","p3 i1"],["Nutrition and food chemistry","f3"],["Instrumental and analytical methods","q2 c1 f1"],["Biostatistics and bioinformatics","i3"]]},
+{q:"What matters most in a first job?",o:[["A stable employer with a clear ladder","q2 f1 p1 c1"],["A chance to publish and study further","r3 b1"],["Flexible or remote work","i2 w2"],["Making products that reach many people","p2 f2 q1"],["Helping patients directly","c3 p1"]]},
+{q:"How do you feel about detailed, repeatable work?",o:[["Happy when accuracy is what counts","q2 c2 f1"],["I get restless without variety","w1 r1 i1"],["I enjoy it when it leads to a puzzle to solve","r1 b1 i1"]]},
+{q:"Which headline would you most like to be part of?",o:[["Faster test catches malaria earlier","c2 b2"],["Local company launches safer fortified food","f3 q1"],["Nigerian team maps a new virus variant","i2 b2"],["Compound shows promise against sickle cell disease","p3 r1"],["The new vaccine, explained simply","w3"]]},
+{q:"What do you plan to do after graduation?",o:[["Go straight into an MSc or PhD","r3 b1 p1"],["Work first, then decide","q2 f1 c1"],["Build skills online and look for remote work","i2 w2"],["Join a company's graduate programme","p1 f2 q2"]]}
+];
+
+/* ---------- state ---------- */
+var KEY="biochem-catalyst-v1",S={done:{},target:null,quiz:null};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")S={done:p.done||{},target:p.target||null,quiz:p.quiz||null}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var QZ={i:0,a:[],active:false},FILTER={cat:"All",quick:false},CONFIRM=false;
+
+var sMap={},fMap={};SKILLS.forEach(function(s){sMap[s.id]=s});FIELDS.forEach(function(f){fMap[f.id]=f});
+var app=document.getElementById("app");
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- helpers ---------- */
+function ready(f){var t=0,d=0;f.core.forEach(function(id){t+=2;if(S.done[id])d+=2});f.help.forEach(function(id){t+=1;if(S.done[id])d+=1});return d/t}
+function pct(r){return Math.round(r*100)}
+function nextSkill(f){var all=f.core.concat(f.help);for(var i=0;i<all.length;i++){if(!S.done[all[i]])return all[i]}return null}
+function doneCount(){return SKILLS.filter(function(s){return S.done[s.id]}).length}
+function curve(r){r=Math.max(0,Math.min(1,r));var py=30+88*r;return "M16 150 C100 150 138 "+py+" 200 "+py+" C262 "+py+" 300 122 384 122"}
+var BASE="M16 150 C100 150 138 30 200 30 C262 30 300 122 384 122";
+function eg(r,mini,id){
+  var py=30+88*Math.max(0,Math.min(1,r));
+  if(mini)return '<svg class="eg mini" viewBox="0 0 400 190" aria-hidden="true"><path class="base" d="'+BASE+'"/><path class="cat" d="'+curve(r)+'"/></svg>';
+  return '<svg class="eg" viewBox="0 0 400 200" role="img" aria-label="Energy profile. The barrier to your first job drops as your readiness rises. Readiness is '+pct(r)+' percent.">'+
+    '<path class="ax" d="M16 150 H200"/><path class="base" d="'+BASE+'"/><path class="cat"'+(id?' id="'+id+'"':'')+' d="'+curve(r)+'"/>'+
+    '<g id="ea-g"><path class="ea" d="M200 150 V'+py+'"/><path class="ea" d="M195 '+(py+5)+' L200 '+py+' L205 '+(py+5)+'"/><text class="eat" x="209" y="'+((150+py)/2+4)+'">Ea</text></g>'+
+    '<text x="16" y="176">You now</text><text x="384" y="176" text-anchor="end">Working biochemist</text><text x="16" y="16">Barrier</text></svg>';
+}
+var LEGEND='<div class="lg"><span><i></i>Without skills</span><span><i class="o"></i>With your skills</span></div>';
+var CHECK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function skillRow(id){
+  var s=sMap[id],d=!!S.done[id];
+  var res=s.res.map(function(r){var n=r.n?' <span>'+r.n+'</span>':'';return r.u?'<li><a href="'+r.u+'" target="_blank" rel="noopener noreferrer">'+r.t+' ↗</a>'+n+'</li>':'<li>'+r.t+n+'</li>'}).join('');
+  return '<li class="sk'+(d?' done':'')+'"><button class="ck" data-skill="'+id+'" aria-pressed="'+d+'" aria-label="'+(d?'Mark as not done: ':'Mark as done: ')+s.title+'">'+(d?CHECK:'')+'</button>'+
+  '<details data-id="'+id+'"><summary><span class="st">'+s.title+'</span><span class="meta">About '+s.hrs+' h · '+s.cat+'</span></summary><div class="sb"><p>'+s.why+'</p><p><b>First step.</b> '+s.first+'</p><ul class="res">'+res+'</ul></div></details></li>';
+}
+function skillList(ids){return '<ul class="sks">'+ids.map(skillRow).join('')+'</ul>'}
+function fieldCard(f){
+  var r=ready(f);
+  return '<a class="fc" href="#field-'+f.id+'">'+eg(r,true)+'<h3>'+f.name+'</h3><p>'+f.tag+'</p><div class="bar" aria-hidden="true"><i style="width:'+pct(r)+'%"></i></div><div class="fm"><span>'+f.core.length+' core skills</span><span>'+pct(r)+'% ready</span></div></a>';
+}
+function foot(){return '<p class="foot">Starter content written for Nigerian biochemistry undergraduates. Employers, licensing rules and links change, so confirm details with the organisation or regulator before you act on them. Your progress is saved in this browser only.</p>'}
+
+/* ---------- views ---------- */
+function vHome(){
+  var tf=S.target&&fMap[S.target],cont="";
+  if(tf){var ns=nextSkill(tf);cont='<section class="sec"><div class="panel"><span class="lbl">Your target</span><h3 style="margin:4px 0 8px">'+tf.name+'</h3><div class="bar" aria-hidden="true"><i style="width:'+pct(ready(tf))+'%"></i></div><p class="mut" style="margin:8px 0 12px">'+pct(ready(tf))+'% ready.'+(ns?' Next skill: '+sMap[ns].title+'.':' You have finished every skill for this field.')+'</p><a class="btn pri sm" href="#plan">Open my plan</a></div></section>'}
+  else if(S.quiz){var top=topFields(S.quiz.scores)[0];cont='<section class="sec"><div class="panel"><span class="lbl">Your quiz result</span><h3 style="margin:4px 0 12px">Strongest match: '+top.name+'</h3><div class="row"><a class="btn pri sm" href="#field-'+top.id+'">See this field</a><a class="btn sm" href="#quiz">All results</a></div></div></section>'}
+  var quick=["lit","cv","structure","regs","biosafety","glp"];
+  return '<section class="hero"><div><span class="lbl">For Nigerian biochemistry students</span><h1 style="margin-top:12px">Lower the barrier to your first biochemistry job.</h1><p class="lead">See what biochemists actually do in eight fields, find the one that suits you, and start the skills you can learn online this week.</p><div class="row" style="margin-top:22px"><a class="btn pri" href="#quiz">Find my field</a><a class="btn" href="#fields">Browse fields</a></div></div>'+
+  '<div><div class="panel" style="padding:14px 14px 12px">'+eg(.7,false,"hero-cat")+LEGEND+'<p class="mut" style="margin-top:10px;font-size:.85rem">Illustration. In a reaction, a catalyst lowers the energy needed to get started. Each skill you finish does the same for your career.</p></div></div></section>'+cont+
+  '<section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Explore</b><span>Read what each field involves day to day.</span></li><li><b>Match</b><span>Answer eight quick questions to see where you fit.</span></li><li><b>Follow a roadmap</b><span>Get the skills in order, each with free resources.</span></li><li><b>Track it</b><span>Tick off skills and watch your readiness rise.</span></li></ol></section>'+
+  '<section class="sec"><h2>Start this week</h2><p class="mut" style="margin:-6px 0 12px">Short skills you can begin today with a phone or laptop.</p>'+skillList(quick)+'</section>'+
+  '<section class="sec"><h2>Eight fields</h2><div class="fgrid">'+FIELDS.map(fieldCard).join('')+'</div></section>'+foot();
+}
+function vFields(){
+  return '<span class="lbl">Fields</span><h1 style="margin:10px 0 0">Where biochemists work</h1><p class="lead">Pick a field to see the work, the entry roles, the employers and a skills roadmap.</p><div class="fgrid" style="margin-top:24px">'+FIELDS.map(fieldCard).join('')+'</div>'+foot();
+}
+function vField(id){
+  var f=fMap[id];if(!f)return vFields();
+  var r=ready(f),isT=S.target===f.id;
+  return '<a class="back" href="#fields">← All fields</a><section class="fhead"><div><span class="lbl">Field guide</span><h1 style="margin:10px 0 0">'+f.name+'</h1><p class="lead">'+f.tag+'</p><div class="row" style="margin-top:20px"><button class="btn pri" data-target="'+f.id+'" aria-pressed="'+isT+'">'+(isT?'This is my target':'Set as my target')+'</button></div></div>'+
+  '<div class="panel" style="padding:14px 14px 12px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="lbl">Readiness</span><span class="big" style="font-size:2rem">'+pct(r)+'%</span></div>'+eg(r,false)+LEGEND+'</div></section>'+
+  '<section class="sec two"><div><h2>What you actually do</h2><ul class="dot">'+f.does.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><h2>A day in the work</h2><p>'+f.day+'</p></div></section>'+
+  '<section class="sec two"><div><h2>Entry roles</h2><ul class="chips">'+f.roles.map(function(x){return '<li class="chip">'+x+'</li>'}).join('')+'</ul></div><div><h2>Where to look in Nigeria</h2><ul class="dot">'+f.where.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></section>'+
+  '<section class="sec"><h2>Your roadmap</h2><h3 style="margin:0 0 6px">Start here</h3><p class="mut" style="margin-bottom:8px">Core skills for this field.</p>'+skillList(f.core)+'<h3 style="margin:26px 0 6px">Then add</h3><p class="mut" style="margin-bottom:8px">Skills that set you apart.</p>'+skillList(f.help)+'</section>'+
+  '<section class="sec"><h2>Pathway</h2><ol class="path">'+f.path.map(function(p){return '<li><span class="lbl" style="padding-top:3px">'+p[0]+'</span><span>'+p[1]+'</span></li>'}).join('')+'</ol></section>'+
+  '<section class="sec"><h2>Reality check</h2><div class="note">'+f.real+'</div></section>'+foot();
+}
+function topFields(sc){return FIELDS.slice().sort(function(a,b){return sc[b.id]-sc[a.id]})}
+function score(a){var t={};FIELDS.forEach(function(f){t[f.id]=0});a.forEach(function(ai,qi){Q[qi].o[ai][1].split(" ").forEach(function(tok){t[AB[tok.charAt(0)]]+=+tok.slice(1)})});return t}
+function vQuiz(){
+  if(S.quiz&&!QZ.active){
+    var sc=S.quiz.scores,order=topFields(sc),max=sc[order[0].id]||1;
+    return '<span class="lbl">Your result</span><h1 style="margin:10px 0 0">Fields that fit you</h1><p class="lead">A starting point, not a verdict. Read the top three before you decide.</p><div class="res-top">'+
+    order.slice(0,3).map(function(f,i){return '<div class="rk'+(i===0?' first':'')+'"><span class="lbl">'+(i===0?'Strongest match':'Also worth a look')+'</span><h3>'+f.name+'</h3><p class="mut">'+f.tag+'</p><div class="bar" aria-hidden="true"><i style="width:'+Math.round(sc[f.id]/max*100)+'%"></i></div><div class="row" style="margin-top:4px"><a class="btn pri sm" href="#field-'+f.id+'">Open field guide</a><button class="btn sm" data-target="'+f.id+'" aria-pressed="'+(S.target===f.id)+'">'+(S.target===f.id?'This is my target':'Set as target')+'</button></div></div>'}).join('')+
+    '</div><div class="row" style="margin-top:20px"><button class="btn" data-act="retake">Retake the quiz</button></div>'+foot();
+  }
+  QZ.active=true;
+  var q=Q[QZ.i],n=Q.length;
+  return '<span class="lbl">Question '+(QZ.i+1)+' of '+n+'</span><div class="bar" style="margin-top:10px" aria-hidden="true"><i style="width:'+Math.round(QZ.i/n*100)+'%"></i></div><h1 class="qh">'+q.q+'</h1><div>'+
+  q.o.map(function(o,i){return '<button class="opt" data-ans="'+i+'" aria-pressed="'+(QZ.a[QZ.i]===i)+'">'+o[0]+'</button>'}).join('')+'</div>'+
+  '<div class="row" style="margin-top:18px">'+(QZ.i>0?'<button class="btn sm" data-act="prev">Back</button>':'')+(S.quiz?'<button class="btn sm" data-act="cancel">Cancel</button>':'')+'</div>';
+}
+function vSkills(){
+  var cats=["All","Digital","Lab & quality","Knowledge","Career"];
+  var list=SKILLS.filter(function(s){return (FILTER.cat==="All"||s.cat===FILTER.cat)&&(!FILTER.quick||s.hrs<=6)});
+  return '<span class="lbl">Skills library</span><h1 style="margin:10px 0 0">Skills you can start now</h1><p class="lead">All free or free to start, and all learnable online. '+doneCount()+' of '+SKILLS.length+' done.</p>'+
+  '<ul class="chips" style="margin-top:20px" aria-label="Filter by type">'+cats.map(function(c){return '<li><button class="chip" data-act="cat" data-v="'+c+'" aria-pressed="'+(FILTER.cat===c)+'">'+c+'</button></li>'}).join('')+'<li><button class="chip" data-act="quick" aria-pressed="'+FILTER.quick+'">Under 6 hours</button></li></ul>'+
+  '<div style="margin-top:18px">'+(list.length?skillList(list.map(function(s){return s.id})):'<p class="mut">No skills match these filters.</p>')+'</div>'+foot();
+}
+function vPlan(){
+  var f=S.target&&fMap[S.target];
+  if(!f){return '<span class="lbl">My plan</span><h1 style="margin:10px 0 0">Choose a target field</h1><p class="lead">Your plan tracks the skills for one field at a time. Pick a field below, or take the quiz first.</p><div class="row" style="margin-top:18px"><a class="btn pri" href="#quiz">Find my field</a></div><div class="fgrid" style="margin-top:26px">'+FIELDS.map(function(x){return '<div class="fc"><h3>'+x.name+'</h3><p>'+x.tag+'</p><div class="row" style="margin-top:4px"><button class="btn sm pri" data-target="'+x.id+'" aria-pressed="false">Set as target</button><a class="btn sm" href="#field-'+x.id+'">Read</a></div></div>'}).join('')+'</div>'+foot()}
+  var r=ready(f),ns=nextSkill(f);
+  return '<span class="lbl">My plan</span><h1 style="margin:10px 0 0">'+f.name+'</h1><section class="fhead" style="margin-top:20px"><div class="panel"><span class="lbl">Readiness</span><div class="big" style="margin:6px 0 10px">'+pct(r)+'%</div><div class="bar" aria-hidden="true"><i style="width:'+pct(r)+'%"></i></div>'+
+  '<p style="margin-top:12px">'+(ns?'<b>Next up:</b> '+sMap[ns].title+' (about '+sMap[ns].hrs+' h).':'<b>Every skill for this field is done.</b> Talk to someone working in it, and start applying.')+'</p><p class="mut" style="margin-top:6px">'+doneCount()+' of '+SKILLS.length+' skills done across the whole library.</p></div>'+
+  '<div class="panel" style="padding:14px 14px 12px">'+eg(r,false)+LEGEND+'</div></section>'+
+  '<section class="sec"><h2>Start here</h2>'+skillList(f.core)+'<h2 style="margin-top:32px">Then add</h2>'+skillList(f.help)+'</section>'+
+  '<section class="sec row"><a class="btn sm" href="#field-'+f.id+'">Field guide</a><button class="btn sm" data-target="'+f.id+'" aria-pressed="false">Change target</button>'+(CONFIRM?'<button class="btn sm" data-act="reset2">Tap again to erase all progress</button><button class="btn sm" data-act="cancelreset">Keep it</button>':'<button class="btn sm" data-act="reset">Reset progress</button>')+'</section>'+foot();
+}
+
+/* ---------- router ---------- */
+var NAV=[["home","Home",'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],["fields","Fields",'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],["quiz","Quiz",'<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],["skills","Skills",'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'],["plan","My plan",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>']];
+document.getElementById("dnav").innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" data-r="'+n[0]+'">'+n[1]+'</a>'}).join('');
+document.getElementById("tabs").innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" data-r="'+n[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg>'+n[1]+'</a>'}).join('');
+
+function current(){var h=(location.hash||"").slice(1)||"home";return h}
+function draw(){
+  var h=current(),base=h.indexOf("field-")===0?"fields":h,html;
+  if(h.indexOf("field-")===0)html=vField(h.slice(6));
+  else if(h==="fields")html=vFields();
+  else if(h==="quiz")html=vQuiz();
+  else if(h==="skills")html=vSkills();
+  else if(h==="plan")html=vPlan();
+  else {html=vHome();base="home"}
+  app.innerHTML=html;
+  document.querySelectorAll("[data-r]").forEach(function(a){if(a.dataset.r===base)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  var t=h.indexOf("field-")===0&&fMap[h.slice(6)]?fMap[h.slice(6)].name:({quiz:"Find my field",skills:"Skills",plan:"My plan",fields:"Fields"})[h];
+  document.title=t?t+" · OfCourse":"OfCourse";
+}
+function render(keep){
+  var open=Array.prototype.map.call(app.querySelectorAll("details[open]"),function(d){return d.dataset.id}),y=window.scrollY;
+  draw();
+  open.forEach(function(id){var d=app.querySelector('details[data-id="'+id+'"]');if(d)d.open=true});
+  if(keep)window.scrollTo(0,y);
+}
+function onRoute(){
+  if(current()!=="quiz")QZ.active=false;
+  draw();window.scrollTo(0,0);
+  if(current()==="home"&&!reduce)tween();
+}
+function tween(){
+  var el=document.getElementById("hero-cat"),eaG=document.getElementById("ea-g");if(!el)return;
+  var t0=null,to=.7;
+  function step(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/1100),e=1-Math.pow(1-k,3),r=to*e;
+    if(!document.body.contains(el))return;
+    el.setAttribute("d",curve(r));
+    var py=30+88*r;if(eaG){var ls=eaG.querySelectorAll("path");ls[0].setAttribute("d","M200 150 V"+py);ls[1].setAttribute("d","M195 "+(py+5)+" L200 "+py+" L205 "+(py+5));var tx=eaG.querySelector("text");tx.setAttribute("y",(150+py)/2+4)}
+    if(k<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+
+/* ---------- events ---------- */
+app.addEventListener("click",function(e){
+  var t=e.target.closest("[data-skill],[data-target],[data-ans],[data-act]");if(!t)return;
+  if(t.dataset.skill){var id=t.dataset.skill;if(S.done[id])delete S.done[id];else S.done[id]=1;save();render(true);return}
+  if(t.dataset.target){var id2=t.dataset.target;S.target=S.target===id2?null:id2;save();render(true);return}
+  if(t.dataset.ans!==undefined){QZ.a[QZ.i]=+t.dataset.ans;if(QZ.i<Q.length-1){QZ.i++}else{S.quiz={scores:score(QZ.a)};QZ.active=false;save()}render();window.scrollTo(0,0);return}
+  var a=t.dataset.act;
+  if(a==="prev"){QZ.i=Math.max(0,QZ.i-1);render()}
+  else if(a==="retake"){QZ={i:0,a:[],active:true};render();window.scrollTo(0,0)}
+  else if(a==="cancel"){QZ.active=false;render();window.scrollTo(0,0)}
+  else if(a==="cat"){FILTER.cat=t.dataset.v;render(true)}
+  else if(a==="quick"){FILTER.quick=!FILTER.quick;render(true)}
+  else if(a==="reset"){CONFIRM=true;render(true)}
+  else if(a==="cancelreset"){CONFIRM=false;render(true)}
+  else if(a==="reset2"){S.done={};CONFIRM=false;save();render(true)}
+});
+window.addEventListener("hashchange",onRoute);
+onRoute();
+})();
+</script>
+</body>
+</html>
