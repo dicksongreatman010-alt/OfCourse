@@ -25,6 +25,11 @@ furtherstudy:[['MSc study plan','Programmes, entry requirements and deadlines tr
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;')}
 function lines(s){return s.split(String.fromCharCode(10)).map(function(x){return x.trim()}).filter(Boolean)}
 function ul(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+if(window.OCCourse&&window.OCCourse.id)fetch('courses/'+window.OCCourse.id+'.extras.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){
+var id=window.OCCourse.id,P=(x&&x.projects)||{};
+Object.keys(P).forEach(function(f){PJ[id+'-'+f]=P[f].map(function(p){return [p[0],p[4]||p[3]||'']})});
+var d=document.getElementById('cv-doc');if(d)d.innerHTML=doc();
+}).catch(function(){});
 function skills(){var d=O.S().done||{},g={'Digital':[],'Lab & quality':[],'Knowledge':[],'Career':[]};O.SKILLS.forEach(function(s){if(d[s.id]&&g[s.cat]&&(s.cat!=='Career'||s.id==='present'||s.id==='pwrite'))g[s.cat].push(s.title)});return g}
 function projects(){var p={};try{p=(JSON.parse(localStorage.getItem(EK)||'{}')||{}).proj||{}}catch(e){}var out=[];Object.keys(PJ).forEach(function(f){PJ[f].forEach(function(x,i){if(p[f+i])out.push(x)})});return out}
 function tf(){var a=O.S();return a.target?O.FIELDS.filter(function(f){return f.id===a.target})[0]||null:null}

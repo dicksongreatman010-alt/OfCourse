@@ -31,4 +31,37 @@ m.levels=m.levels.filter(function(l){return l&&l.n&&Array.isArray(l.c)}).map(fun
 if(!m.levels.length)return;
 M=m;new MutationObserver(mount).observe(app,{childList:true});mount();
 }).catch(function(){});
+
+/* ---------- mini projects and interview prep (courses/<id>.extras.json) ---------- */
+var XK='ofcourse-extras-v1',X={proj:{}},E=null;
+try{var xr=JSON.parse(localStorage.getItem(XK)||'null');if(xr&&xr.proj)X.proj=xr.proj}catch(e){}
+function xsv(){try{localStorage.setItem(XK,JSON.stringify(X))}catch(e){}}
+var CKS='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function vF(fid){
+var P=(E.projects||{})[fid]||[],I=(E.interview||{})[fid]||[];
+if(!P.length&&!I.length)return '';
+var p=P.map(function(x,i){var k=C.id+'-'+fid+i,d=!!X.proj[k];return '<li class="sk'+(d?' done':'')+'"><button class="ck" data-cxp="'+esc(k)+'" aria-pressed="'+d+'" aria-label="Toggle done: '+esc(x[0])+'">'+(d?CKS:'')+'</button><details><summary><span class="st">'+esc(x[0])+'</span><span class="meta">About '+esc(x[1])+' h \u00b7 Portfolio piece</span></summary><div class="sb"><p>'+esc(x[2])+'</p><p><b>You will have.</b> '+esc(x[3])+'</p></div></details></li>'}).join('');
+var q=I.map(function(x){return '<li class="sk xq"><details><summary><span class="st">'+esc(x[0])+'</span></summary><div class="sb"><p><b>A strong answer covers.</b> '+esc(x[1])+'</p></div></details></li>'}).join('');
+return (P.length?'<h2>Mini projects</h2><p class="mut" style="margin:-6px 0 8px">Small pieces of work you can finish in a weekend and show to an employer or supervisor.</p><ul class="sks">'+p+'</ul>':'')+(I.length?'<h2 style="margin-top:36px">Interview prep</h2><p class="mut" style="margin:-6px 0 8px">Questions that come up in this field. Practise answering out loud first, then open the hint.</p><ul class="sks">'+q+'</ul>':'');
+}
+function mountF(){
+if(!E)return;
+var h=(location.hash||'#home').slice(1);
+if(h.indexOf('field-')!==0)return;
+var ft=app.querySelector('.foot');
+if(!ft||app.querySelector('#cx-f'))return;
+var html=vF(h.slice(6));if(!html)return;
+var e=document.createElement('section');e.className='sec';e.id='cx-f';e.innerHTML=html;ft.before(e);
+}
+document.addEventListener('click',function(e){
+var t=e.target.closest('[data-cxp]');if(!t)return;
+var k=t.getAttribute('data-cxp'),on=!X.proj[k];
+if(on)X.proj[k]=1;else delete X.proj[k];
+xsv();t.setAttribute('aria-pressed',on);t.innerHTML=on?CKS:'';t.closest('li').classList.toggle('done',on);
+});
+var xs=document.createElement('style');xs.textContent='.xq{grid-template-columns:1fr}';document.head.appendChild(xs);
+fetch('courses/'+C.id+'.extras.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){
+if(!x||typeof x!=='object')return;
+E=x;new MutationObserver(mountF).observe(app,{childList:true});mountF();
+}).catch(function(){});
 })();
