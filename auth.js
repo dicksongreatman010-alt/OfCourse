@@ -1,8 +1,8 @@
 (function(){
 'use strict';
 /* OfCourse accounts: Supabase email-code sign-in and cloud sync of local progress. */
-var SB_URL='https://qjxxdlmvudvnjvfxwndr.supabase.co';
-var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqeHhkbG12dWR2bmp2Znh3bmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MDA2MzksImV4cCI6MjExMTk3NjYzOX0.dYr6r3uNy6ngefFucKXCVvaaBlz78I5N6r6gImu8RwQ';
+var SB_URL='https://oacpyrlihpplfqbqmvxk.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hY3B5cmxpaHBwbGZxYnFtdnhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDQ0NTUsImV4cCI6MjExMzg4MDQ1NX0.AuiZ4yiUUZN4P8FHwHYE1ROWJB4Jh4mHoTyliEPhncg';
 var LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
 var AK='biochem-catalyst-v1',GK='ofcourse-gamify-v1',XK='ofcourse-extras-v1',RK='ofcourse-rank-v1',MK='ofcourse-sync-v1';
 var WATCH={};WATCH[AK]=1;WATCH[GK]=1;WATCH[XK]=1;WATCH[RK]=1;

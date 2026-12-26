@@ -33,4 +33,4 @@ The repo root is the site root. Connect the repo to the Vercel project `ofcourse
 
 ## Backend
 
-Supabase project `qjxxdlmvudvnjvfxwndr`. Tables: `user_state`, `user_prefs`, `course_demand`, all with row-level security. The anon key in `auth.js` and `scope.js` is a public client key by design; never commit a service-role key.
+Supabase project `oacpyrlihpplfqbqmvxk`. Tables: `user_state`, `user_prefs`, `course_demand`, all with row-level security. The anon key in `auth.js` and `scope.js` is a public client key by design; never commit a service-role key.

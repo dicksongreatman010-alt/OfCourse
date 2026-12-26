@@ -3,9 +3,9 @@
 var app=document.getElementById('app');
 if(!app)return;
 var K='ofcourse-course-v1',AK2='ofcourse-anon-v1',MAPPED=window.OC_MAPPED||{biochem:1};
-var SB='https://qjxxdlmvudvnjvfxwndr.supabase.co';
-var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqeHhkbG12dWR2bmp2Znh3bmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MDA2MzksImV4cCI6MjExMTk3NjYzOX0.dYr6r3uNy6ngefFucKXCVvaaBlz78I5N6r6gImu8RwQ';
-var TK='sb-qjxxdlmvudvnjvfxwndr-auth-token';
+var SB='https://oacpyrlihpplfqbqmvxk.supabase.co';
+var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hY3B5cmxpaHBwbGZxYnFtdnhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDQ0NTUsImV4cCI6MjExMzg4MDQ1NX0.AuiZ4yiUUZN4P8FHwHYE1ROWJB4Jh4mHoTyliEPhncg';
+var TK='sb-oacpyrlihpplfqbqmvxk-auth-token';
 var GROUPS=[
 ['Health',[['med','Medicine and Surgery'],['nurs','Nursing'],['pharm','Pharmacy'],['mls','Medical Laboratory Science'],['ph','Public Health']]],
 ['Sciences',[['biochem','Biochemistry'],['physio','Physiology'],['micro','Microbiology'],['chem','Chemistry'],['phys','Physics']]],
