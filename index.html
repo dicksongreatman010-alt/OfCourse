@@ -13,22 +13,28 @@ var hook='window.OC={S:function(){return S},SKILLS:SKILLS,FIELDS:FIELDS,ready:re
 'if(S.quiz&&S.quiz.scores&&FIELDS.some(function(f){return S.quiz.scores[f.id]===undefined}))S.quiz=null;'+
 '})(window.OCCourse);'+find;
 function ok(c){return c&&c.id&&Array.isArray(c.skills)&&c.skills.length&&Array.isArray(c.fields)&&c.fields.length&&Array.isArray(c.quiz)&&c.quiz.length&&c.ab&&typeof c.ab==='object'}
-function build(h,m,c){
+function build(h,m,c,lid){
 function L(u){return '<link rel='+q+'stylesheet'+q+' href='+q+u+q+'>'}
 var tags=L('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap')+L('theme.css')+L('premium.css');
-(c?(c.id==='physio'?['gamify','extras-physio','auth','cv','scope']:['gamify','auth','cv','coursemap','scope']):['gamify','extras','auth','cv','story','scope']).forEach(function(n){tags+='<scr'+'ipt src='+q+n+'.js'+q+'></scr'+'ipt>'});
+(c?(c.id==='physio'?['gamify','extras-physio','auth','cv','scope']:['gamify','auth','cv','coursemap','scope']):(lid==='biochem'?['gamify','extras','auth','cv','story','scope']:['auth','cv','scope'])).forEach(function(n){tags+='<scr'+'ipt src='+q+n+'.js'+q+'></scr'+'ipt>'});
 h=h.replace(find,hook).replace('var quick=[','var quick=(window.OCCourse&&window.OCCourse.quick)||[').replace('var cats=[','var cats=(window.OCCourse&&window.OCCourse.cats)||[');
 if(c&&Array.isArray(c.text))c.text.forEach(function(p){if(p&&p.length===2)h=h.split(p[0]).join(p[1])});
-var head='<scr'+'ipt>window.OC_MAPPED='+J(m)+';'+(c?'window.OCCourse='+J(c)+';':'')+'</scr'+'ipt>';
+var head='<style>html:not([data-ready]) body>*{visibility:hidden}</style><scr'+'ipt>window.OC_MAPPED='+J(m)+';window.OC_LOADED='+J(c?c.id:(lid||'none'))+';'+(c?'window.OCCourse='+J(c)+';':'')+'setTimeout(function(){document.documentElement.setAttribute("data-ready","1")},3000);</scr'+'ipt>';
 h=h.replace('</head>',head+'</head>').replace('</body>',tags+'</body>');
 document.open();document.write(h);document.close();
 }
-var id='';try{id=(JSON.parse(localStorage.getItem('ofcourse-course-v1')||'null')||{}).id||''}catch(e){}
-Promise.all([get('app.html',1),get('courses/index.json').then(function(x){return x&&x.mapped||{biochem:'Biochemistry'}}).catch(function(){return{biochem:'Biochemistry'}})]).then(function(a){
-var h=a[0],m=a[1];m.biochem=m.biochem||'Biochemistry';
+var SB='https://qjxxdlmvudvnjvfxwndr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqeHhkbG12dWR2bmp2Znh3bmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MDA2MzksImV4cCI6MjExMTk3NjYzOX0.dYr6r3uNy6ngefFucKXCVvaaBlz78I5N6r6gImu8RwQ',SK='ofcourse-course-v1';
+function sess(){try{var s=JSON.parse(localStorage.getItem('sb-qjxxdlmvudvnjvfxwndr-auth-token')||'null');if(s&&s.access_token&&s.user&&s.user.id&&s.expires_at*1000>Date.now()+15000)return s}catch(e){}return null}
+/* No saved course on this device: ask the account for it BEFORE drawing anything, so there is no wrong-course flash and no reload. */
+function early(){var s=sess();if(!s)return Promise.resolve('');
+var f=fetch(SB+'/rest/v1/user_prefs?select=course,other,updated_at&user_id=eq.'+s.user.id,{headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}}).then(function(r){return r.ok?r.json():[]}).then(function(a){var x=a&&a[0];if(!x||typeof x.course!=='string'||!x.course)return '';try{var o=JSON.parse(localStorage.getItem(SK)||'{}')||{};o.id=x.course;o.other=x.other||'';o.t=Date.parse(x.updated_at)||0;localStorage.setItem(SK,JSON.stringify(o))}catch(e){}return x.course}).catch(function(){return ''});
+return Promise.race([f,new Promise(function(r){setTimeout(function(){r('')},1500)})])}
+var id='';try{id=(JSON.parse(localStorage.getItem(SK)||'null')||{}).id||''}catch(e){}
+Promise.all([get('app.html',1),get('courses/index.json').then(function(x){return x&&x.mapped||{biochem:'Biochemistry'}}).catch(function(){return{biochem:'Biochemistry'}}),id?Promise.resolve(id):early()]).then(function(a){
+var h=a[0],m=a[1];id=a[2];m.biochem=m.biochem||'Biochemistry';
 if(id&&id!=='biochem'&&m[id]){
-return get('courses/'+id+'.json').then(function(c){if(!ok(c)||c.id!==id)throw 0;build(h,m,c)}).catch(function(){delete m[id];build(h,m,null)});
+return get('courses/'+id+'.json').then(function(c){if(!ok(c)||c.id!==id)throw 0;build(h,m,c,id)}).catch(function(){delete m[id];build(h,m,null,'')});
 }
-build(h,m,null);
+build(h,m,null,id==='biochem'?'biochem':'');
 }).catch(function(){location.replace('app.html')});
 </script></body></html>

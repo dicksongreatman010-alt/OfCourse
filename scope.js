@@ -17,15 +17,16 @@ var NAMES={};GROUPS.forEach(function(g){g[1].forEach(function(c){NAMES[c[0]]=c[1
 var C={id:null,other:'',t:0,d:'',n:[]};
 try{var r=JSON.parse(localStorage.getItem(K)||'null');if(r&&typeof r==='object'){C.id=typeof r.id==='string'?r.id:null;C.other=typeof r.other==='string'?r.other:'';C.t=typeof r.t==='number'?r.t:0;C.d=typeof r.d==='string'?r.d:'';C.n=Array.isArray(r.n)?r.n.filter(function(x){return typeof x==='string'}):[]}}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}}
-function eff(){return C.id||'biochem'}
-function name(){return eff()==='other'?(C.other||'Your course'):(NAMES[eff()]||'Biochemistry')}
+function eff(){return C.id||''}
+function name(){return !C.id?'Choose course':(eff()==='other'?(C.other||'Your course'):(NAMES[eff()]||(typeof MAPPED[eff()]==='string'?MAPPED[eff()]:'Your course')))}
+function mappedNames(){var a=Object.keys(MAPPED).map(function(k){return NAMES[k]||(typeof MAPPED[k]==='string'?MAPPED[k]:k)});return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'a few courses')}
 function mapped(){return !!MAPPED[eff()]}
 function cid(){return eff()==='other'?('other: '+C.other).slice(0,60):eff()}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function route(){return (location.hash||'#home').slice(1)||'home'}
 function gated(h){return h==='fields'||h==='quiz'||h==='skills'||h==='plan'||h==='courses'||h.indexOf('field-')===0}
-function loaded(){return window.OCCourse&&window.OCCourse.id||'biochem'}
-function flag(){var d=document.documentElement;d.setAttribute('data-scope',mapped()?'ok':'wip');d.setAttribute('data-loaded',loaded()==='biochem'?'bio':'other')}
+function loaded(){return window.OC_LOADED||(window.OCCourse&&window.OCCourse.id)||'biochem'}
+function flag(){var d=document.documentElement;d.setAttribute('data-scope',C.id?(mapped()?'ok':'wip'):'none');d.setAttribute('data-loaded',loaded()==='biochem'?'bio':'other')}
 
 /* ---------- backend: demand log and cross-device course sync ---------- */
 function sess(){try{var s=JSON.parse(localStorage.getItem(TK)||'null');if(s&&s.access_token&&s.user&&s.user.id&&s.expires_at*1000>Date.now()+15000)return s}catch(e){}return null}
@@ -60,7 +61,7 @@ return '<button class="fc oc-cc" data-oc-c="'+c[0]+'" aria-pressed="'+on+'"><b c
 }
 function pick(){
 var gs=GROUPS.map(function(g){return '<h3 style="margin:26px 0 10px">'+g[0]+'</h3><div class="fgrid">'+g[1].map(card).join('')+'</div>'}).join('');
-return '<div id="oc-p"><span class="lbl">Your course</span><h1 style="margin:10px 0 0">What do you study?</h1><p class="oc-lead">OfCourse is for every course. Biochemistry is mapped so far, and we are adding the rest one at a time. The courses students pick decide what we map next.</p>'+gs+
+return '<div id="oc-p"><span class="lbl">Your course</span><h1 style="margin:10px 0 0">What do you study?</h1><p class="oc-lead">OfCourse is for every course. Mapped so far: '+mappedNames()+'. We are adding the rest one at a time, and the courses students pick decide what comes next.</p>'+gs+
 '<h3 style="margin:26px 0 10px">Something else</h3><div class="panel"><label class="lbl" for="oc-o">Type your course</label><input id="oc-o" class="oc-inp" maxlength="60" autocomplete="off" placeholder="e.g. Architecture"><button class="btn pri sm" data-oc-other="1">Use this course</button></div></div>';
 }
 function notify(){
@@ -71,7 +72,7 @@ return '<div class="panel" id="oc-nf" style="margin-top:20px"><label class="lbl"
 }
 function wip(){
 var n=esc(name());
-return '<div id="oc-w"><i id="x-c" hidden></i><span class="lbl">'+n+'</span><h1 style="margin:10px 0 0">'+n+' is not mapped yet</h1><p class="oc-lead">Fields, the matching quiz, skills roadmaps and the course map are built for Biochemistry so far. The CV builder works for any course.</p>'+notify()+'<div class="row" style="margin-top:20px"><a class="btn pri" href="#cv">Build my CV</a><a class="btn" href="#pick">Choose another course</a></div></div>';
+return '<div id="oc-w"><i id="x-c" hidden></i><span class="lbl">'+n+'</span><h1 style="margin:10px 0 0">'+n+' is not mapped yet</h1><p class="oc-lead">Fields, the matching quiz, skills roadmaps and the course map exist for '+mappedNames()+' so far. The CV builder works for any course.</p>'+notify()+'<div class="row" style="margin-top:20px"><a class="btn pri" href="#cv">Build my CV</a><a class="btn" href="#pick">Choose another course</a></div></div>';
 }
 function home(){
 var h=app.querySelector('.hero');if(!h)return;
@@ -80,12 +81,11 @@ if(l)l.textContent='For Nigerian university students';
 if(t)t.textContent='Lower the barrier to your first job.';
 if(p)p.textContent='See what graduates actually do, find the field that fits you, and start the skills you can learn online this week.';
 var cs=app.querySelectorAll('#st .xc p');
-if(cs[0]&&/biochemistry students/.test(cs[0].textContent))cs[0].textContent='OfCourse is for Nigerian university students who want to know which jobs exist and how to reach them. Biochemistry is mapped first, with more courses on the way.';
+if(cs[0]&&/biochemistry students/.test(cs[0].textContent))cs[0].textContent='OfCourse is for Nigerian university students who want to know which jobs exist and how to reach them. More courses are being added.';
 if(cs[1])cs[1].textContent=cs[1].textContent.replace('Eight fields,','Eight biochemistry fields,');
 if(app.querySelector('#oc-sc'))return;
 var s=document.createElement('section');s.className='sec';s.id='oc-sc';
-if(!mapped())s.innerHTML='<div class="panel"><span class="lbl">'+esc(name())+'</span><h3 style="margin:4px 0 8px">Not mapped yet</h3><p class="mut" style="margin-bottom:12px">We have mapped Biochemistry first. '+esc(name())+' is not covered yet, but the CV builder works for any course.</p><div class="row"><a class="btn pri sm" href="#fields">Get notified</a><a class="btn sm" href="#cv">Build my CV</a><a class="btn sm" href="#pick">Change course</a></div></div>';
-else if(!C.id)s.innerHTML='<div class="panel"><span class="lbl">Biochemistry is mapped first</span><p class="mut" style="margin:6px 0 12px">Studying something else? Choose your course so the app matches it.</p><a class="btn sm" href="#pick">Choose my course</a></div>';
+if(!mapped())s.innerHTML='<div class="panel"><span class="lbl">'+esc(name())+'</span><h3 style="margin:4px 0 8px">Not mapped yet</h3><p class="mut" style="margin-bottom:12px">We are mapping courses one at a time. '+esc(name())+' is not covered yet, but the CV builder works for any course.</p><div class="row"><a class="btn pri sm" href="#fields">Get notified</a><a class="btn sm" href="#cv">Build my CV</a><a class="btn sm" href="#pick">Change course</a></div></div>';
 else return;
 h.after(s);
 }
@@ -96,7 +96,7 @@ if(want&&i.value!==want&&(i.value===''||i.value==='B.Sc. Biochemistry'||i.value=
 }
 function mount(){
 var h=route();
-if(h==='pick'){if(!app.querySelector('#oc-p')){app.innerHTML=pick();document.title='Choose your course · OfCourse';clearCur()}return}
+if(h==='pick'||(!C.id&&h!=='cv')){if(!app.querySelector('#oc-p')){app.innerHTML=pick();document.title='Choose your course · OfCourse';clearCur()}return}
 if(!mapped()&&gated(h)){if(!app.querySelector('#oc-w')){app.innerHTML=wip();document.title=name()+' · OfCourse'}return}
 if(h==='cv'){cvfix();return}
 if(h==='home')home();
@@ -119,8 +119,8 @@ if(t.hasAttribute('data-oc-other')){var i=document.getElementById('oc-o'),v=i?i.
 else{C.id=t.getAttribute('data-oc-c');C.other=''}
 C.t=Date.now();save();flag();chip();
 log('pick').catch(function(){});push();
-location.hash='home';
-if(mapped()&&eff()!==loaded())location.reload();
+if(mapped()&&eff()!==loaded()){location.hash='home';location.reload();return}
+if(location.hash===''||location.hash==='#home')window.dispatchEvent(new Event('hashchange'));else location.hash='home';
 });
 var st=document.createElement('style');
 st.textContent='html[data-scope=wip] #st,html[data-loaded=other] #st,html[data-scope=wip] main>section.sec:not(#oc-sc):not(#cv-h),html[data-scope=wip] .hero .row{display:none}#oc-cc{max-width:120px;min-height:38px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.8rem;cursor:pointer}.oc-lead{font-size:1.1rem;color:var(--muted);max-width:56ch;margin-top:14px}.oc-cc{font:inherit;text-align:left;cursor:pointer;width:100%}.oc-cc[aria-pressed=true]{border:2px solid var(--teal)}.oc-t{font:700 1.05rem var(--display);letter-spacing:-.01em}.oc-ok{color:var(--teal)}.oc-inp{display:block;width:100%;max-width:380px;min-height:46px;margin:6px 0 12px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 1rem var(--body)}';
@@ -128,4 +128,6 @@ document.head.appendChild(st);
 flag();chip();
 new MutationObserver(mount).observe(app,{childList:true});
 mount();
+setTimeout(pull,300);
+document.documentElement.setAttribute('data-ready','1');
 })();
