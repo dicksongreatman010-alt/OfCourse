@@ -4,8 +4,8 @@
 var SB_URL='https://qjxxdlmvudvnjvfxwndr.supabase.co';
 var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqeHhkbG12dWR2bmp2Znh3bmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MDA2MzksImV4cCI6MjExMTk3NjYzOX0.dYr6r3uNy6ngefFucKXCVvaaBlz78I5N6r6gImu8RwQ';
 var LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-var AK='biochem-catalyst-v1',GK='ofcourse-gamify-v1',XK='ofcourse-extras-v1',MK='ofcourse-sync-v1';
-var WATCH={};WATCH[AK]=1;WATCH[GK]=1;WATCH[XK]=1;
+var AK='biochem-catalyst-v1',GK='ofcourse-gamify-v1',XK='ofcourse-extras-v1',RK='ofcourse-rank-v1',MK='ofcourse-sync-v1';
+var WATCH={};WATCH[AK]=1;WATCH[GK]=1;WATCH[XK]=1;WATCH[RK]=1;
 var rawSet=Storage.prototype.setItem,applying=false;
 var sb=null,user=null,libFail=false,pushT=null,pushing=false,lastPull=0,status='';
 var ui={open:false,step:'email',email:'',msg:'',err:'',busy:false,cool:0},coolT=null,lastFocus=null;
@@ -15,7 +15,7 @@ function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){r
 function wr(k,v){applying=true;try{if(v===null||v===undefined)localStorage.removeItem(k);else rawSet.call(localStorage,k,JSON.stringify(v))}catch(e){}applying=false}
 function meta(){var m=rd(MK);return m&&typeof m==='object'?{uid:m.uid||null,at:m.at||0,dirty:!!m.dirty}:{uid:null,at:0,dirty:false}}
 function setMeta(m){wr(MK,m)}
-function snapshot(){return{v:1,base:rd(AK),gamify:rd(GK),extras:rd(XK)}}
+function snapshot(){return{v:1,base:rd(AK),gamify:rd(GK),extras:rd(XK),rank:rd(RK)}}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 
 Storage.prototype.setItem=function(k,v){
@@ -38,12 +38,16 @@ function mergeSnap(a,b){
   var got=Object.assign({},bg.got||{},ag.got||{});
   var gamify={days:days,comp:comp,goal:Math.max(ag.goal||1,bg.goal||1),name:ag.name||bg.name||'',got:got,known:Object.keys(done)};
   var extras={proj:Object.assign({},be.proj||{},ae.proj||{})};
-  return{v:1,base:base,gamify:gamify,extras:extras};
+  var ar=a.rank||{},br=b.rank||{},sn=Object.assign({},br.seen||{},ar.seen||{}),by={};
+  [br.byDay||{},ar.byDay||{}].forEach(function(m){Object.keys(m).forEach(function(d){by[d]=Math.max(by[d]||0,m[d])})});
+  var xp=0;Object.keys(sn).forEach(function(k){xp+=+sn[k]||0});
+  var rank=(a.rank||b.rank)?{seen:sn,byDay:by,xp:xp,max:Math.max(ar.max||1,br.max||1),full:(ar.full||br.full)?1:0,g:ar.g||br.g||'m',who:ar.who||br.who||'name'}:null;
+  return{v:1,base:base,gamify:gamify,extras:extras,rank:rank};
 }
 function applySnap(s){
-  wr(AK,s.base);wr(GK,s.gamify);wr(XK,s.extras);
+  wr(AK,s.base);wr(GK,s.gamify);wr(XK,s.extras);wr(RK,s.rank||null);
 }
-function clearLocal(){wr(AK,null);wr(GK,null);wr(XK,null)}
+function clearLocal(){wr(AK,null);wr(GK,null);wr(XK,null);wr(RK,null)}
 
 /* ---------- sync ---------- */
 function stamp(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
@@ -130,7 +134,7 @@ function mhtml(){
   if(user)return card('Your account','<p>Signed in as <b>'+esc(user.email||'')+'</b></p><p class="mut" id="oc-st" style="margin:6px 0 14px">'+esc(status||'Synced')+'</p><p class="mut" style="font-size:.88rem;margin-bottom:14px">Your skills, streaks, badges and projects are saved to your account and follow you to other devices.</p><div class="row"><button class="btn sm pri" data-oa="sync">Sync now</button><button class="btn sm" data-oa="out">Sign out</button></div>');
   var err=ui.err?'<p class="oc-err" role="alert">'+esc(ui.err)+'</p>':'';
   if(ui.step==='code')return card('Enter your code','<form data-f="code" novalidate><p class="mut" style="margin-bottom:12px">'+esc(ui.msg)+'</p><label class="lbl" for="oc-code">Code from your email</label><input id="oc-code" class="oc-in" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required placeholder="123456">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Checking…':'Verify and sign in')+'</button></div><div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-oa="resend"'+(ui.cool>0||ui.busy?' disabled':'')+'>'+(ui.cool>0?'Resend in '+ui.cool+'s':'Resend code')+'</button><button class="btn sm" type="button" data-oa="back">Change email</button></div></form>');
-  return card('Save your progress','<form data-f="email" novalidate><p class="mut" style="margin-bottom:12px">Sign in to keep your skills, streaks and projects on every device. You can keep using OfCourse without an account.</p><label class="lbl" for="oc-email">Email</label><input id="oc-email" class="oc-in" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="'+esc(ui.email)+'">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending…':'Email me a code')+'</button></div><p class="mut" style="font-size:.8rem;margin-top:12px">We store your email and your progress, and nothing else. No password needed.</p></form>');
+  return card('Save your progress','<form data-f="email" novalidate><p class="mut" style="margin-bottom:12px">Sign in to keep your skills, streaks and projects on every device. You can keep using OfCourse without an account.</p><label class="lbl" for="oc-email">Email</label><input id="oc-email" class="oc-in" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="'+esc(ui.email)+'">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending…':'Email me a code')+'</button></div><p class="mut" style="font-size:.8rem;margin-top:12px">We store your email and your progress, and nothing else. No password needed. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p></form>');
 }
 function modal(){
   var m=document.getElementById('oc-m');
