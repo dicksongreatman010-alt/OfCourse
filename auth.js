@@ -8,6 +8,7 @@ var AK='biochem-catalyst-v1',GK='ofcourse-gamify-v1',XK='ofcourse-extras-v1',RK=
 var WATCH={};WATCH[AK]=1;WATCH[GK]=1;WATCH[XK]=1;WATCH[RK]=1;
 var rawSet=Storage.prototype.setItem,applying=false;
 var sb=null,user=null,libFail=false,pushT=null,pushing=false,lastPull=0,status='';
+window.OCAuthGet=function(){return{sb:sb,user:user}};
 var ui={open:false,step:'email',email:'',msg:'',err:'',busy:false,cool:0},coolT=null,lastFocus=null;
 
 /* ---------- storage helpers ---------- */
@@ -134,7 +135,7 @@ function mhtml(){
   if(user)return card('Your account','<p>Signed in as <b>'+esc(user.email||'')+'</b></p><p class="mut" id="oc-st" style="margin:6px 0 14px">'+esc(status||'Synced')+'</p><p class="mut" style="font-size:.88rem;margin-bottom:14px">Your skills, streaks, badges and projects are saved to your account and follow you to other devices.</p><div class="row"><button class="btn sm pri" data-oa="sync">Sync now</button><button class="btn sm" data-oa="out">Sign out</button></div>');
   var err=ui.err?'<p class="oc-err" role="alert">'+esc(ui.err)+'</p>':'';
   if(ui.step==='code')return card('Enter your code','<form data-f="code" novalidate><p class="mut" style="margin-bottom:12px">'+esc(ui.msg)+'</p><label class="lbl" for="oc-code">Code from your email</label><input id="oc-code" class="oc-in" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required placeholder="123456">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Checking…':'Verify and sign in')+'</button></div><div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-oa="resend"'+(ui.cool>0||ui.busy?' disabled':'')+'>'+(ui.cool>0?'Resend in '+ui.cool+'s':'Resend code')+'</button><button class="btn sm" type="button" data-oa="back">Change email</button></div></form>');
-  return card('Save your progress','<form data-f="email" novalidate><p class="mut" style="margin-bottom:12px">Sign in to keep your skills, streaks and projects on every device. You can keep using OfCourse without an account.</p><label class="lbl" for="oc-email">Email</label><input id="oc-email" class="oc-in" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="'+esc(ui.email)+'">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending…':'Email me a code')+'</button></div><p class="mut" style="font-size:.8rem;margin-top:12px">We store your email and your progress, and nothing else. No password needed. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p></form>');
+  return card('Save your progress','<button class="btn pri" type="button" data-oa="google" style="width:100%">Continue with Google</button><p class="mut" style="text-align:center;margin:12px 0">or use your email</p><form data-f="email" novalidate><p class="mut" style="margin-bottom:12px">Sign in to keep your skills, streaks and projects on every device. You can keep using OfCourse without an account.</p><label class="lbl" for="oc-email">Email</label><input id="oc-email" class="oc-in" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="'+esc(ui.email)+'">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending…':'Email me a code')+'</button></div><p class="mut" style="font-size:.8rem;margin-top:12px">We store your email and your progress, and nothing else. No password needed. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p></form>');
 }
 function modal(){
   var m=document.getElementById('oc-m');
@@ -156,11 +157,13 @@ function mrender(keepFocus){
 }
 function openM(){lastFocus=document.activeElement;ui.open=true;ui.err='';var m=modal();m.hidden=false;mrender()}
 function closeM(){ui.open=false;var m=document.getElementById('oc-m');if(m)m.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function google(){if(!sb)return;sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}}).then(function(r){if(r&&r.error){ui.err='Google sign-in is not available right now. Use your email instead.';mrender()}})}
 function act(a){
   if(a==='close')closeM();
   else if(a==='back'){ui.step='email';ui.err='';mrender()}
   else if(a==='resend'){if(ui.cool<=0&&ui.email)sendCode(ui.email)}
   else if(a==='sync'){pull()}
+  else if(a==='google'){google()}
   else if(a==='out'){sb.auth.signOut().then(function(){closeM();toast('Signed out. Your progress stays on this device.')})}
 }
 
@@ -201,5 +204,5 @@ sc.onload=function(){
   }catch(e){libFail=true;header();mrender()}
 };
 sc.onerror=function(){libFail=true;mrender()};
-document.head.appendChild(sc);
+document.head.appendChild(sc);var rs=document.createElement('script');rs.src='remind.js';document.head.appendChild(rs);
 })();
