@@ -1,13 +1,10 @@
 #!/bin/sh
-# Project twists for Sociology (and any course whose extras file has "twists"). Run in the inner OfCourse folder.
+# Adds explanations, YouTube searches and certifications to the Biochemistry course. Run in the inner OfCourse folder.
 set -e
-[ -f coursemap.js ] || { echo "coursemap.js not found, wrong folder?"; exit 1; }
-[ -f courses/sociology.extras.json ] || { echo "courses folder missing"; exit 1; }
-cp sociology.extras.json courses/sociology.extras.json
-if grep -q "function twx(" coursemap.js; then echo "coursemap already done"; else
-  awk -v t=twx.js '/^var xs=document.createElement\(.style.\)/{while((getline l < t)>0)print l}{print}' coursemap.js > coursemap.tmp
-  sed -f patch.sed coursemap.tmp > coursemap.new; rm -f coursemap.tmp; mv coursemap.new coursemap.js
-fi
-echo "helper: $(grep -c 'function twx(' coursemap.js)  render: $(grep -c "twx(fid+i)" coursemap.js)  twists in json: $(grep -c '"twists"' courses/sociology.extras.json)"
-rm -f twx.js patch.sed sociology.extras.json
-echo "SOCIOLOGY TWISTS DONE"
+[ -f index.html ] || { echo "index.html not found, wrong folder?"; exit 1; }
+[ -f learn.js ] || { echo "learn.js missing"; exit 1; }
+if grep -q "'story','learn'" index.html; then echo "already added"; exit 0; fi
+grep -q "'extras','auth','cv','story','scope'" index.html || { echo "script list not found in index.html"; exit 1; }
+sed -i "s/'extras','auth','cv','story','scope'/'extras','auth','cv','story','learn','scope'/" index.html
+echo "loader lines changed: $(grep -c "'story','learn','scope'" index.html)"
+echo "LEARN DONE"
