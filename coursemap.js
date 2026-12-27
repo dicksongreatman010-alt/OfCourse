@@ -40,7 +40,7 @@ var CKS='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><pat
 function vF(fid){
 var P=(E.projects||{})[fid]||[],I=(E.interview||{})[fid]||[];
 if(!P.length&&!I.length)return '';
-var p=P.map(function(x,i){var k=C.id+'-'+fid+i,d=!!X.proj[k];return '<li class="sk'+(d?' done':'')+'"><button class="ck" data-cxp="'+esc(k)+'" aria-pressed="'+d+'" aria-label="Toggle done: '+esc(x[0])+'">'+(d?CKS:'')+'</button><details><summary><span class="st">'+esc(x[0])+'</span><span class="meta">About '+esc(x[1])+' h \u00b7 Portfolio piece</span></summary><div class="sb"><p>'+esc(x[2])+'</p><p><b>You will have.</b> '+esc(x[3])+'</p></div></details></li>'}).join('');
+var p=P.map(function(x,i){var k=C.id+'-'+fid+i,d=!!X.proj[k];return '<li class="sk'+(d?' done':'')+'"><button class="ck" data-cxp="'+esc(k)+'" aria-pressed="'+d+'" aria-label="Toggle done: '+esc(x[0])+'">'+(d?CKS:'')+'</button><details><summary><span class="st">'+esc(x[0])+'</span><span class="meta">About '+esc(x[1])+' h \u00b7 Portfolio piece</span></summary><div class="sb"><p>'+esc(x[2])+'</p>'+twx(fid+i)+'<p><b>You will have.</b> '+esc(x[3])+'</p></div></details></li>'}).join('');
 var q=I.map(function(x){return '<li class="sk xq"><details><summary><span class="st">'+esc(x[0])+'</span></summary><div class="sb"><p><b>A strong answer covers.</b> '+esc(x[1])+'</p></div></details></li>'}).join('');
 return (P.length?'<h2>Mini projects</h2><p class="mut" style="margin:-6px 0 8px">Small pieces of work you can finish in a weekend and show to an employer or supervisor.</p><ul class="sks">'+p+'</ul>':'')+(I.length?'<h2 style="margin-top:36px">Interview prep</h2><p class="mut" style="margin:-6px 0 8px">Questions that come up in this field. Practise answering out loud first, then open the hint.</p><ul class="sks">'+q+'</ul>':'');
 }
@@ -59,6 +59,12 @@ var k=t.getAttribute('data-cxp'),on=!X.proj[k];
 if(on)X.proj[k]=1;else delete X.proj[k];
 xsv();t.setAttribute('aria-pressed',on);t.innerHTML=on?CKS:'';t.closest('li').classList.toggle('done',on);
 });
+/* Project twists (optional "twists" in courses/<id>.extras.json): each student gets a different angle. */
+function twxH(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function twxA(){try{var a=localStorage.getItem('ofcourse-anon-v1')||'';if(!a){a=String(Date.now())+Math.random();localStorage.setItem('ofcourse-anon-v1',a)}return a}catch(e){return 'x'}}
+function twxO(k){try{var o=JSON.parse(localStorage.getItem('ofcourse-twist-v1')||'{}');return +o[k]||0}catch(e){return 0}}
+function twx(tk,ck){var a=E&&E.twists&&E.twists[tk];if(!a||!a.length)return '';var sk=C.id+'-'+tk,i=(twxH(twxA()+sk)+twxO(sk))%a.length;return '<div class="twxb"><p><b>Your twist.</b> '+esc(a[i])+' <button class="btn sm" data-twx="'+esc(tk)+'" type="button">Show another</button></p><p class="mut" style="font-size:.85rem">Everyone on your course gets a different angle. Add your own detail to make it yours.</p></div>'}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-twx]');if(!t)return;var tk=t.getAttribute('data-twx'),sk=C.id+'-'+tk,o={};try{o=JSON.parse(localStorage.getItem('ofcourse-twist-v1')||'{}')}catch(x){}o[sk]=(+o[sk]||0)+1;try{localStorage.setItem('ofcourse-twist-v1',JSON.stringify(o))}catch(x){}var b=t.closest('.twxb');if(b)b.outerHTML=twx(tk)});
 var xs=document.createElement('style');xs.textContent='.xq{grid-template-columns:1fr}';document.head.appendChild(xs);
 fetch('courses/'+C.id+'.extras.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){
 if(!x||typeof x!=='object')return;
