@@ -6,6 +6,26 @@ var XK='ofcourse-extras-v1',X={proj:{}},LV=0;
 try{var r=JSON.parse(localStorage.getItem(XK)||'null');if(r&&r.proj)X.proj=r.proj}catch(e){}
 function sv(){try{localStorage.setItem(XK,JSON.stringify(X))}catch(e){}}
 var CK=`<svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='currentColor' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
+/* Project twists: each student is given one angle, so no two portfolios look the same. */
+var TW={
+clinphys0:['Make the sheet for a school sports medical check before an inter-house competition.','Make it for an elderly relative, with what is normal and what needs a clinic visit.','Make it for a pregnant woman at an antenatal visit.','Make it for a child with fever, and note how the normal ranges differ from an adult.'],
+clinphys1:['Write the guide for a patient with palpitations after heavy exercise.','Write it for a patient with high blood pressure and a history of headaches.','Write it for a young athlete with a slow resting heart rate, and when that is normal.','Write it for a patient with a rapid irregular rhythm, and what to look for.'],
+resinst0:['Write up a dose-response for a drug that relaxes smooth muscle, such as in the gut.','Write up one on a drug that changes heart rate.','Write up one on a drug used for asthma and the airways.','Write up one on a local plant extract, and be clear about its limits.'],
+resinst1:['Prepare the solutions for a nerve-muscle practical, such as a frog Ringer solution.','Prepare the solutions for a blood sample test, such as a saline dilution series.','Prepare the solutions for a student pH and buffer practical.','Prepare the solutions for a heart-rate experiment using a standard drug dilution.'],
+acad0:['Teach the 10-minute lesson on how the kidney controls water, for first-years.','Teach it on how the heart pumps, using a simple pressure diagram.','Teach it on how nerves send signals.','Teach it on how the lungs and blood exchange gases at altitude.'],
+acad1:['Summarise a paper on exercise and blood pressure.','Summarise a paper on sleep and memory.','Summarise a paper on malaria and the body\'s response to fever.','Summarise a paper on heat stress and kidney function in outdoor workers.'],
+sportwell0:['Keep the log for one week of ordinary student life, with morning rest and after a walk to class.','Keep it across a football or sports training week.','Keep it before and after a short jog, a stair climb and a hard exam.','Keep it for a relative, and note how age changes the numbers.'],
+sportwell1:['Write the plan for a first-year student who wants to build general fitness.','Write it for a football or basketball team trial.','Write it for an office worker who sits all day.','Write it for an older adult who wants to stay active safely.'],
+healthbiz0:['Compare three blood pressure monitors sold in Nigerian pharmacies.','Compare three fitness trackers or smart watches.','Compare three glucometers and what their strips cost.','Compare three weighing scales or body fat scales, and what each really measures.'],
+healthbiz1:['Write the pitch to a gym owner about a simple fitness testing service.','Write it to a school about a yearly student health screening.','Write it to a pharmacy about a blood pressure check corner.','Write it to a church or mosque about a monthly wellness day.'],
+furtherstudy0:['Plan the MSc in exercise or sports physiology.','Plan the MSc in clinical or applied physiology.','Plan the MSc in neuroscience or neurophysiology.','Plan the MSc in public health or nutrition, and say how physiology feeds into it.'],
+furtherstudy1:['Write the statement about the moment you first became curious about how the body works.','Write it around a family health story that shaped your interest.','Write it around a practical or project that you enjoyed most.','Write it around a problem in Nigerian health you want to help solve.']
+};
+function twK(){try{var a=localStorage.getItem('ofcourse-anon-v1')||'';if(!a){a=String(Date.now())+Math.random();localStorage.setItem('ofcourse-anon-v1',a)}return a}catch(e){return 'x'}}
+function twH(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function twOff(k){try{var o=JSON.parse(localStorage.getItem('ofcourse-twist-v1')||'{}');return +o[k]||0}catch(e){return 0}}
+function twIx(k){var a=TW[k];return a?(twH(twK()+k)+twOff(k))%a.length:0}
+function twHtml(k){var a=TW[k];if(!a)return '';return "<div class='twb'><p class='tw'><b>Your twist.</b> "+a[twIx(k)]+" <button class='btn sm' data-tw='"+k+"' type='button'>Show another</button></p><p class='mut' style='font-size:.85rem'>Everyone on your course gets a different angle. Add your own detail to make it yours.</p></div>"}
 var PR={
 clinphys:[['Vital signs reference sheet',4,'Take resting pulse, respiratory rate and blood pressure on five willing friends or family members using the correct technique, and record them in a table next to the normal ranges.','A one-page record sheet showing your readings and what falls outside the normal range.'],['ECG reading guide',6,'Use free practice ECG strips to learn the waves and intervals, then write a one-page guide to recognising a normal trace and two common abnormalities.','A short illustrated guide you can talk through in an interview.']],
 resinst:[['Dose-response write-up',6,'Plot sample dose-response data in a spreadsheet or Prism, estimate the point where the response is half of the maximum and describe what the curve shows.','One clean figure and a 150-word interpretation.'],['Solution preparation sheet',4,'Work out the amounts needed to make three standard solutions of different molarity and dilutions, showing every calculation.','A worked sheet that proves you can do lab calculations accurately.']],
@@ -29,7 +49,7 @@ var LEVELS=[
 {n:'400L',t:'Specialisation and project',f:'Specialise, finish your project well and start applying.',c:[['Exercise and environmental physiology','Responses to exercise, heat, altitude and training.',['pex']],['Advanced systems physiology and reproductive physiology','Integrate what you know across systems.',['pendo','pneuro']],['Animal experimentation and ethics','Work safely and ethically with research animals.',['panimal']],['Seminar','Practise presenting results simply.',['pwrite']],['Final-year research project','Literature, data, figures and a clear write-up.',['plit','pr','pwrite','pzot']],['After the degree','CVs, job boards and postgraduate applications.',['pcv','ppost','psales']]]}
 ];
 function vF(id){
-var p=PR[id].map(function(x,i){var k=id+i,d=!!X.proj[k];return `<li class='sk${d?' done':''}'><button class='ck' data-xp='${k}' aria-pressed='${d}' aria-label='Toggle done: ${x[0]}'>${d?CK:''}</button><details><summary><span class='st'>${x[0]}</span><span class='meta'>About ${x[1]} h · Portfolio piece</span></summary><div class='sb'><p>${x[2]}</p><p><b>You will have.</b> ${x[3]}</p></div></details></li>`}).join('');
+var p=PR[id].map(function(x,i){var k=id+i,d=!!X.proj[k];return `<li class='sk${d?' done':''}'><button class='ck' data-xp='${k}' aria-pressed='${d}' aria-label='Toggle done: ${x[0]}'>${d?CK:''}</button><details><summary><span class='st'>${x[0]}</span><span class='meta'>About ${x[1]} h · Portfolio piece</span></summary><div class='sb'><p>${x[2]}</p>${twHtml(k)}<p><b>You will have.</b> ${x[3]}</p></div></details></li>`}).join('');
 var q=IV[id].map(function(x){return `<li class='sk xq'><details><summary><span class='st'>${x[0]}</span></summary><div class='sb'><p><b>A strong answer covers.</b> ${x[1]}</p></div></details></li>`}).join('');
 return `<h2>Mini projects</h2><p class='mut' style='margin:-6px 0 8px'>Small pieces of work you can finish in a weekend and show to an employer or supervisor.</p><ul class='sks'>${p}</ul><h2 style='margin-top:36px'>Interview prep</h2><p class='mut' style='margin:-6px 0 8px'>Questions that come up in this field. Practise answering out loud first, then open the hint.</p><ul class='sks'>${q}</ul>`;
 }
@@ -53,7 +73,7 @@ if(ft&&PR[id]&&!app.querySelector('#x-f')){var e=document.createElement('section
 }
 }
 document.addEventListener('click',function(e){
-var t=e.target.closest('[data-xp],[data-xl]');if(!t)return;
+var t=e.target.closest('[data-xp],[data-xl],[data-tw]');if(!t)return;if(t.dataset.tw){var kk=t.dataset.tw,o={};try{o=JSON.parse(localStorage.getItem('ofcourse-twist-v1')||'{}')}catch(x){}o[kk]=(+o[kk]||0)+1;try{localStorage.setItem('ofcourse-twist-v1',JSON.stringify(o))}catch(x){}var bx=t.closest('.twb');if(bx)bx.outerHTML=twHtml(kk);return}
 if(t.dataset.xp){var k=t.dataset.xp,on=!X.proj[k];if(on)X.proj[k]=1;else delete X.proj[k];sv();t.setAttribute('aria-pressed',on);t.innerHTML=on?CK:'';t.closest('li').classList.toggle('done',on);return}
 LV=+t.dataset.xl;app.innerHTML=vC();
 });

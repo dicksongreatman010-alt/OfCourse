@@ -1,17 +1,13 @@
 #!/bin/sh
-# Sync v2: separate parts, version checks, batching, devices list. Run in the inner OfCourse folder.
+# Project twists for Biochemistry and Physiology. Run in the inner OfCourse folder.
 set -e
-[ -f auth.js ] || { echo "auth.js not found, wrong folder?"; exit 1; }
-grep -q "PUSH_WAIT" auth.js && { echo "already applied"; exit 0; }
-grep -q "^/\* ---------- sync ---------- \*/" auth.js || { echo "sync marker missing"; exit 1; }
-grep -q "^/\* ---------- auth ---------- \*/" auth.js || { echo "auth marker missing"; exit 1; }
-awk -v f=sync-new.js '
-/^\/\* ---------- sync ---------- \*\//{while((getline l < f)>0)print l;skip=1;next}
-/^\/\* ---------- auth ---------- \*\//{skip=0}
-!skip{print}' auth.js > auth.tmp
-sed -f patch.sed auth.tmp > auth.new
-rm -f auth.tmp
-mv auth.new auth.js
-echo "parts: $(grep -c PUSH_WAIT auth.js)  devices: $(grep -c 'devHtml()' auth.js)  others: $(grep -c "a==='others'" auth.js)  poll: $(grep -c 'lastPull>120000' auth.js)"
-rm -f sync-new.js patch.sed
-echo "SYNC V2 DONE"
+do1() { f=$1; t=$2
+  [ -f "$f" ] || { echo "$f not found, wrong folder?"; return 1; }
+  grep -q "var TW=" "$f" && { echo "$f already done"; return 0; }
+  awk -v t="$t" '/^var PR=\{/{while((getline l < t)>0)print l}{print}' "$f" > "$f.tmp"
+  sed -f patch.sed "$f.tmp" > "$f.new"; rm -f "$f.tmp"; mv "$f.new" "$f"
+  echo "$f  twists: $(grep -c 'var TW=' $f)  render: $(grep -c 'twHtml(k)}' $f)  click: $(grep -c 'data-tw\]' $f)"; }
+do1 extras.js tw-bio.js
+do1 extras-physio.js tw-phys.js
+rm -f tw-bio.js tw-phys.js patch.sed
+echo "TWISTS DONE"
