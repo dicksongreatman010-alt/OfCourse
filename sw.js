@@ -2,7 +2,7 @@
    Pages: network first (3.5 s), then the saved copy. Everything else: saved copy first, refreshed quietly in the background.
    Account and sync calls (Supabase) are never touched. */
 var V='oc-v1';
-var CORE=['index.html','app.html','theme.css','premium.css','gamify.js','extras.js','extras-physio.js','auth.js','cv.js','story.js','learn.js','quiz.js','scope.js','coursemap.js','share.js','remind.js','courses/index.json','quizbank.json','manifest.json','icon-192.png','favicon-32.png'];
+var CORE=['index.html','app.html','theme.css','premium.css','gamify.js','extras.js','extras-physio.js','auth.js','cv.js','story.js','learn.js','quiz.js','scope.js','landing.js','coursemap.js','share.js','remind.js','courses/index.json','quizbank.json','manifest.json','icon-192.png','favicon-32.png'];
 var EXT=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//;
 function put(c,u){return fetch(u).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}
 self.addEventListener('install',function(e){

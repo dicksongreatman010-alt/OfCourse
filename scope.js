@@ -57,12 +57,12 @@ c.textContent=name()+' ▾';c.setAttribute('aria-label','Your course: '+name()+'
 function clearCur(){document.querySelectorAll('[data-r]').forEach(function(a){a.removeAttribute('aria-current')})}
 function card(c){
 var on=!!C.id&&eff()===c[0];
-return '<button class="fc oc-cc" data-oc-c="'+c[0]+'" aria-pressed="'+on+'"><b class="oc-t">'+c[1]+'</b><span class="fm"><span'+(MAPPED[c[0]]?' class="oc-ok"':'')+'>'+(MAPPED[c[0]]?'Mapped':'Coming soon')+'</span><span>'+(on?'Selected':'')+'</span></span></button>';
+return '<button class="fc oc-cc" data-oc-c="'+c[0]+'" aria-pressed="'+on+'"><span class="oc-ic"><img src="assets/icons/icon-'+c[0]+'.png" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.style.display=\'none\'"></span><b class="oc-t">'+c[1]+'</b><span class="fm"><span'+(MAPPED[c[0]]?' class="oc-ok"':'')+'>'+(MAPPED[c[0]]?'Mapped':'Coming soon')+'</span><span>'+(on?'Selected':'')+'</span></span></button>';
 }
 function pick(){
 var gs=GROUPS.map(function(g){return '<h3 style="margin:26px 0 10px">'+g[0]+'</h3><div class="fgrid">'+g[1].map(card).join('')+'</div>'}).join('');
 return '<div id="oc-p"><span class="lbl">Your course</span><h1 style="margin:10px 0 0">What do you study?</h1><p class="oc-lead">OfCourse is for every course. Mapped so far: '+mappedNames()+'. We are adding the rest one at a time, and the courses students pick decide what comes next.</p>'+gs+
-'<h3 style="margin:26px 0 10px">Something else</h3><div class="panel"><label class="lbl" for="oc-o">Type your course</label><input id="oc-o" class="oc-inp" maxlength="60" autocomplete="off" placeholder="e.g. Architecture"><button class="btn pri sm" data-oc-other="1">Use this course</button></div></div>';
+'<h3 style="margin:26px 0 10px">Something else</h3><div class="panel"><span class="oc-ic" style="margin-bottom:10px"><img src="assets/icons/icon-other.png" alt="" width="40" height="40"></span><label class="lbl" for="oc-o">Type your course</label><input id="oc-o" class="oc-inp" maxlength="60" autocomplete="off" placeholder="e.g. Architecture"><button class="btn pri sm" data-oc-other="1">Use this course</button></div></div>';
 }
 function notify(){
 var id=cid(),n=esc(name());
@@ -95,7 +95,9 @@ var want=C.id==='other'?C.other:(DEG[C.id]||'');
 if(want&&i.value!==want&&(i.value===''||i.value==='B.Sc. Biochemistry'||i.value===C.d)){i.value=want;i.placeholder=want;i.dispatchEvent(new Event('input',{bubbles:true}));C.d=want;save()}
 }
 function mount(){
-var h=route();
+var h=route(),land=!C.id&&h!=='cv'&&h!=='pick'&&!!window.OCLanding;
+document.documentElement.toggleAttribute('data-landing',land);
+if(land){if(!app.querySelector('#ld')){app.innerHTML=window.OCLanding.html();window.OCLanding.mount(app);document.title='OfCourse: your degree is the start'}return}
 if(h==='pick'||(!C.id&&h!=='cv')){if(!app.querySelector('#oc-p')){app.innerHTML=pick();document.title='Choose your course · OfCourse';clearCur()}return}
 if(!mapped()&&gated(h)){if(!app.querySelector('#oc-w')){app.innerHTML=wip();document.title=name()+' · OfCourse'}return}
 if(h==='cv'){cvfix();return}
@@ -123,7 +125,7 @@ if(mapped()&&eff()!==loaded()){location.hash='home';location.reload();return}
 if(location.hash===''||location.hash==='#home')window.dispatchEvent(new Event('hashchange'));else location.hash='home';
 });
 var st=document.createElement('style');
-st.textContent='html[data-scope=wip] #st,html[data-loaded=other] #st,html[data-scope=wip] main>section.sec:not(#oc-sc):not(#cv-h),html[data-scope=wip] .hero .row{display:none}#oc-cc{max-width:120px;min-height:38px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.8rem;cursor:pointer}.oc-lead{font-size:1.1rem;color:var(--muted);max-width:56ch;margin-top:14px}.oc-cc{font:inherit;text-align:left;cursor:pointer;width:100%}.oc-cc[aria-pressed=true]{border:2px solid var(--teal)}.oc-t{font:700 1.05rem var(--display);letter-spacing:-.01em}.oc-ok{color:var(--teal)}.oc-inp{display:block;width:100%;max-width:380px;min-height:46px;margin:6px 0 12px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 1rem var(--body)}';
+st.textContent='html[data-scope=wip] #st,html[data-loaded=other] #st,html[data-scope=wip] main>section.sec:not(#oc-sc):not(#cv-h),html[data-scope=wip] .hero .row{display:none}#oc-cc{max-width:120px;min-height:38px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.8rem;cursor:pointer}.oc-lead{font-size:1.1rem;color:var(--muted);max-width:56ch;margin-top:14px}.oc-cc{font:inherit;text-align:left;cursor:pointer;width:100%}.oc-cc[aria-pressed=true]{border:2px solid var(--teal)}.oc-t{font:700 1.05rem var(--display);letter-spacing:-.01em}.oc-ok{color:var(--teal)}.oc-ic{width:56px;height:56px;border-radius:14px;background:#E6DFD2;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(20,18,15,.14);flex:none}.oc-ic img{width:40px;height:40px;display:block}.oc-inp{display:block;width:100%;max-width:380px;min-height:46px;margin:6px 0 12px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 1rem var(--body)}';
 document.head.appendChild(st);
 flag();chip();
 new MutationObserver(mount).observe(app,{childList:true});

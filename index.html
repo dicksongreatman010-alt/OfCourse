@@ -16,7 +16,7 @@ function ok(c){return c&&c.id&&Array.isArray(c.skills)&&c.skills.length&&Array.i
 function build(h,m,c,lid){
 function L(u){return '<link rel='+q+'stylesheet'+q+' href='+q+u+q+'>'}
 var tags=L('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap')+L('theme.css')+L('premium.css')+'<scr'+'ipt defer src='+q+'/_vercel/insights/script.js'+q+'></scr'+'ipt>';
-(c?(c.id==='physio'?['gamify','extras-physio','auth','cv','learn','scope','pwa']:['gamify','auth','cv','coursemap','learn','scope','pwa']):(lid==='biochem'?['gamify','extras','auth','cv','story','learn','quiz','scope','pwa']:['auth','cv','scope','pwa'])).forEach(function(n){tags+='<scr'+'ipt src='+q+n+'.js'+q+'></scr'+'ipt>'});
+(c?(c.id==='physio'?['gamify','extras-physio','auth','cv','learn','scope','pwa']:['gamify','auth','cv','coursemap','learn','scope','pwa']):(lid==='biochem'?['gamify','extras','auth','cv','story','learn','quiz','scope','pwa']:['auth','cv','landing','scope','pwa'])).forEach(function(n){tags+='<scr'+'ipt src='+q+n+'.js'+q+'></scr'+'ipt>'});
 h=h.replace(find,hook).replace('var quick=[','var quick=(window.OCCourse&&window.OCCourse.quick)||[').replace('var cats=[','var cats=(window.OCCourse&&window.OCCourse.cats)||[');
 if(c&&Array.isArray(c.text))c.text.forEach(function(p){if(p&&p.length===2)h=h.split(p[0]).join(p[1])});
 var head='<style>html:not([data-ready]) body>*{visibility:hidden}</style><scr'+'ipt>window.OC_MAPPED='+J(m)+';window.OC_LOADED='+J(c?c.id:(lid||'none'))+';'+(c?'window.OCCourse='+J(c)+';':'')+'setTimeout(function(){document.documentElement.setAttribute("data-ready","1")},3000);</scr'+'ipt>';
