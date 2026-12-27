@@ -50,42 +50,90 @@ function applySnap(s){
 }
 function clearLocal(){wr(AK,null);wr(GK,null);wr(XK,null);wr(RK,null)}
 
-/* ---------- sync ---------- */
+/* ---------- sync (v2: separate parts, versions, batching) ---------- */
+var PARTS=['base','gamify','extras','rank'],DK='ofcourse-dev-v1',PUSH_WAIT=20000;
+/* newer meta(): also remembers the version and fingerprint of each part last synced */
+function meta(){var m=rd(MK);m=m&&typeof m==='object'?m:{};return{uid:m.uid||null,dirty:!!m.dirty,revs:m.revs&&typeof m.revs==='object'?m.revs:{},hashes:m.hashes&&typeof m.hashes==='object'?m.hashes:{},devAt:m.devAt||0}}
+function canon(v){if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(canon).join(',')+']';return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canon(v[k])}).join(',')+'}'}
+function partsOf(s){var o={};PARTS.forEach(function(p){if(s&&s[p]&&typeof s[p]==='object')o[p]=s[p]});return o}
 function stamp(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 function setStatus(s){status=s;var e=document.getElementById('oc-st');if(e)e.textContent=s;header()}
-function schedule(){if(!user)return;clearTimeout(pushT);pushT=setTimeout(function(){push()},1500)}
+function schedule(){if(!user||pushT)return;pushT=setTimeout(function(){pushT=null;push()},PUSH_WAIT)}
+function flush(){if(!user||!sb)return;var m=meta();if(m.dirty&&!pushing){clearTimeout(pushT);pushT=null;push()}}
 async function push(){
   if(!sb||!user)return false;
   if(pushing){schedule();return false}
+  clearTimeout(pushT);pushT=null;
+  var snap=snapshot(),m=meta(),ps=partsOf(snap),rows=[],strs={};
+  PARTS.forEach(function(p){if(!ps[p])return;var h=canon(ps[p]);if(h!==m.hashes[p]){strs[p]=h;rows.push({user_id:user.id,part:p,data:ps[p]})}});
+  if(!rows.length){m.uid=user.id;m.dirty=false;setMeta(m);setStatus('Synced at '+stamp());return true}
   pushing=true;setStatus('Saving…');
-  var snap=snapshot(),r;
-  try{r=await sb.from('user_state').upsert({user_id:user.id,state:snap,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('updated_at').single()}catch(e){r={error:e}}
+  var r;
+  try{r=await sb.from('user_parts').upsert(rows,{onConflict:'user_id,part'}).select('part,rev')}catch(e){r={error:e}}
   pushing=false;
-  if(r.error||!r.data){setStatus('Offline. Changes will sync when you reconnect.');return false}
-  var m=meta();m.uid=user.id;m.at=Date.parse(r.data.updated_at);m.dirty=!same(snapshot(),snap);setMeta(m);
+  if(r.error||!r.data){
+    var lim=r.error&&/rate_limited/.test(r.error.message||'');
+    setStatus(lim?'Saving soon…':'Offline. Changes will sync when you reconnect.');
+    var mm=meta();mm.dirty=true;setMeta(mm);
+    if(lim){setTimeout(function(){pushT=null;push()},4000)}
+    return false}
+  m=meta();m.uid=user.id;
+  r.data.forEach(function(x){m.revs[x.part]=x.rev;m.hashes[x.part]=strs[x.part]});
+  m.dirty=!same(snapshot(),snap);setMeta(m);
   if(m.dirty)schedule();
   setStatus('Saved at '+stamp());
   return true;
+}
+function devLabel(){var u=navigator.userAgent||'',os=/Android/i.test(u)?'Android':/iPhone|iPad|iPod/i.test(u)?'iPhone':/Windows/i.test(u)?'Windows':/Mac OS/i.test(u)?'Mac':/Linux/i.test(u)?'Linux':'Device',br=/Edg\//.test(u)?'Edge':/OPR\/|Opera/.test(u)?'Opera':/Firefox/i.test(u)?'Firefox':/Chrome|CriOS/i.test(u)?'Chrome':/Safari/i.test(u)?'Safari':'Browser';return os+' \u00b7 '+br}
+function devId(){var d=null;try{d=localStorage.getItem(DK)}catch(e){}if(!d||d.length<8){d='';var a='abcdefghijklmnopqrstuvwxyz0123456789';try{var b=new Uint8Array(16);crypto.getRandomValues(b);for(var i=0;i<16;i++)d+=a[b[i]%36]}catch(e){for(var j=0;j<16;j++)d+=a[Math.floor(Math.random()*36)]}try{rawSet.call(localStorage,DK,d)}catch(e){}}return d}
+async function touchDevice(){
+  var m=meta();if(Date.now()-m.devAt<600000)return;
+  try{var r=await sb.from('devices').upsert({user_id:user.id,device_id:devId(),label:devLabel(),last_seen:new Date().toISOString()},{onConflict:'user_id,device_id'});if(!r.error){m=meta();m.devAt=Date.now();setMeta(m)}}catch(e){}
 }
 async function pull(){
   if(!sb||!user)return;
   lastPull=Date.now();setStatus('Syncing…');
   var r;
-  try{r=await sb.from('user_state').select('state,updated_at').eq('user_id',user.id).maybeSingle()}catch(e){r={error:e}}
+  try{r=await sb.from('user_parts').select('part,rev')}catch(e){r={error:e}}
   if(r.error){setStatus('Could not sync. Will retry when you are back online.');return}
-  var m=meta(),local=snapshot(),remote=r.data?r.data.state:null,rat=r.data?Date.parse(r.data.updated_at):0,next,reload=false;
-  if(m.uid&&m.uid!==user.id){clearLocal();local=snapshot();m={uid:null,at:0,dirty:false};reload=true}
-  if(!remote){next=local}
-  else if(m.uid!==user.id){next=mergeSnap(local,remote)}
-  else if(!m.dirty&&rat>m.at){next=remote}
-  else if(m.dirty&&rat>m.at){next=mergeSnap(local,remote)}
-  else{next=local}
-  if(!same(next,local)){applySnap(next);reload=true}
-  var needPush=!remote||!same(next,remote);
+  var m=meta(),local=snapshot(),reload=false,heads=r.data||[];
+  if(m.uid&&m.uid!==user.id){clearLocal();local=snapshot();m={uid:null,dirty:false,revs:{},hashes:{},devAt:0};setMeta(m);reload=true}
+  var fresh=m.uid!==user.id;
+  var changed=heads.filter(function(h){return fresh||m.revs[h.part]!==h.rev}).map(function(h){return h.part});
+  if(changed.length){
+    var q;
+    try{q=await sb.from('user_parts').select('part,data,rev').in('part',changed)}catch(e){q={error:e}}
+    if(q.error||!q.data){setStatus('Could not sync. Will retry when you are back online.');return}
+    var remote=Object.assign({v:1},partsOf(local)),dirty=m.dirty;
+    q.data.forEach(function(x){remote[x.part]=x.data;m.revs[x.part]=x.rev;m.hashes[x.part]=canon(x.data)});
+    var next=(fresh||dirty)?mergeSnap(local,remote):remote;
+    if(!same(next,local)){applySnap(next);reload=true}
+    m.uid=user.id;setMeta(m);
+  }else if(fresh){m.uid=user.id;setMeta(m)}
+  var needPush=heads.length===0||PARTS.some(function(p){var s=snapshot()[p];return s&&canon(s)!==meta().hashes[p]});
   if(needPush){await push()}
-  else{var mm=meta();mm.uid=user.id;mm.at=rat;mm.dirty=false;setMeta(mm);setStatus('Synced at '+stamp())}
+  else{var mm=meta();mm.uid=user.id;mm.dirty=false;setMeta(mm);setStatus('Synced at '+stamp())}
+  touchDevice();
+  if(ui.open)loadDevices();
   if(reload){try{sessionStorage.setItem('oc-msg','Signed in. Your progress is synced.')}catch(e){}location.reload()}
 }
+/* ---------- devices ---------- */
+function ago(t){var s=Math.max(0,(Date.now()-Date.parse(t))/1000);if(s<120)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'}
+async function loadDevices(){
+  if(!sb||!user)return;
+  var r;try{r=await sb.from('devices').select('device_id,label,last_seen').order('last_seen',{ascending:false}).limit(8)}catch(e){return}
+  if(r.error||!r.data)return;ui.devs=r.data;if(ui.open&&user)mrender(true);
+}
+function devHtml(){
+  var d=ui.devs||[];if(!d.length)return '';
+  var me=devId();
+  return '<div id="oc-dev" style="margin:0 0 14px"><b style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Signed in on</b>'+d.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-top:6px"><span>'+esc(x.label)+(x.device_id===me?' (this device)':'')+'</span><span class="mut">'+ago(x.last_seen)+'</span></div>'}).join('')+(d.length>1?'<div class="row" style="margin-top:10px"><button class="btn sm" data-oa="others">Sign out other devices</button></div>':'')+'</div>';
+}
+async function signOthers(){
+  try{await sb.auth.signOut({scope:'others'});await sb.from('devices').delete().neq('device_id',devId());toast('Other devices signed out.');ui.devs=null;loadDevices()}catch(e){toast('Could not sign out other devices. Try again.')}
+}
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',function(){if(document.hidden)flush()});
 
 /* ---------- auth ---------- */
 function mapErr(e){
@@ -132,7 +180,7 @@ function card(title,body){
 function mhtml(){
   if(!sb&&!libFail)return card('Sign in','<p class="mut">Loading…</p>');
   if(libFail||!sb)return card('Sign-in unavailable','<p class="mut">We could not reach the sign-in service. Your progress is still saved on this device.</p><div class="row" style="margin-top:14px"><button class="btn sm" data-oa="close">Close</button></div>');
-  if(user)return card('Your account','<p>Signed in as <b>'+esc(user.email||'')+'</b></p><p class="mut" id="oc-st" style="margin:6px 0 14px">'+esc(status||'Synced')+'</p><p class="mut" style="font-size:.88rem;margin-bottom:14px">Your skills, streaks, badges and projects are saved to your account and follow you to other devices.</p><div class="row"><button class="btn sm pri" data-oa="sync">Sync now</button><button class="btn sm" data-oa="out">Sign out</button></div>');
+  if(user)return card('Your account','<p>Signed in as <b>'+esc(user.email||'')+'</b></p><p class="mut" id="oc-st" style="margin:6px 0 14px">'+esc(status||'Synced')+'</p><p class="mut" style="font-size:.88rem;margin-bottom:14px">Your skills, streaks, badges and projects are saved to your account and follow you to other devices.</p>'+devHtml()+'<div class="row"><button class="btn sm pri" data-oa="sync">Sync now</button><button class="btn sm" data-oa="out">Sign out</button></div>');
   var err=ui.err?'<p class="oc-err" role="alert">'+esc(ui.err)+'</p>':'';
   if(ui.step==='code')return card('Enter your code','<form data-f="code" novalidate><p class="mut" style="margin-bottom:12px">'+esc(ui.msg)+'</p><label class="lbl" for="oc-code">Code from your email</label><input id="oc-code" class="oc-in" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required placeholder="123456">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Checking…':'Verify and sign in')+'</button></div><div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-oa="resend"'+(ui.cool>0||ui.busy?' disabled':'')+'>'+(ui.cool>0?'Resend in '+ui.cool+'s':'Resend code')+'</button><button class="btn sm" type="button" data-oa="back">Change email</button></div></form>');
   return card('Save your progress','<button class="btn pri" type="button" data-oa="google" style="width:100%">Continue with Google</button><p class="mut" style="text-align:center;margin:12px 0">or use your email</p><form data-f="email" novalidate><p class="mut" style="margin-bottom:12px">Sign in to keep your skills, streaks and projects on every device. You can keep using OfCourse without an account.</p><label class="lbl" for="oc-email">Email</label><input id="oc-email" class="oc-in" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="'+esc(ui.email)+'">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending…':'Email me a code')+'</button></div><p class="mut" style="font-size:.8rem;margin-top:12px">We store your email and your progress, and nothing else. No password needed. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p></form>');
@@ -162,7 +210,7 @@ function act(a){
   if(a==='close')closeM();
   else if(a==='back'){ui.step='email';ui.err='';mrender()}
   else if(a==='resend'){if(ui.cool<=0&&ui.email)sendCode(ui.email)}
-  else if(a==='sync'){pull()}
+  else if(a==='sync'){pull()}else if(a==='others'){signOthers()}
   else if(a==='google'){google()}
   else if(a==='out'){sb.auth.signOut().then(function(){closeM();toast('Signed out. Your progress stays on this device.')})}
 }
@@ -190,7 +238,7 @@ window.__ocMerge=mergeSnap;
 css();mountHeader();
 try{var pm=sessionStorage.getItem('oc-msg');if(pm){sessionStorage.removeItem('oc-msg');toast(pm)}}catch(e){}
 window.addEventListener('online',function(){if(user)pull()});
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&user&&Date.now()-lastPull>30000)pull()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&user&&Date.now()-lastPull>120000)pull()});
 var sc=document.createElement('script');sc.src=LIB;
 sc.onload=function(){
   try{
