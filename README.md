@@ -21,6 +21,8 @@ Live: https://ofcourse-neon.vercel.app
 
 To add a course: copy `courses/_template.json`, fill it in, add an optional `<id>.map.json`, add the id and name to `courses/index.json`, and add it to the picker in `scope.js`. `tools/make_physio.py` is the generator that produced the Physiology JSON.
 
+Every lesson must have a `yt` field: the YouTube search term shown under it. If one is missing, the page searches for the lesson title followed by "tutorial for beginners".
+
 ## Run locally
 
     python3 -m http.server 8000
