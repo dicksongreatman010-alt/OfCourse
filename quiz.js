@@ -2,7 +2,7 @@
 'use strict';
 /* Lesson quizzes. A lesson listed in quizbank.json is marked done (and earns XP) only after a pass.
    Light check: answers are in the page files and the wait is stored on this device only. */
-var KEY='ofcourse-quizzes-v1',SIZE=10,PASS=7,WAIT=36e5,BIO=['excel','stats','python','r','bioinfo'],PHY=['pecg','pspiro','pvitals','pcalc','pstats'],PH=window.OC_LOADED==='physio',IDS=PH?PHY:BIO,FILE=PH?'quizbank-physio.json':'quizbank.json';
+var KEY='ofcourse-quizzes-v1',SIZE=10,PASS=7,WAIT=36e5,BIO=['excel','stats','python','r','bioinfo'],PHY=['pecg','pspiro','pvitals','pcalc','pstats','pcvresp','pneuro','pendo','ppharm','pex'],PH=window.OC_LOADED==='physio',IDS=PH?PHY:BIO,FILE=PH?'quizbank-physio.json':'quizbank.json';
 var bank=null,loading=null,allow=false,run=null,box=null,back=null;
 function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}}
 function rec(id){return store()[id]||{}}
