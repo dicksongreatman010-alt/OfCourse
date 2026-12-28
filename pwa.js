@@ -27,7 +27,7 @@ function sw(){
     var c=navigator.connection||{};if(c.saveData)return;
     setTimeout(function(){
       fetch('courses/index.json').then(function(r){return r.json()}).then(function(j){
-        var m=(j&&j.mapped)||{},urls=['quizbank.json'];
+        var m=(j&&j.mapped)||{},urls=['quizbank.json','quizbank-physio.json'];
         Object.keys(m).forEach(function(id){if(id==='biochem')return;['','.map','.extras','.learn'].forEach(function(s){urls.push('courses/'+id+s+'.json')})});
         if(reg.active)reg.active.postMessage({type:'precache',urls:urls});
       }).catch(function(){});
