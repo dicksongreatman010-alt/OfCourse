@@ -97,7 +97,7 @@ if(want&&i.value!==want&&(i.value===''||i.value==='B.Sc. Biochemistry'||i.value=
 function mount(){
 var h=route(),land=!C.id&&h!=='cv'&&h!=='pick'&&!!window.OCLanding;
 document.documentElement.toggleAttribute('data-landing',land);
-if(land){if(!app.querySelector('#ld')){app.innerHTML=window.OCLanding.html();window.OCLanding.mount(app);document.title='OfCourse: your degree is the start'}return}
+if(land){if(!app.querySelector('#ld')){app.innerHTML=window.OCLanding.html();window.OCLanding.mount(app);document.title='OfCourse: career guides and skills roadmaps for Nigerian students'}return}
 if(h==='pick'||(!C.id&&h!=='cv')){if(!app.querySelector('#oc-p')){app.innerHTML=pick();document.title='Choose your course · OfCourse';clearCur()}return}
 if(!mapped()&&gated(h)){if(!app.querySelector('#oc-w')){app.innerHTML=wip();document.title=name()+' · OfCourse'}return}
 if(h==='cv'){cvfix();return}
