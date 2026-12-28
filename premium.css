@@ -39,3 +39,10 @@ main{padding-bottom:120px!important}
 #oc-t,#oc-at{bottom:98px!important}
 }
 @media print{body::before,body::after{display:none}}
+
+/* header fit: keep brand, course chip and sign-in on one tidy row */
+.top-in{gap:8px}
+.top-in .brand{flex:0 1 auto;min-width:0;white-space:nowrap}
+html #oc-cc{display:inline-flex;align-items:center;justify-content:center;text-align:center;flex:0 1 auto;min-width:0;max-width:132px;padding:0 12px;line-height:1}
+html #oc-ab.btn{flex:none;white-space:nowrap;justify-content:center;text-align:center;padding:0 14px;line-height:1}
+@media (max-width:360px){.top-in{padding-left:10px;padding-right:10px}.top-in .brand svg{width:28px}html #oc-cc{max-width:96px;padding:0 9px;font-size:.74rem}html #oc-ab.btn{padding:0 10px;font-size:.82rem}}
