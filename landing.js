@@ -120,32 +120,146 @@ var css=[
 '@keyframes ldjump{40%{translate:0 -26px}}',
 '.ld-lite *,.ld-lite *:before,.ld-lite *:after{animation:none!important}.ld-lite .ld-deco,.ld-lite .ld-conf,.ld-lite .ld-sp{display:none}.ld-lite .ld-w{opacity:1}',
 '@media (prefers-reduced-motion:reduce){.ld *,.ld *:before,.ld *:after{animation:none!important}.ld-deco,.ld-conf,.ld-sp{display:none}.ld-w{opacity:1!important}.ld-h em{background-size:100% 40%;transition:none}.ld-t.ld-r{transform:none}}',
+'.ld-hc{display:grid;gap:18px;justify-items:start;width:100%}',
+'.ld-sb{width:100%;max-width:540px;position:relative;display:grid;gap:8px}',
+'.ld-sl{font:700 .9rem var(--body);letter-spacing:.01em}',
+'.ld-sw{display:flex;gap:8px;align-items:stretch}',
+'.ld-si{flex:1;min-width:0;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid rgba(20,18,15,.2);background:#fff;color:#14120F;font:600 1rem var(--body);box-shadow:0 10px 24px -16px rgba(20,18,15,.5);transition:border-color .25s,box-shadow .25s}',
+'.ld-si:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(11,107,99,.18),0 10px 24px -16px rgba(20,18,15,.5)}',
+'.ld-go{flex:none;min-height:56px;padding:0 18px;border:0;border-radius:16px;background:var(--or);color:#14120F;font:800 .95rem var(--body);cursor:pointer;box-shadow:0 12px 24px -14px rgba(255,138,61,.9);transition:transform .3s var(--pop),filter .2s}',
+'.ld-go:hover{filter:brightness(1.05)}.ld-go:active{transform:scale(.96)}',
+'.ld-sh{margin:0;font-size:.82rem;opacity:.7}',
+'.ld-sr{position:absolute;left:0;right:0;top:calc(100% - 28px);z-index:8;margin:0;padding:6px;list-style:none;background:#fff;color:#14120F;border:1px solid rgba(20,18,15,.14);border-radius:16px;box-shadow:0 24px 40px -18px rgba(20,18,15,.55);max-height:280px;overflow:auto;animation:ldpopin .25s var(--pop)}',
+'.ld-sr[hidden]{display:none}',
+'@keyframes ldpopin{from{opacity:0;transform:translateY(-6px) scale(.98)}}',
+'.ld-sr button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:600 .98rem var(--body);text-align:left;cursor:pointer}',
+'.ld-sr button:hover,.ld-sr button[aria-selected=true]{background:#E3F1EE}',
+'.ld-sr img{width:30px;height:30px;border-radius:8px;background:#E6DFD2;padding:3px;flex:none}',
+'.ld-sr b{flex:1;font-weight:700}.ld-sr em{font:700 .68rem var(--body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#E6DFD2;color:#14120F}.ld-sr em.ok{background:#0B6B63;color:#fff}',
+'.ld-tr{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}',
+'.ld-tr li{display:inline-flex;align-items:center;gap:6px;font:600 .8rem var(--body);padding:6px 11px;border-radius:99px;border:1.5px solid rgba(20,18,15,.16);background:rgba(255,255,255,.5)}',
+'.ld-tr li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}',
+'@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ld-a .ld-tr li{background:rgba(255,255,255,.06);border-color:rgba(230,223,210,.22)}}',
+':root[data-theme=dark] .ld-a .ld-tr li{background:rgba(255,255,255,.06);border-color:rgba(230,223,210,.22)}',
+'.ld-hero .ld-av{width:min(46vw,210px)}',
+'@media (min-width:760px){.ld-hero .ld-av{width:min(100%,320px)}}',
+'.ld-steps{display:grid;gap:14px;width:100%;grid-template-columns:1fr}',
+'@media (min-width:760px){.ld-steps{grid-template-columns:repeat(3,1fr)}}',
+'.ld-stp{display:grid;gap:8px;padding:20px;border-radius:22px;border:1.5px solid rgba(20,18,15,.16);position:relative}',
+'.ld-stp i{font:800 .8rem var(--body);font-style:normal;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--teal);color:#fff}',
+'.ld-stp b{font:800 1.15rem var(--display)}.ld-stp p{margin:0;font-size:.95rem;line-height:1.5;opacity:.82}',
+'@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ld-a .ld-stp{border-color:rgba(230,223,210,.2)}}',
+':root[data-theme=dark] .ld-a .ld-stp{border-color:rgba(230,223,210,.2)}',
+'.ld-gap{height:190px}.ld-gap img{height:180px}.ld-barrier{height:120px}',
+'.ld-pv .ld-two{align-items:center}',
+'.ld-tabs{display:grid;gap:8px;width:100%;max-width:420px}',
+'.ld-tab{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(230,223,210,.2);background:transparent;color:inherit;font:700 .98rem var(--body);cursor:pointer;transition:background .3s,border-color .3s,transform .3s var(--pop)}',
+'.ld-tab small{display:block;font-weight:500;font-size:.8rem;opacity:.7;margin-top:2px}',
+'.ld-tab span{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(79,195,181,.18);color:var(--bt);font-weight:800}',
+'.ld-tab[aria-selected=true]{background:rgba(79,195,181,.14);border-color:var(--bt);transform:translateX(4px)}',
+'.ld-phone{position:relative;width:min(70vw,268px);aspect-ratio:9/18.2;border-radius:38px;border:9px solid #1d2b29;background:#E6DFD2;box-shadow:0 40px 60px -28px rgba(0,0,0,.8),0 0 0 2px #2a3d3a;overflow:hidden;justify-self:center;color:#14120F}',
+'.ld-phone:before{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:70px;height:16px;border-radius:99px;background:#1d2b29;z-index:3}',
+'.ld-pg{position:absolute;inset:0;padding:34px 12px 12px;opacity:0;transform:translateX(22px);transition:opacity .5s var(--e),transform .6s var(--e);pointer-events:none;display:grid;gap:8px;align-content:start}',
+'.ld-pg.on{opacity:1;transform:none}',
+'.ld-pg h4{margin:0 0 2px;font:800 .95rem var(--display)}.ld-pg h4 small{display:block;font:600 .62rem var(--body);opacity:.6;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}',
+'.ld-fc{background:#fff;border-radius:14px;padding:9px 10px;border:1px solid rgba(20,18,15,.1);display:grid;gap:3px}.ld-fc b{font:800 .74rem var(--display)}.ld-fc span{font-size:.6rem;opacity:.7;line-height:1.3}',
+'.ld-fc i{font:700 .56rem var(--body);font-style:normal;color:#0B6B63}',
+'.ld-sk{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:9px 10px;border:1px solid rgba(20,18,15,.1);font:700 .7rem/1.25 var(--body)}',
+'.ld-sk em{margin-left:auto;font:600 .58rem var(--body);font-style:normal;opacity:.6;white-space:nowrap}',
+'.ld-sk u{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #0B6B63;display:grid;place-items:center;text-decoration:none;font-size:.6rem;color:#fff}.ld-sk.d u{background:#0B6B63}',
+'.ld-pr{display:grid;justify-items:center;gap:8px;margin-top:6px}.ld-pr svg{width:112px;height:112px;transform:rotate(-90deg)}.ld-pr circle{fill:none;stroke-width:10;stroke-linecap:round}',
+'.ld-pr .t{stroke:rgba(20,18,15,.12)}.ld-pr .f{stroke:#0B6B63;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s var(--e) .3s}.ld-pg.on .f{stroke-dashoffset:38}',
+'.ld-pn{position:absolute;left:0;right:0;top:42px;text-align:center;font:800 1.5rem var(--display)}',
+'.ld-ch{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ld-ch span{font:700 .6rem var(--body);padding:5px 9px;border-radius:99px;background:#fff;border:1px solid rgba(20,18,15,.12)}',
+'.ld-gd{display:grid;gap:12px;width:100%;grid-template-columns:1fr}',
+'@media (min-width:640px){.ld-gd{grid-template-columns:repeat(2,1fr)}}@media (min-width:980px){.ld-gd{grid-template-columns:repeat(4,1fr)}}',
+'.ld-g{display:grid;gap:6px;padding:18px;border-radius:20px;border:1.5px solid rgba(230,223,210,.2);color:inherit;text-decoration:none;transition:transform .4s var(--pop),border-color .3s,background .3s}',
+'.ld-g:hover,.ld-g:focus-visible{transform:translateY(-4px);border-color:var(--bt);background:rgba(79,195,181,.08)}',
+'.ld-g small{font:700 .68rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--or)}.ld-g b{font:800 1.05rem/1.25 var(--display)}.ld-g span{font-size:.88rem;opacity:.75;line-height:1.45}',
+'.ld-faq{display:grid;gap:10px;width:100%;max-width:760px}',
+'.ld-faq details{border-radius:16px;border:1.5px solid rgba(20,18,15,.16);padding:0;overflow:hidden;transition:border-color .3s,background .3s}',
+'.ld-faq details[open]{border-color:var(--teal);background:rgba(11,107,99,.06)}',
+'.ld-faq summary{cursor:pointer;list-style:none;padding:16px 50px 16px 18px;font:700 1rem/1.3 var(--body);position:relative}.ld-faq summary::-webkit-details-marker{display:none}',
+'.ld-faq summary:after{content:"+";position:absolute;right:16px;top:50%;translate:0 -50%;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:26px;transition:transform .35s var(--pop)}',
+'.ld-faq details[open] summary:after{transform:rotate(45deg)}',
+'.ld-faq p{margin:0;padding:0 18px 18px;font-size:.96rem;line-height:1.55;opacity:.85}',
+'@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ld-a .ld-faq details{border-color:rgba(230,223,210,.2)}}',
+':root[data-theme=dark] .ld-a .ld-faq details{border-color:rgba(230,223,210,.2)}',
+'.ld-btn2{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:700 1rem var(--body);cursor:pointer;text-decoration:none;transition:transform .3s var(--pop),background .3s}',
+'.ld-btn2:hover{background:rgba(255,255,255,.08)}.ld-btn2:active{transform:scale(.97)}',
+'.ld-bs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}',
+'@media (prefers-reduced-motion:reduce){.ld-pg{transition:none}.ld-sr{animation:none}}',
 ].join('');
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function t(id,label,tag,i){return '<button class="ld-t ld-r" style="--i:'+i+'" data-oc-c="'+id+'"><span class="ld-ic"><img src="'+I+'icon-'+id+'.png" alt="" width="48" height="48"></span><b>'+label+'</b><small>'+tag+'</small></button>'}
 function pill(cx,label,k){return '<g class="pl'+(k?' pk2':'')+'"><rect x="'+(cx-40)+'" y="10" width="80" height="30" rx="15"/><text x="'+cx+'" y="29">'+label+'</text></g>'}
+var SPK='<i class="ld-sp" style="--dx:60px;--dy:-70px"></i><i class="ld-sp" style="--dx:-30px;--dy:-90px"></i><i class="ld-sp" style="--dx:90px;--dy:-30px"></i><i class="ld-sp" style="--dx:20px;--dy:-110px"></i><i class="ld-sp" style="--dx:-60px;--dy:-40px"></i><i class="ld-sp" style="--dx:110px;--dy:-80px"></i><i class="ld-sp" style="--dx:40px;--dy:-20px"></i><i class="ld-sp" style="--dx:-20px;--dy:-60px"></i>';
+var CRS=[['med', 'Medicine and Surgery'], ['nurs', 'Nursing'], ['pharm', 'Pharmacy'], ['mls', 'Medical Laboratory Science'], ['ph', 'Public Health'], ['biochem', 'Biochemistry'], ['physio', 'Physiology'], ['micro', 'Microbiology'], ['chem', 'Chemistry'], ['phys', 'Physics'], ['cs', 'Computer Science'], ['eng', 'Engineering'], ['acc', 'Accounting'], ['econ', 'Economics'], ['biz', 'Business Administration'], ['law', 'Law'], ['sociology', 'Sociology'], ['mass', 'Mass Communication']];
 function html(){
-var ck='<span class="ld-ck"><svg viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>';
-var fork='<svg class="ld-fork ld-r" viewBox="0 0 320 230" role="img" aria-label="A path that splits into four career tracks, with one track chosen">'+
-'<path style="--d:0" pathLength="1" d="M160 224V142"/>'+
-'<path style="--d:2" pathLength="1" d="M160 142C160 98 50 106 50 44"/>'+
-'<path class="pk" style="--d:3" pathLength="1" d="M160 142C160 102 125 104 125 44"/>'+
-'<path style="--d:2" pathLength="1" d="M160 142C160 102 195 104 195 44"/>'+
-'<path style="--d:3" pathLength="1" d="M160 142C160 98 270 106 270 44"/>'+
-pill(50,'Research')+pill(125,'NGOs',1)+pill(195,'HR')+pill(270,'Policy')+'</svg>';
+var gp='/guides/';
+var rows=[['pre','SIWES','SIWES guide for Nigerian students','How long it lasts, how to get a placement and fill the logbook.','siwes-guide-for-nigerian-students'],['cv','CV','CV for fresh graduates in Nigeria','What goes on it when you have no work experience.','cv-for-fresh-graduates-in-nigeria'],['iv','Interviews','Interview questions for fresh graduates','How to answer the ones that come up every time.','job-interview-questions-for-fresh-graduates-nigeria'],['ny','NYSC','NYSC and your career','Use camp, SAED and your placement on purpose.','nysc-service-year-career-guide']];
+var guides=rows.map(function(r,n){return '<a class="ld-g ld-r" style="--i:'+(n+1)+'" href="'+gp+r[4]+'/"><small>'+r[1]+'</small><b>'+r[2]+'</b><span>'+r[3]+'</span></a>'}).join('');
+var faq=[['Is OfCourse really free?','Yes. The guides, roadmaps, quizzes and CV builder are free to use. You do not need a card.'],['Which courses are ready?','Biochemistry, Physiology and Sociology are fully mapped, and you can pick from 18 courses. If yours is not ready, tell us and we will email you when it is.'],['Do I need an account?','No. Your progress is saved on your phone. A free account (email code or Google) lets you keep it on every device.'],['Does it work offline?','Yes. Install it from your browser menu and it keeps working on weak data after the first load.'],['Is my data safe?','Your progress stays in your browser unless you sign in. Read the privacy policy for what is stored and how to delete it.'],['Where do the facts come from?','From real adverts, regulator pages and university sources, and the guides show the month they were checked. Rules change, so always confirm with the employer or council.']].map(function(f){return '<details class="ld-r"><summary>'+f[0]+'</summary><p>'+f[1]+(f[0]==='Is my data safe?'?' <a href="/privacy.html" style="color:inherit">Privacy policy</a>':'')+'</p></details>'}).join('');
+var steps=[['1','Pick your course','Search for it above. Biochemistry, Physiology and Sociology are fully mapped.'],['2','Take the 2-minute quiz','See which career tracks fit you, with the real jobs and employers in each.'],['3','Build skills and your CV','Follow free skills in order, tick them off and watch your readiness grow.']].map(function(x,n){return '<div class="ld-stp ld-r" style="--i:'+n+'"><i>'+x[0]+'</i><b>'+x[1]+'</b><p>'+x[2]+'</p></div>'}).join('');
 return '<div class="ld" id="ld">'+
-'<section class="ld-s ld-a ld-hero"><div class="ld-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ld-in"><div style="display:grid;gap:22px;justify-items:start"><p class="ld-k ld-r">For Nigerian university students</p><h1 class="ld-h ld-r" style="--i:1">Your degree is the start. Your <em>skills</em> take you further.</h1><p class="ld-p ld-r" style="--i:2">OfCourse shows you the real jobs in your field and the free skills that get you hired.</p><a class="ld-btn ld-r" style="--i:3" href="#pick">Find my path</a></div><img class="ld-av ld-r" style="--i:2" src="'+A+'avatar-think.webp" alt="A student in a graduation cap, thinking about what comes next" width="395" height="720"></div></section>'+
-'<section class="ld-s ld-b"><div class="ld-in"><h2 class="ld-h2 ld-r">A degree opens the door. The first job asks for more.</h2><p class="ld-p ld-r" style="--i:1">Employers look for experience, practical skills and a clear CV. Many courses never spell out which ones.</p><div class="ld-gap ld-r" style="--i:2"><img src="'+A+'avatar-walk.webp" alt="" width="121" height="220"><div class="ld-barrier">Experience<br>Skills<br>A CV</div><i class="ld-sp" style="--dx:60px;--dy:-70px"></i><i class="ld-sp" style="--dx:-30px;--dy:-90px"></i><i class="ld-sp" style="--dx:90px;--dy:-30px"></i><i class="ld-sp" style="--dx:20px;--dy:-110px"></i><i class="ld-sp" style="--dx:-60px;--dy:-40px"></i><i class="ld-sp" style="--dx:110px;--dy:-80px"></i><i class="ld-sp" style="--dx:40px;--dy:-20px"></i><i class="ld-sp" style="--dx:-20px;--dy:-60px"></i></div></div></section>'+
-'<section class="ld-s ld-a"><div class="ld-in"><p class="ld-k ld-r">Step 1</p><h2 class="ld-h2 ld-r" style="--i:1">Start with your course.</h2><p class="ld-p ld-r" style="--i:2">Pick yours and see what is mapped for it. We add more courses every week or two.</p><div class="ld-tiles">'+t('biochem','Biochemistry','Career tracks, quiz and skills roadmap',3)+t('physio','Physiology','Career tracks, quiz and skills roadmap',4)+t('sociology','Sociology','Career tracks, quiz and skills roadmap',5)+'<a class="ld-t ld-r" style="--i:6" href="#pick"><span class="ld-ic"><img src="'+I+'icon-other.png" alt="" width="48" height="48"></span><b>All 18 courses</b><small>Not yet mapped? Tell us yours.</small></a></div></div></section>'+
-'<section class="ld-s ld-b"><div class="ld-in ld-two"><div style="display:grid;gap:18px;justify-items:start"><p class="ld-k ld-r">Step 2</p><h2 class="ld-h2 ld-r" style="--i:1">See the real career tracks.</h2><p class="ld-p ld-r" style="--i:2">Every course splits into the jobs graduates actually do. Take a short quiz, then follow the track that fits you.</p><p class="ld-eg ld-r" style="--i:3">Example: Sociology</p></div>'+fork+'</div></section>'+
-'<section class="ld-s ld-a"><div class="ld-in ld-two"><div style="display:grid;gap:18px;justify-items:start"><p class="ld-k ld-r">Step 3</p><h2 class="ld-h2 ld-r" style="--i:1">Build skills, one milestone at a time.</h2><p class="ld-p ld-r" style="--i:2">Each track comes with free skills in a clear order. Tick them off and watch your readiness grow.</p><ul class="ld-ml ld-r" style="--i:3"><li class="d" style="--i:0">'+ck+'Survey design and mobile data collection</li><li class="d" style="--i:1">'+ck+'Statistics software (jamovi)</li><li style="--i:2"><span class="ld-ck" style="opacity:.4"></span>Interviews and qualitative coding</li></ul><p class="ld-eg">Example: Sociology, Social research track</p></div><div style="display:grid;justify-items:center;gap:8px"><div class="ld-ring ld-r" style="--i:2" data-n="62"><svg viewBox="0 0 120 120"><circle class="ld-rt" cx="60" cy="60" r="52"/><circle class="ld-rf" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="ld-pc"><b>0%</b><small>ready for this track</small></div></div><img class="ld-av ld-r" style="--i:3;width:min(44vw,210px)" src="'+A+'avatar-climb.webp" alt="" width="216" height="394"></div></div></section>'+
-'<section class="ld-s ld-b ld-end"><div class="ld-conf" aria-hidden="true"></div><div class="ld-in" style="justify-items:center;text-align:center"><img class="ld-av ld-r" src="'+A+'avatar-cheer.webp" alt="" width="395" height="720"><h2 class="ld-h2 ld-r" style="--i:1">Ready when you are.</h2><p class="ld-p ld-r" style="--i:2">Free to use. Build your CV in the same place.</p><a class="ld-btn ld-r" style="--i:3" href="#pick">Choose your course</a><p class="ld-p" style="margin-top:22px;font-size:.9rem">Career guides: <a style="color:inherit" href="/biochemistry/">Biochemistry</a> · <a style="color:inherit" href="/physiology/">Physiology</a> · <a style="color:inherit" href="/sociology/">Sociology</a></p></div></section></div>';
+'<section class="ld-s ld-a ld-hero"><div class="ld-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ld-in"><div class="ld-hc"><p class="ld-k ld-r">For Nigerian university students</p><h1 class="ld-h ld-r" style="--i:1">Your degree is the start. Your <em>skills</em> take you further.</h1><p class="ld-p ld-r" style="--i:2">See the real jobs in your field, take a 2-minute quiz to find the one that fits, and start the free skills that get you hired.</p>'+
+'<div class="ld-sb ld-r" style="--i:3"><label class="ld-sl" for="oc-o">Start here: what do you study?</label><div class="ld-sw"><input id="oc-o" class="ld-si" type="text" role="combobox" aria-expanded="false" aria-controls="ld-sr" aria-autocomplete="list" autocomplete="off" autocapitalize="words" maxlength="60" placeholder="Type your course"><button class="ld-go" type="button" id="ld-go">Take the quiz</button></div><ul class="ld-sr" id="ld-sr" role="listbox" hidden></ul><p class="ld-sh">2 minutes. Free. No account needed.</p></div>'+
+'<ul class="ld-tr ld-r" style="--i:4"><li>Free</li><li>No card</li><li>Works offline</li><li>Saved on your phone</li></ul></div><img class="ld-av ld-r" style="--i:2" src="'+A+'avatar-think.webp" alt="A student in a graduation cap, thinking about what comes next" width="395" height="720"></div></section>'+
+'<section class="ld-s ld-b"><div class="ld-in"><h2 class="ld-h2 ld-r">A degree opens the door. The first job asks for more.</h2><p class="ld-p ld-r" style="--i:1">Employers look for experience, practical skills and a clear CV. Many courses never spell out which ones.</p><div class="ld-gap ld-r" style="--i:2"><img src="'+A+'avatar-walk.webp" alt="" width="121" height="220"><div class="ld-barrier">Experience<br>Skills<br>A CV</div>'+SPK+'</div></div></section>'+
+'<section class="ld-s ld-a"><div class="ld-in"><p class="ld-k ld-r">How it works</p><h2 class="ld-h2 ld-r" style="--i:1">Three steps from confused to ready.</h2><div class="ld-steps">'+steps+'</div></div></section>'+
+'<section class="ld-s ld-b ld-pv"><div class="ld-in ld-two"><div style="display:grid;gap:18px;justify-items:start;width:100%"><p class="ld-k ld-r">See it first</p><h2 class="ld-h2 ld-r" style="--i:1">Everything you need, on your phone.</h2><p class="ld-p ld-r" style="--i:2">Tap a tab to preview the app. These are examples from the real content.</p><div class="ld-tabs ld-r" style="--i:3" role="tablist"><button class="ld-tab" role="tab" aria-selected="true" data-pv="0"><span>1</span><div>Career fields<small>Roles, employers and rules</small></div></button><button class="ld-tab" role="tab" aria-selected="false" data-pv="1"><span>2</span><div>Skills roadmap<small>Free lessons in order</small></div></button><button class="ld-tab" role="tab" aria-selected="false" data-pv="2"><span>3</span><div>Your progress<small>Readiness and streaks</small></div></button></div></div>'+
+'<div class="ld-phone ld-r" style="--i:2" aria-hidden="true">'+
+'<div class="ld-pg on"><h4>Career fields<small>Example: Biochemistry</small></h4><div class="ld-fc"><b>Clinical and diagnostic biochemistry</b><span>Hospital and private laboratories</span><i>Chemical pathology analyst</i></div><div class="ld-fc"><b>Pharma and drug discovery</b><span>Manufacturers and research institutes</span><i>QC analyst · Research associate</i></div><div class="ld-fc"><b>Biotech and molecular biology</b><span>Genomics centres and research units</span><i>Molecular lab technician</i></div><div class="ld-fc"><b>Bioinformatics and data</b><span>Public-health labs and remote teams</span><i>Bioinformatics assistant</i></div></div>'+
+'<div class="ld-pg"><h4>Skills roadmap<small>Example: Physiology</small></h4><div class="ld-sk d"><u>&#10003;</u>Spreadsheets for lab data<em>8 h</em></div><div class="ld-sk d"><u>&#10003;</u>Vital signs and BP technique<em>4 h</em></div><div class="ld-sk"><u></u>ECG basics<em>10 h</em></div><div class="ld-sk"><u></u>Spirometry basics<em>6 h</em></div><div class="ld-sk"><u></u>Biostatistics essentials<em>10 h</em></div></div>'+
+'<div class="ld-pg"><h4>Your progress<small>Example</small></h4><div class="ld-pr"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52"/><circle class="f" cx="60" cy="60" r="52" pathLength="100"/></svg><div class="ld-pn">62%</div><b style="font:700 .72rem var(--body)">ready for this track</b></div><div class="ld-ch"><span>5-day streak</span><span>3 of 8 skills</span></div><div class="ld-sk d"><u>&#10003;</u>Lesson quiz passed<em>8/10</em></div></div></div></div></section>'+
+'<section class="ld-s ld-a"><div class="ld-in"><p class="ld-k ld-r">Courses</p><h2 class="ld-h2 ld-r" style="--i:1">Start with your course.</h2><p class="ld-p ld-r" style="--i:2">Pick yours and see what is mapped for it. We add more courses every week or two.</p><div class="ld-tiles">'+t('biochem','Biochemistry','Career tracks, quiz and skills roadmap',3)+t('physio','Physiology','Career tracks, quiz and skills roadmap',4)+t('sociology','Sociology','Career tracks, quiz and skills roadmap',5)+'<a class="ld-t ld-r" style="--i:6" href="#pick"><span class="ld-ic"><img src="'+I+'icon-other.png" alt="" width="48" height="48"></span><b>All 18 courses</b><small>Not yet mapped? Tell us yours.</small></a></div></div></section>'+
+'<section class="ld-s ld-b"><div class="ld-in"><p class="ld-k ld-r">Free guides</p><h2 class="ld-h2 ld-r" style="--i:1">Read these before your first application.</h2><div class="ld-gd">'+guides+'</div><a class="ld-r" style="--i:5;color:inherit;font-weight:700" href="/guides/">See all guides</a></div></section>'+
+'<section class="ld-s ld-a"><div class="ld-in"><p class="ld-k ld-r">Questions</p><h2 class="ld-h2 ld-r" style="--i:1">Good to know.</h2><div class="ld-faq">'+faq+'</div></div></section>'+
+'<section class="ld-s ld-b ld-end"><div class="ld-conf" aria-hidden="true"></div><div class="ld-in" style="justify-items:center;text-align:center"><img class="ld-av ld-r" src="'+A+'avatar-cheer.webp" alt="" width="395" height="720"><h2 class="ld-h2 ld-r" style="--i:1">Ready when you are.</h2><p class="ld-p ld-r" style="--i:2">Pick your course, take the quiz and get your first roadmap in two minutes.</p><div class="ld-bs ld-r" style="--i:3"><a class="ld-btn" href="#top-pick" data-ld="start">Take the quiz</a><button class="ld-btn2" type="button" data-ld="auth">Create a free account</button></div><p class="ld-p" style="margin-top:22px;font-size:.9rem">Career guides: <a style="color:inherit" href="/biochemistry/">Biochemistry</a> · <a style="color:inherit" href="/physiology/">Physiology</a> · <a style="color:inherit" href="/sociology/">Sociology</a></p></div></section></div>';
 }
 function tween(el){var b=el.querySelector('.ld-pc b'),n=+el.getAttribute('data-n'),s=null;function f(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/1500),e=1-Math.pow(1-p,3);b.textContent=Math.round(n*e)+'%';if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 function on(el){el.classList.add('ld-on');if(el.classList.contains('ld-t'))setTimeout(function(){el.classList.add('ld-done')},1600);if(el.hasAttribute('data-n'))tween(el)}
 function words(h){var n=0;(function walk(p){[].slice.call(p.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.nodeValue.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return}var sp=document.createElement('span');sp.className='ld-w';sp.style.setProperty('--w',n++);sp.textContent=w;f.appendChild(sp)});p.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})})(h)}
 function confetti(root){var box=root.querySelector('.ld-conf');if(!box)return;var cols=['#FF8A3D','#4FC3B5','#E6DFD2','#0B6B63'],h='';for(var i=0;i<26;i++){h+='<i style="--x:'+(4+i*3.7)%100+'%;--dx:'+(((i*37)%90)-45)+'px;--r:'+(((i*53)%720)-360)+'deg;--d:'+((i%9)*0.12).toFixed(2)+'s;--c:'+cols[i%4]+'"></i>'}box.innerHTML=h}
-function mount(root){
+
+function wire(root){
+var inp=root.querySelector('#oc-o'),list=root.querySelector('#ld-sr'),go=root.querySelector('#ld-go');
+if(!inp||!list)return;
+var mp=window.OC_MAPPED||{biochem:1},sel=-1;
+function esc2(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function match(q){q=q.trim().toLowerCase();var a=CRS.filter(function(c){return !q||c[1].toLowerCase().indexOf(q)>-1||c[0].indexOf(q)===0});return a.sort(function(x,y){return (mp[y[0]]?1:0)-(mp[x[0]]?1:0)}).slice(0,7)}
+function render(){
+ var q=inp.value,a=match(q),h=a.map(function(c,i){return '<li role="presentation"><button type="button" role="option" aria-selected="'+(i===sel)+'" data-oc-c="'+c[0]+'" data-go="quiz"><img src="'+I+'icon-'+c[0]+'.png" alt="" width="30" height="30" onerror="this.style.display=\'none\'"><b>'+c[1]+'</b><em class="'+(mp[c[0]]?'ok':'')+'">'+(mp[c[0]]?'Ready':'Soon')+'</em></button></li>'}).join('');
+ var exact=a.some(function(c){return c[1].toLowerCase()===q.trim().toLowerCase()});
+ if(q.trim()&&!exact)h+='<li role="presentation"><button type="button" role="option" data-oc-other="1" data-go="quiz"><img src="'+I+'icon-other.png" alt="" width="30" height="30" onerror="this.style.display=\'none\'"><b>Use \u201c'+esc2(q.trim().slice(0,40))+'\u201d as my course</b><em>Tell us</em></button></li>';
+ list.innerHTML=h;list.hidden=!h;inp.setAttribute('aria-expanded',h?'true':'false');
+}
+function pickFirst(){var b=list.querySelector('[aria-selected=true]')||list.querySelector('button');if(b)b.click();else{inp.focus();render()}}
+function mark(n){var bs=list.querySelectorAll('button');if(!bs.length)return;sel=(n+bs.length)%bs.length;[].forEach.call(bs,function(b,i){b.setAttribute('aria-selected',i===sel)});bs[sel].scrollIntoView&&bs[sel].scrollIntoView({block:'nearest'})}
+inp.addEventListener('focus',function(){sel=-1;render()});
+inp.addEventListener('input',function(){sel=-1;render()});
+inp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();if(list.hidden)render();mark(sel+1)}else if(e.key==='ArrowUp'){e.preventDefault();mark(sel-1)}else if(e.key==='Enter'){e.preventDefault();pickFirst()}else if(e.key==='Escape'){list.hidden=true;inp.setAttribute('aria-expanded','false')}});
+go.addEventListener('click',function(){if(!inp.value.trim()){inp.focus();render();return}pickFirst()});
+document.addEventListener('click',function(e){if(!root.contains(e.target)||(!e.target.closest('.ld-sb'))){list.hidden=true;inp.setAttribute('aria-expanded','false')}});
+}
+/* remember that the visitor came for the quiz, so the app opens it after they pick a course */
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-go="quiz"]');if(t){try{sessionStorage.setItem('oc-go','quiz:'+Date.now())}catch(x){}}},true);
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('[data-ld]');if(!a)return;
+ var k=a.getAttribute('data-ld');
+ if(k==='start'){e.preventDefault();var i=document.getElementById('oc-o');if(i){i.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){i.focus()},500)}}
+ if(k==='auth'){e.preventDefault();var b=document.getElementById('oc-ab');if(b)b.click()}
+});
+function phone(root){
+ var tabs=[].slice.call(root.querySelectorAll('.ld-tab')),pgs=[].slice.call(root.querySelectorAll('.ld-pg')),cur=0,timer=null,user=false;
+ if(!tabs.length)return;
+ function show(n){cur=n;tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===n)});pgs.forEach(function(p,i){p.classList.toggle('on',i===n)})}
+ tabs.forEach(function(t,i){t.addEventListener('click',function(){user=true;clearInterval(timer);show(i)})});
+ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var ph=root.querySelector('.ld-phone');
+ if(!calm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(timer);if(e.isIntersecting&&!user)timer=setInterval(function(){show((cur+1)%tabs.length)},4200)})},{threshold:.4}).observe(ph)}
+}
+function mount(root){wire(root);phone(root);
 var lite=false;try{var cn=navigator.connection||{};lite=!!(cn.saveData||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))}catch(e){}
 var rc=root.classList?root:document.getElementById('ld');if(lite&&rc)rc.classList.add('ld-lite');
 var hh=root.querySelector('h1.ld-h');if(hh&&!hh.querySelector('.ld-w'))words(hh);

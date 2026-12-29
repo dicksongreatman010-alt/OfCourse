@@ -101,6 +101,7 @@ if(land){if(!app.querySelector('#ld')){app.innerHTML=window.OCLanding.html();win
 if(h==='pick'||(!C.id&&h!=='cv')){if(!app.querySelector('#oc-p')){app.innerHTML=pick();document.title='Choose your course · OfCourse';clearCur()}return}
 if(!mapped()&&gated(h)){if(!app.querySelector('#oc-w')){app.innerHTML=wip();document.title=name()+' · OfCourse'}return}
 if(h==='cv'){cvfix();return}
+if(h==='home'&&C.id&&mapped()){var g=null;try{g=sessionStorage.getItem('oc-go');sessionStorage.removeItem('oc-go')}catch(e){}if(g&&g.indexOf('quiz:')===0&&Date.now()-parseInt(g.slice(5),10)<120000){location.hash='quiz';return}}
 if(h==='home')home();
 }
 function doNotify(b){
