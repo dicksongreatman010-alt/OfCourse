@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tell us about you | OfCourse</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0B1413">
+<style>
+:root{--paper:#E6DFD2;--ink:#14120F;--teal:#0B6B63;--bt:#4FC3B5;--or:#FF8A3D;--dark:#0B1413}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:radial-gradient(120% 90% at 85% -10%,#12433F 0,var(--dark) 60%);color:#E6DFD2;padding:26px 18px 34px}
+.w{max-width:560px;margin:0 auto}.br{font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;color:#E6DFD2;text-decoration:none}
+h1{font-size:1.8rem;line-height:1.15;margin:18px 0 8px;letter-spacing:-.02em}header p{margin:0;opacity:.8}
+form,.done{max-width:560px;margin:-18px auto 40px;background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 24px 40px -26px rgba(20,18,15,.5);display:grid;gap:16px}
+label,.lb{display:grid;gap:6px;font-weight:700;font-size:.92rem}label small,.lb small{font-weight:500;opacity:.65}
+input,select,textarea{width:100%;min-height:50px;padding:0 14px;border:1.5px solid rgba(20,18,15,.22);border-radius:14px;font:600 1rem system-ui,sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:92px;padding:12px 14px;font-weight:500;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(11,107,99,.16)}
+.rt{display:flex;gap:8px}.rt button{flex:1;min-height:50px;border:1.5px solid rgba(20,18,15,.22);border-radius:14px;background:#fff;font:800 1.05rem system-ui;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
+.rt button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);transform:scale(1.08)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.9rem}.ck input{width:22px;min-height:22px;margin-top:2px;flex:none}
+.go{min-height:54px;border:0;border-radius:999px;background:var(--or);color:var(--ink);font:800 1.05rem system-ui;cursor:pointer;box-shadow:0 14px 26px -14px rgba(255,138,61,.9)}.go[disabled]{opacity:.6}
+.er{color:#b3261e;font-weight:700;font-size:.9rem;min-height:1em}.hp{position:absolute;left:-9999px}.sm{font-size:.82rem;opacity:.7}
+.done[hidden],form[hidden]{display:none}.done{text-align:center;justify-items:center}.done h2{margin:0;font-size:1.5rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:800 1rem system-ui;text-decoration:none;border:0;cursor:pointer}
+.wa{background:#1FAF55;color:#fff}.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+</style></head><body>
+<header><div class="w"><a class="br" href="/">OfCourse</a><h1>Tell us about you</h1><p>Takes about a minute. It helps us add your course and your university first.</p></div></header>
+<form id="f" novalidate>
+<label>Your university<input id="uni" list="unis" autocomplete="off" maxlength="120" placeholder="Start typing, e.g. University of Ilorin" required><datalist id="unis"><option value="University of Lagos"><option value="University of Ibadan"><option value="Obafemi Awolowo University"><option value="University of Nigeria, Nsukka"><option value="Ahmadu Bello University"><option value="University of Benin"><option value="University of Ilorin"><option value="University of Port Harcourt"><option value="Nnamdi Azikiwe University"><option value="Federal University of Technology, Akure"><option value="Federal University of Technology, Minna"><option value="Federal University of Technology, Owerri"><option value="Lagos State University"><option value="Olabisi Onabanjo University"><option value="Ladoke Akintola University of Technology"><option value="University of Calabar"><option value="University of Uyo"><option value="University of Jos"><option value="Bayero University Kano"><option value="Usmanu Danfodiyo University"><option value="Covenant University"><option value="Babcock University"><option value="Afe Babalola University"><option value="Landmark University"><option value="Bowen University"><option value="Redeemer's University"><option value="Federal University of Agriculture, Abeokuta"><option value="Michael Okpara University of Agriculture, Umudike"><option value="Delta State University"><option value="Rivers State University"><option value="Ambrose Alli University"><option value="Adekunle Ajasin University"><option value="Kaduna State University"><option value="Benue State University"><option value="Nasarawa State University"><option value="Kwara State University"><option value="Ebonyi State University"><option value="Federal University, Oye-Ekiti"></datalist></label>
+<label>Your course<input id="course" list="crs" autocomplete="off" maxlength="80" placeholder="e.g. Physiology" required><datalist id="crs"><option value="Medicine and Surgery"><option value="Nursing"><option value="Pharmacy"><option value="Medical Laboratory Science"><option value="Public Health"><option value="Biochemistry"><option value="Physiology"><option value="Microbiology"><option value="Chemistry"><option value="Physics"><option value="Computer Science"><option value="Engineering"><option value="Accounting"><option value="Economics"><option value="Business Administration"><option value="Law"><option value="Sociology"><option value="Mass Communication"></datalist></label>
+<label>Your level<select id="level" required><option value="">Choose one</option><option>100 level</option><option>200 level</option><option>300 level</option><option>400 level</option><option>500 level or above</option><option>Graduate</option><option>NYSC</option></select></label>
+<label>How did you hear about OfCourse?<select id="source"><option value="">Choose one</option><option>WhatsApp</option><option>Instagram</option><option>X (Twitter)</option><option>TikTok</option><option>A friend</option><option>A lecturer</option><option>Google</option><option>Other</option></select></label>
+<div class="lb">How useful has OfCourse been so far? <small>1 is not useful, 5 is very useful</small><div class="rt" id="rt"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button></div></div>
+<label>What did you like most? <small>Optional</small><textarea id="liked" maxlength="600"></textarea></label>
+<label>What is missing, or what should we add? <small>Optional</small><textarea id="missing" maxlength="600"></textarea></label>
+<label>WhatsApp number or email <small>Optional. Only if we may contact you about OfCourse.</small><input id="contact" maxlength="120" autocomplete="off" placeholder="e.g. 0801 234 5678"></label>
+<label class="ck"><input type="checkbox" id="ok"><span>You may contact me about OfCourse updates. I can ask to stop at any time.</span></label>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="er" id="er" role="alert"></div>
+<button class="go" id="go" type="submit">Send</button>
+<p class="sm" style="margin:0">We store this with no link to your name unless you share contact details. See the <a href="/privacy.html">privacy policy</a>.</p>
+</form>
+<div class="done" id="done" hidden><div style="font-size:2.4rem">&#127881;</div><h2>Thank you!</h2><p>Your answers help us add your course sooner. One more favour: send OfCourse to two coursemates.</p><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn alt" id="cp" type="button">Copy the link</button><a class="btn alt" href="/">Open OfCourse</a></div>
+<script>
+(function(){var SB='https://oacpyrlihpplfqbqmvxk.supabase.co',KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hY3B5cmxpaHBwbGZxYnFtdnhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDQ0NTUsImV4cCI6MjExMzg4MDQ1NX0.AuiZ4yiUUZN4P8FHwHYE1ROWJB4Jh4mHoTyliEPhncg";
+var $=function(i){return document.getElementById(i)},rating=null,NAMES={med:'Medicine and Surgery',nurs:'Nursing',pharm:'Pharmacy',mls:'Medical Laboratory Science',ph:'Public Health',biochem:'Biochemistry',physio:'Physiology',micro:'Microbiology',chem:'Chemistry',phys:'Physics',cs:'Computer Science',eng:'Engineering',acc:'Accounting',econ:'Economics',biz:'Business Administration',law:'Law',sociology:'Sociology',mass:'Mass Communication'};
+try{var c=JSON.parse(localStorage.getItem('ofcourse-course-v1')||'null');if(c&&c.id)$('course').value=c.id==='other'?(c.other||''):(NAMES[c.id]||'')}catch(e){}
+[].forEach.call($('rt').children,function(b,i){b.addEventListener('click',function(){rating=i+1;[].forEach.call($('rt').children,function(x,j){x.setAttribute('aria-pressed',j===i)})})});
+function aid(){try{return localStorage.getItem('ofcourse-anon-v1')||null}catch(e){return null}}
+$('f').addEventListener('submit',function(e){e.preventDefault();var er=$('er');er.textContent='';
+if($('hp').value)return;
+var u=$('uni').value.trim(),co=$('course').value.trim(),lv=$('level').value,ct=$('contact').value.trim();
+if(u.length<2){er.textContent='Please enter your university.';$('uni').focus();return}
+if(co.length<2){er.textContent='Please enter your course.';$('course').focus();return}
+if(!lv){er.textContent='Please choose your level.';$('level').focus();return}
+var b={university:u,course:co,level:lv,source:$('source').value||null,rating:rating,liked:$('liked').value.trim()||null,missing:$('missing').value.trim()||null,contact:ct||null,contact_ok:!!(ct&&$('ok').checked),anon_id:aid()};
+$('go').disabled=true;$('go').textContent='Sending...';
+fetch(SB+'/rest/v1/feedback',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;
+$('f').hidden=true;$('done').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+var msg='I found OfCourse, a free app that shows real jobs, skills and a CV builder for Nigerian university students. Try it: https://ofcourse.com.ng';
+$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+$('cp').onclick=function(){try{navigator.clipboard.writeText('https://ofcourse.com.ng');$('cp').textContent='Copied'}catch(x){}}
+}).catch(function(){$('go').disabled=false;$('go').textContent='Send';er.textContent='Could not send. Check your connection and try again.'})});
+})();
+</script></body></html>
