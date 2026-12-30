@@ -2,7 +2,7 @@
 'use strict';
 /* Lesson quizzes. A lesson listed in quizbank.json is marked done (and earns XP) only after a pass.
    Light check: answers are in the page files and the wait is stored on this device only. */
-var KEY='ofcourse-quizzes-v1',SIZE=10,PASS=7,WAIT=36e5,BIO=['excel','stats','python','r','bioinfo'],PHY=['pecg','pspiro','pvitals','pcalc','pstats','pcvresp','pneuro','pendo','ppharm','pex'],PH=window.OC_LOADED==='physio',SO=['so-stats','so-design','so-qual','so-me'],SC=window.OC_LOADED==='sociology',IDS=PH?PHY:SC?SO:BIO,FILE=PH?'quizbank-physio.json':SC?'courses/sociology.quizbank.json':'quizbank.json',QUOTA={i:3,a:4,x:3},LABEL={i:'Intermediate',a:'Advanced',x:'Expert'};
+var KEY='ofcourse-quizzes-v1',SIZE=10,PASS=7,WAIT=36e5,BIO=['excel','stats','python','r','bioinfo'],PHY=['pecg','pspiro','pvitals','pcalc','pstats','pcvresp','pneuro','pendo','ppharm','pex'],PH=window.OC_LOADED==='physio',SO=['so-stats','so-design','so-qual','so-me','so-excel','so-kobo','so-vis','so-policy'],SC=window.OC_LOADED==='sociology',IDS=PH?PHY:SC?SO:BIO,FILE=PH?'quizbank-physio.json':SC?'courses/sociology.quizbank.json':'quizbank.json',QUOTA={i:3,a:4,x:3},LABEL={i:'Intermediate',a:'Advanced',x:'Expert'};
 var bank=null,loading=null,allow=false,run=null,box=null,back=null;
 function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}}
 function rec(id){return store()[id]||{}}
