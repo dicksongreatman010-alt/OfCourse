@@ -46,6 +46,11 @@
       "source": "/physiology/further-study-and-switching",
       "destination": "/physiology/postgraduate-study-and-scholarships/",
       "permanent": true
+    },
+    {
+      "source": "/sociology/social-work-and-community-welfare",
+      "destination": "/sociology/community-welfare-and-development/",
+      "permanent": true
     }
   ]
 }
