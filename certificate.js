@@ -27,7 +27,7 @@ var CSS='.ct-ov{position:fixed;inset:0;z-index:1100;background:rgba(11,20,19,.92
 '.ct-fine{margin-top:3mm;position:relative;font:400 2.5mm var(--sans);color:var(--mute)}'+
 '@media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important}body>*:not(.ct-ov){display:none!important}.ct-ov{position:static!important;background:none!important;overflow:visible!important}.ct-bar,.ct-note{display:none!important}.ct-stage{display:block!important;zoom:1!important;padding:0!important}.ct-sheet{box-shadow:none!important}}';
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function fonts(){if(document.getElementById('ct-fonts'))return;var l=document.createElement('link');l.id='ct-fonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;600&family=Pinyon+Script&display=swap';document.head.appendChild(l)}
+function fonts(){if(document.getElementById('ct-fonts'))return;var l=document.createElement('link');l.id='ct-fonts';l.rel='stylesheet';l.href='fonts/fonts.css';document.head.appendChild(l)}
 function savedName(){try{var n=localStorage.getItem(NKEY);if(n)return n}catch(e){}
   try{var u=window.OCAuthGet&&window.OCAuthGet().user,m=u&&u.user_metadata||{};return String(m.full_name||m.name||'').trim()}catch(e){return ''}}
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%10000;return('000'+h).slice(-4)}
