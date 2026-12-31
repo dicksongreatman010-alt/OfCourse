@@ -68,20 +68,25 @@ function finish(){
   }).join('');
   var pass=score>=PASS,r=rec(id),was=done(id);
   r.best=Math.max(r.best||0,score);
-  if(pass){r.passed=1;r.until=0}else r.until=Date.now()+WAIT;
+  if(pass){r.passed=1;r.until=0;if(!r.date)r.date=Date.now()}else r.until=Date.now()+WAIT;
   put(id,r);
   if(pass&&!was){var b=document.querySelector('.ck[data-skill="'+id+'"]');if(b){allow=true;b.click();allow=false}}
   var run0=run;run=null;
-  show('<h2>'+(pass?'Passed':'Not passed')+': '+score+' of '+SIZE+'</h2><p>'+(pass?(was?'You had already marked this lesson done.':'The lesson is now marked done.'):'Read the explanations, then retry in 1 hour with a new mix.')+'</p>'+(run0.tiered?'<p class="mut">'+['i','a','x'].filter(function(t){return tal[t]}).map(function(t){return LABEL[t]+' '+tal[t][0]+'/'+tal[t][1]}).join(' \u00b7 ')+'</p>':'')+X+rows+'<div class="qz-row">'+X+'</div>');
+  show('<h2>'+(pass?'Passed':'Not passed')+': '+score+' of '+SIZE+'</h2><p>'+(pass?(was?'You had already marked this lesson done.':'The lesson is now marked done.'):'Read the explanations, then retry in 1 hour with a new mix.')+'</p>'+(run0.tiered?'<p class="mut">'+['i','a','x'].filter(function(t){return tal[t]}).map(function(t){return LABEL[t]+' '+tal[t][0]+'/'+tal[t][1]}).join(' \u00b7 ')+'</p>':'')+(pass?'<p><button class="btn pri" data-qz="cert" data-id="'+id+'">Get your certificate</button></p>':'')+X+rows+'<div class="qz-row">'+X+'</div>');
+}
+function cert(id){
+  var r=rec(id),d=document.querySelector('details[data-id="'+id+'"] .st'),o={skill:d?d.textContent.trim():id,course:PH?'Physiology':SC?'Sociology':'Biochemistry',date:r.date||Date.now(),score:r.best||SIZE};
+  if(window.OCCert)return window.OCCert.open(o);
+  var sc=document.createElement('script');sc.src='certificate.js';sc.onload=function(){window.OCCert.open(o)};sc.onerror=function(){show('<h2>Certificate did not load</h2><p>Check your connection and try again.</p>'+X)};document.head.appendChild(sc);
 }
 function decorate(){
   IDS.forEach(function(id){
     document.querySelectorAll('details[data-id="'+id+'"] .sb').forEach(function(sb){
       var p=sb.querySelector('.qz-go'),d=done(id),r=rec(id);
       var text=(d?'Practise quiz':'Take the quiz')+(r.best!==undefined?' · best '+r.best+'/'+SIZE:'');
-      if(!p){p=document.createElement('p');p.className='qz-go';p.innerHTML='<button class="btn pri" data-qz="open" data-id="'+id+'"></button>';sb.appendChild(p)}
+      if(!p){p=document.createElement('p');p.className='qz-go';p.innerHTML='<button class="btn pri" data-qz="open" data-id="'+id+'"></button> <button class="btn" data-qz="cert" data-id="'+id+'" hidden>Certificate</button>';sb.appendChild(p)}
       else if(p!==sb.lastElementChild)sb.appendChild(p);
-      var b=p.firstChild;if(b.textContent!==text)b.textContent=text;
+      var b=p.firstChild;if(b.textContent!==text)b.textContent=text;var cb=p.querySelector('[data-qz=cert]');if(cb)cb.hidden=!r.passed;
     });
   });
 }
@@ -90,7 +95,7 @@ document.addEventListener('click',function(e){
   if(t){
     var a=t.getAttribute('data-qz');
     if(a==='open')open(t.getAttribute('data-id'));
-    else if(a==='close')close();
+    else if(a==='close')close();else if(a==='cert')cert(t.getAttribute('data-id'));
     else if(run&&a==='pick'){run.pick[run.i]=+t.getAttribute('data-j');draw()}
     else if(run&&a==='prev'&&run.i){run.i--;draw()}
     else if(run&&a==='next'){run.i++;draw()}
