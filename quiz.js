@@ -80,8 +80,9 @@ function cert(id){
   var sc=document.createElement('script');sc.src='certificate.js';sc.onload=function(){window.OCCert.open(o)};sc.onerror=function(){show('<h2>Certificate did not load</h2><p>Check your connection and try again.</p>'+X)};document.head.appendChild(sc);
 }
 function decorate(){
+  document.querySelectorAll('.rm-c [data-qz="cert"]').forEach(function(b){b.hidden=!rec(b.getAttribute('data-id')).passed});
   IDS.forEach(function(id){
-    document.querySelectorAll('details[data-id="'+id+'"] .sb').forEach(function(sb){
+    document.querySelectorAll('details[data-id="'+id+'"] .sb,.rm-c[data-id="'+id+'"] .sb').forEach(function(sb){
       var p=sb.querySelector('.qz-go'),d=done(id),r=rec(id);
       var text=(d?'Practise quiz':'Take the quiz')+(r.best!==undefined?' · best '+r.best+'/'+SIZE:'');
       if(!p){p=document.createElement('p');p.className='qz-go';p.innerHTML='<button class="btn pri" data-qz="open" data-id="'+id+'"></button> <button class="btn" data-qz="cert" data-id="'+id+'" hidden>Certificate</button>';sb.appendChild(p)}

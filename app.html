@@ -108,6 +108,36 @@ button.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)
 .fm{display:flex;justify-content:space-between;font:500 .72rem var(--mono);letter-spacing:.04em;color:var(--muted);margin-top:auto;padding-top:6px;text-transform:uppercase}
 .fc .bar{margin-top:2px}
 .sks{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.rm{list-style:none;margin:18px 0 0;padding:0}
+.rm-div{padding:6px 0 14px}.rm-div .lbl{display:inline-block}
+.rm-s{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding-bottom:16px}
+.rm-n{display:flex;flex-direction:column;align-items:center;grid-column:1;grid-row:1}
+.rm-n::after{content:"";flex:1;border-left:3px dashed var(--line);margin-top:6px}
+.rm-s.done .rm-n::after{border-left:3px solid var(--teal)}
+.rm-s:last-child .rm-n::after{display:none}
+.rm-n .ck,.rm-n .lk{width:36px;height:36px;margin:0;border-radius:50%}
+.rm-n .ck{background:var(--surface)}.rm-n .ck[aria-pressed="true"]{background:var(--teal)}
+.rm-s.now .ck{border-color:var(--accent);box-shadow:0 0 0 5px rgba(255,138,61,.28);animation:rmp 2.2s ease-in-out infinite}
+@keyframes rmp{50%{box-shadow:0 0 0 9px rgba(255,138,61,.08)}}
+.lk{display:grid;place-items:center;border:2px solid var(--line);color:var(--muted);background:var(--surface)}
+.rm-c{grid-column:2;grid-row:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.rm-c h3{margin:0}.rm-s.now .rm-c{border:2px solid var(--accent)}
+.rm-s.lock .rm-c{background:transparent;border-style:dashed}.rm-s.lock .st{color:var(--muted)}
+.rm-m{margin:6px 0 0;font-size:.9rem}
+.rm-tag{font:700 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rm-r{margin-top:8px}.rm-c [hidden]{display:none!important}
+.rm-c .sb{margin-top:6px}
+.rm-pre{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rm-pre li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.rm-pre .pd{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;color:var(--bg);margin-top:1px}
+.rm-pre li.done .pd{background:var(--teal);border-color:var(--teal)}.rm-pre li.now .pd{border-color:var(--accent)}.rm-pre li.lock{color:var(--muted)}.rm-pre li.lock .pd{color:var(--muted);border-color:var(--line)}
+.rm-pre .meta{display:block}
+@media (min-width:760px){
+.rm-s{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}
+.rm-n{grid-column:2}
+.rm-s.a .rm-c{grid-column:1;margin-right:6px}.rm-s.b .rm-c{grid-column:3;margin-left:6px}
+.rm-div{text-align:center}}
+@media (prefers-reduced-motion:reduce){.rm-s.now .ck{animation:none}}
 .sk{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .sk.xq{display:block!important}
 .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);background:transparent;color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0;margin-top:1px}
@@ -297,6 +327,35 @@ function skillRow(id){
   return '<li class="sk'+(d?' done':'')+'"><button class="ck" data-skill="'+id+'" aria-pressed="'+d+'" aria-label="'+(d?'Mark as not done: ':'Mark as done: ')+s.title+'">'+(d?CHECK:'')+'</button>'+
   '<details data-id="'+id+'"><summary><span class="st">'+s.title+'</span><span class="meta">About '+s.hrs+' h · '+s.cat+'</span></summary><div class="sb"><p>'+s.why+'</p><p><b>First step.</b> '+s.first+'</p><ul class="res">'+res+'</ul>'+yt+'</div></details></li>';
 }
+var REV={};
+var LOCKI='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function skBody(id){
+  var s=sMap[id];
+  var res=s.res.map(function(r){var n=r.n?' <span>'+r.n+'</span>':'';return r.u?'<li><a href="'+r.u+'" target="_blank" rel="noopener noreferrer">'+r.t+' \u2197</a>'+n+'</li>':'<li>'+r.t+n+'</li>'}).join('');
+  var q=s.yt||s.title+' tutorial for beginners';
+  return '<div class="sb"><p>'+s.why+'</p><p><b>First step.</b> '+s.first+'</p><ul class="res">'+res+'</ul><p class="yt"><b>Search YouTube:</b> <a href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer">'+q+' \u2197</a></p></div>';
+}
+/* A skill opens when every skill before it on the track is done. Skills already ticked stay open. */
+function roadState(f){var seq=f.core.concat(f.help).filter(function(id){return sMap[id]}),fo=0;while(fo<seq.length&&S.done[seq[fo]])fo++;return{seq:seq,fo:fo}}
+function roadmap(f){
+  var st=roadState(f),seq=st.seq,fo=st.fo,out='<ol class="rm">';
+  seq.forEach(function(id,i){
+    var s=sMap[id],d=!!S.done[id],now=!d&&i===fo,lock=!d&&i>fo;
+    if(i===0)out+='<li class="rm-div"><span class="lbl">Start here</span></li>';
+    if(i===f.core.length&&i<seq.length)out+='<li class="rm-div"><span class="lbl">Then add: skills that set you apart</span></li>';
+    var node=lock?'<span class="rm-n"><span class="lk" role="img" aria-label="Locked">'+LOCKI+'</span></span>':'<span class="rm-n"><button class="ck" data-skill="'+id+'" aria-pressed="'+d+'" aria-label="'+(d?'Mark as not done: ':'Mark as done: ')+s.title+'">'+(d?CHECK:'')+'</button></span>';
+    var meta='<span class="meta">About '+s.hrs+' h \u00b7 '+s.cat+'</span>',card;
+    if(lock)card='<div class="rm-c"><h3 class="st">'+s.title+'</h3>'+meta+'<p class="mut rm-m">Locked. Finish \u201c'+sMap[seq[fo]].title+'\u201d to open this one.</p></div>';
+    else if(now)card='<div class="rm-c" data-id="'+id+'"><span class="rm-tag">Your next step</span><h3 class="st">'+s.title+'</h3>'+meta+skBody(id)+'</div>';
+    else card='<div class="rm-c" data-id="'+id+'"><h3 class="st">'+s.title+'</h3>'+meta+'<div class="row rm-r"><button class="btn sm" data-act="rev" data-id="'+id+'" aria-expanded="'+!!REV[id]+'">'+(REV[id]?'Hide lesson':'Review lesson')+'</button><button class="btn sm" data-qz="cert" data-id="'+id+'" hidden>Certificate</button></div>'+(REV[id]?skBody(id):'')+'</div>';
+    out+='<li class="rm-s '+(d?'done':now?'now':'lock')+' '+(i%2?'b':'a')+'">'+node+card+'</li>';
+  });
+  return out+'</ol>';
+}
+function roadPeek(f){
+  var st=roadState(f);
+  return '<ol class="rm-pre">'+st.seq.map(function(id,i){var d=!!S.done[id],now=!d&&i===st.fo,lock=!d&&i>st.fo;return '<li class="'+(d?'done':now?'now':'lock')+'"><span class="pd" aria-hidden="true">'+(d?CHECK:lock?LOCKI:'')+'</span><span>'+sMap[id].title+'<span class="meta"> About '+sMap[id].hrs+' h</span></span></li>'}).join('')+'</ol>';
+}
 function skillList(ids){return '<ul class="sks">'+ids.map(skillRow).join('')+'</ul>'}
 function fieldCard(f){
   var r=ready(f);
@@ -313,7 +372,7 @@ function vHome(){
   return '<section class="hero"><div><span class="lbl">For Nigerian biochemistry students</span><h1 style="margin-top:12px">Lower the barrier to your first biochemistry job.</h1><p class="lead">See what biochemists actually do in eight fields, find the one that suits you, and start the skills you can learn online this week.</p><div class="row" style="margin-top:22px"><a class="btn pri" href="#quiz">Find my field</a><a class="btn" href="#fields">Browse fields</a></div></div>'+
   '<div><div class="panel" style="padding:14px 14px 12px">'+eg(.7,false,"hero-cat")+LEGEND+'<p class="mut" style="margin-top:10px;font-size:.85rem">Illustration. In a reaction, a catalyst lowers the energy needed to get started. Each skill you finish does the same for your career.</p></div></div></section>'+cont+
   '<section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Explore</b><span>Read what each field involves day to day.</span></li><li><b>Match</b><span>Answer eight quick questions to see where you fit.</span></li><li><b>Follow a roadmap</b><span>Get the skills in order, each with free resources.</span></li><li><b>Track it</b><span>Tick off skills and watch your readiness rise.</span></li></ol></section>'+
-  '<section class="sec"><h2>Start this week</h2><p class="mut" style="margin:-6px 0 12px">Short skills you can begin today with a phone or laptop.</p>'+skillList(quick)+'</section>'+
+  '<section class="sec"><h2>Start this week</h2><p class="mut" style="margin:-6px 0 12px">Pick a field, then follow its road map one skill at a time.</p><div class="row">'+(S.target&&fMap[S.target]?'<a class="btn pri" href="#plan">Open my road map</a>':'<a class="btn pri" href="#quiz">Find my field</a><a class="btn" href="#fields">Browse fields</a>')+'</div></section>'+
   '<section class="sec"><h2>Eight fields</h2><div class="fgrid">'+FIELDS.map(fieldCard).join('')+'</div></section>'+foot();
 }
 function vFields(){
@@ -326,7 +385,7 @@ function vField(id){
   '<div class="panel" style="padding:14px 14px 12px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="lbl">Readiness</span><span class="big" style="font-size:2rem">'+pct(r)+'%</span></div>'+eg(r,false)+LEGEND+'</div></section>'+
   '<section class="sec two"><div><h2>What you actually do</h2><ul class="dot">'+f.does.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><h2>A day in the work</h2><p>'+f.day+'</p></div></section>'+
   '<section class="sec two"><div><h2>Entry roles</h2><ul class="chips">'+f.roles.map(function(x){return '<li class="chip">'+x+'</li>'}).join('')+'</ul></div><div><h2>Where to look in Nigeria</h2><ul class="dot">'+f.where.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></section>'+
-  '<section class="sec"><h2>Your roadmap</h2><h3 style="margin:0 0 6px">Start here</h3><p class="mut" style="margin-bottom:8px">Core skills for this field.</p>'+skillList(f.core)+'<h3 style="margin:26px 0 6px">Then add</h3><p class="mut" style="margin-bottom:8px">Skills that set you apart.</p>'+skillList(f.help)+'</section>'+
+  '<section class="sec"><h2>Your roadmap</h2><p class="mut" style="margin-bottom:12px">Skills for this field, in order. Each one opens when you finish the one before it.</p>'+roadPeek(f)+'<div class="row" style="margin-top:16px"><button class="btn pri" data-act="road" data-id="'+f.id+'">'+(isT?'Open my road map':'Start this road map')+'</button></div></section>'+
   '<section class="sec"><h2>Pathway</h2><ol class="path">'+f.path.map(function(p){return '<li><span class="lbl" style="padding-top:3px">'+p[0]+'</span><span>'+p[1]+'</span></li>'}).join('')+'</ol></section>'+
   '<section class="sec"><h2>Reality check</h2><div class="note">'+f.real+'</div></section>'+foot();
 }
@@ -345,13 +404,7 @@ function vQuiz(){
   q.o.map(function(o,i){return '<button class="opt" data-ans="'+i+'" aria-pressed="'+(QZ.a[QZ.i]===i)+'">'+o[0]+'</button>'}).join('')+'</div>'+
   '<div class="row" style="margin-top:18px">'+(QZ.i>0?'<button class="btn sm" data-act="prev">Back</button>':'')+(S.quiz?'<button class="btn sm" data-act="cancel">Cancel</button>':'')+'</div>';
 }
-function vSkills(){
-  var cats=["All","Digital","Lab & quality","Knowledge","Career"];
-  var list=SKILLS.filter(function(s){return (FILTER.cat==="All"||s.cat===FILTER.cat)&&(!FILTER.quick||s.hrs<=6)});
-  return '<span class="lbl">Skills library</span><h1 style="margin:10px 0 0">Skills you can start now</h1><p class="lead">All free or free to start, and all learnable online. '+doneCount()+' of '+SKILLS.length+' done.</p>'+
-  '<ul class="chips" style="margin-top:20px" aria-label="Filter by type">'+cats.map(function(c){return '<li><button class="chip" data-act="cat" data-v="'+c+'" aria-pressed="'+(FILTER.cat===c)+'">'+c+'</button></li>'}).join('')+'<li><button class="chip" data-act="quick" aria-pressed="'+FILTER.quick+'">Under 6 hours</button></li></ul>'+
-  '<div style="margin-top:18px">'+(list.length?skillList(list.map(function(s){return s.id})):'<p class="mut">No skills match these filters.</p>')+'</div>'+foot();
-}
+function vSkills(){return vPlan()}
 function vPlan(){
   var f=S.target&&fMap[S.target];
   if(!f){return '<span class="lbl">My plan</span><h1 style="margin:10px 0 0">Choose a target field</h1><p class="lead">Your plan tracks the skills for one field at a time. Pick a field below, or take the quiz first.</p><div class="row" style="margin-top:18px"><a class="btn pri" href="#quiz">Find my field</a></div><div class="fgrid" style="margin-top:26px">'+FIELDS.map(function(x){return '<div class="fc"><h3>'+x.name+'</h3><p>'+x.tag+'</p><div class="row" style="margin-top:4px"><button class="btn sm pri" data-target="'+x.id+'" aria-pressed="false">Set as target</button><a class="btn sm" href="#field-'+x.id+'">Read</a></div></div>'}).join('')+'</div>'+foot()}
@@ -359,7 +412,7 @@ function vPlan(){
   return '<span class="lbl">My plan</span><h1 style="margin:10px 0 0">'+f.name+'</h1><section class="fhead" style="margin-top:20px"><div class="panel"><span class="lbl">Readiness</span><div class="big" style="margin:6px 0 10px">'+pct(r)+'%</div><div class="bar" aria-hidden="true"><i style="width:'+pct(r)+'%"></i></div>'+
   '<p style="margin-top:12px">'+(ns?'<b>Next up:</b> '+sMap[ns].title+' (about '+sMap[ns].hrs+' h).':'<b>Every skill for this field is done.</b> Talk to someone working in it, and start applying.')+'</p><p class="mut" style="margin-top:6px">'+doneCount()+' of '+SKILLS.length+' skills done across the whole library.</p></div>'+
   '<div class="panel" style="padding:14px 14px 12px">'+eg(r,false)+LEGEND+'</div></section>'+
-  '<section class="sec"><h2>Start here</h2>'+skillList(f.core)+'<h2 style="margin-top:32px">Then add</h2>'+skillList(f.help)+'</section>'+
+  '<section class="sec"><h2>Your road map</h2><p class="mut" style="margin:-6px 0 4px">Finish each skill to open the next one.</p>'+roadmap(f)+'</section>'+
   '<section class="sec row"><a class="btn sm" href="#field-'+f.id+'">Field guide</a><button class="btn sm" data-target="'+f.id+'" aria-pressed="false">Change target</button>'+(CONFIRM?'<button class="btn sm" data-act="reset2">Tap again to erase all progress</button><button class="btn sm" data-act="cancelreset">Keep it</button>':'<button class="btn sm" data-act="reset">Reset progress</button>')+'</section>'+foot();
 }
 
@@ -407,7 +460,7 @@ function tween(){
 /* ---------- events ---------- */
 app.addEventListener("click",function(e){
   var t=e.target.closest("[data-skill],[data-target],[data-ans],[data-act]");if(!t)return;
-  if(t.dataset.skill){var id=t.dataset.skill;if(S.done[id])delete S.done[id];else S.done[id]=1;save();render(true);return}
+  if(t.dataset.skill){var id=t.dataset.skill,was=!!S.done[id];if(was)delete S.done[id];else S.done[id]=1;save();render(true);if(!was){var nn=app.querySelector('.rm-s.now');if(nn&&nn.scrollIntoView)nn.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}return}
   if(t.dataset.target){var id2=t.dataset.target;S.target=S.target===id2?null:id2;save();render(true);return}
   if(t.dataset.ans!==undefined){QZ.a[QZ.i]=+t.dataset.ans;if(QZ.i<Q.length-1){QZ.i++}else{S.quiz={scores:score(QZ.a)};QZ.active=false;save()}render();window.scrollTo(0,0);return}
   var a=t.dataset.act;
@@ -415,7 +468,7 @@ app.addEventListener("click",function(e){
   else if(a==="retake"){QZ={i:0,a:[],active:true};render();window.scrollTo(0,0)}
   else if(a==="cancel"){QZ.active=false;render();window.scrollTo(0,0)}
   else if(a==="cat"){FILTER.cat=t.dataset.v;render(true)}
-  else if(a==="quick"){FILTER.quick=!FILTER.quick;render(true)}
+  else if(a==="quick"){FILTER.quick=!FILTER.quick;render(true)}else if(a==="rev"){REV[t.dataset.id]=!REV[t.dataset.id];render(true)}else if(a==="road"){S.target=t.dataset.id;save();location.hash="plan"}
   else if(a==="reset"){CONFIRM=true;render(true)}
   else if(a==="cancelreset"){CONFIRM=false;render(true)}
   else if(a==="reset2"){S.done={};CONFIRM=false;save();render(true)}
