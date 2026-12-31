@@ -415,7 +415,7 @@ function vPlan(){
 }
 
 /* ---------- router ---------- */
-var NAV=[["home","Home",'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],["fields","Fields",'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],["quiz","Quiz",'<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],["skills","Skills",'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'],["plan","My plan",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>']];
+var NAV=[["home","Home",'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],["fields","Fields",'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],["quiz","Quiz",'<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],["courses","Course map",'<path d="M4 5.5l5-2 6 2 5-2v15l-5 2-6-2-5 2z"/><path d="M9 3.5v15M15 5.5v15"/>'],["plan","My plan",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>']];
 document.getElementById("dnav").innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" data-r="'+n[0]+'">'+n[1]+'</a>'}).join('');
 document.getElementById("tabs").innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" data-r="'+n[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg>'+n[1]+'</a>'}).join('');
 
