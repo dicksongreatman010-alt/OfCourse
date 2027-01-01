@@ -6,6 +6,7 @@ var KEY='ofcourse-quizzes-v1',SIZE=10,PASS=7,WAIT=36e5,BIO=['excel','stats','pyt
 var bank=null,loading=null,allow=false,run=null,box=null,back=null;
 function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}}
 function rec(id){return store()[id]||{}}
+window.OCQuiz={has:function(id){return IDS.indexOf(id)>-1},passed:function(id){return !!rec(id).passed}};
 function put(id,v){var s=store();s[id]=v;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function load(){
   if(bank)return Promise.resolve(bank);

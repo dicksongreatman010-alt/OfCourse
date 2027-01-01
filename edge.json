@@ -1,0 +1,367 @@
+{
+"excel": [
+"You can turn raw practical readings into clean tables, working formulas and clear charts while classmates still retype numbers by hand.",
+"Your rebuilt results table shows formulas, labelled axes and a chart that a lecturer or SIWES supervisor can check line by line.",
+"It opens data entry and reporting tasks during SIWES, and makes project write ups faster to finish and easier to mark."
+],
+"stats": [
+"You can choose the right test for your data and explain what a p-value does and does not tell you.",
+"Your rerun t-test on real practical data shows the output, the reasoning and a plain sentence stating the conclusion.",
+"It opens project analysis you can defend to a supervisor, and helps when reading papers or starting postgraduate research methods courses."
+],
+"python": [
+"You can write short scripts that process sequences or data files, where most classmates only use tools someone else built.",
+"Your solved Rosalind problems are public, checkable code that show you can think through a biological problem in steps.",
+"It is often asked for in bioinformatics, data and remote roles, and it opens computational projects and postgraduate work."
+],
+"r": [
+"You can load a dataset, summarise it and run statistical tests in R code that anyone can rerun exactly.",
+"Your scripts and plots from a course dataset show a supervisor your method, not only your final numbers.",
+"It opens biostatistics tasks, academic lab analysis work and research projects where R is the group's standard tool."
+],
+"bioinfo": [
+"You can find a protein in UniProt, run BLAST on its sequence and explain what the matches mean.",
+"Your enzyme comparison across two species is a one page piece of work a lecturer can check against the databases.",
+"It opens sequence analysis in final year projects, research lab placements and later computational biology or drug discovery study."
+],
+"galaxy": [
+"You can run a real genomics workflow from browser tools alone, before you have written any code.",
+"Your saved Galaxy workflow is a shareable link that shows each step, tool and setting you used.",
+"It opens bioinformatics project topics and research group tasks, and gives you something to discuss when you apply for lab placements."
+],
+"structure": [
+"You can open a protein structure, find its active site and explain how a substrate or drug might fit.",
+"Your labelled ChimeraX image of lysozyme is a thesis quality figure that you made yourself rather than copied from a paper.",
+"It opens structural biology and enzymology projects, and helps you follow drug binding discussions in journal clubs and seminars."
+],
+"sql": [
+"You can pull exactly the rows you need from a table with a query, instead of scrolling through spreadsheets.",
+"Your saved queries on a sample dataset show joins, filters and grouping that anyone can run and check.",
+"It opens tasks involving lab information systems, patient or sample records and large biological databases, and entry level data roles."
+],
+"cheminfo": [
+"You can look up a drug's target and activity data and dock it to a protein on an ordinary computer.",
+"Your docking result, with the ChEMBL data beside it, shows a supervisor that you understand early stage drug screening.",
+"It opens drug discovery projects and computational chemistry topics, and is a useful talking point for postgraduate applications in pharmacology."
+],
+"plasmid": [
+"You can plan a cloning experiment on screen, including primers and plasmid features, before anyone touches a pipette.",
+"Your annotated plasmid map and primer pair give a supervisor a concrete design they can review and comment on.",
+"It opens molecular biology projects and research lab placements where planning experiments properly saves time and reagents."
+],
+"lit": [
+"You can find relevant papers quickly, keep them organised in Zotero and cite them correctly without last minute panic.",
+"Your ten paper library with one line notes proves you have read around your topic before you start writing.",
+"It opens a stronger project proposal, a faster literature review chapter and a better start to any postgraduate application."
+],
+"sciwrite": [
+"You can explain a scientific result in short, plain sentences that a reader outside your course can follow.",
+"Your rewritten abstract and introduction show before and after writing that a lecturer or supervisor can compare directly.",
+"It opens report and SOP writing tasks at work, and supports freelance editing and grant or thesis writing later."
+],
+"datavis": [
+"You can turn a table of results into one honest figure with units, labels and error bars.",
+"Your redrawn paper figure sits beside the original, so a lecturer can see exactly what you improved.",
+"It opens clearer project reports, conference posters and quality reports where a reader should see the result within seconds."
+],
+"present": [
+"You can explain your project simply and in order to someone who has not studied your subject.",
+"Your five slide talk, tested on an outsider, shows that the message survives without jargon and long paragraphs.",
+"It opens seminar slots, poster sessions and interviews, where short clear presenters tend to be remembered by panels."
+],
+"glp": [
+"You can keep a notebook so detailed that another person could repeat your practical without asking you anything.",
+"Your dated and signed notebook pages show a supervisor that your results are traceable from the bench to the report.",
+"It opens placements in regulated labs and quality roles, where traceable records are checked before your data is trusted."
+],
+"gmpqc": [
+"You can read a standard operating procedure and name its parts, then spot when a step has been skipped.",
+"Your breakdown of a sample SOP shows purpose, scope, procedure and records in your own words.",
+"It is often asked for in QC placements and entry level quality roles in pharmaceutical, food and drinks companies."
+],
+"biosafety": [
+"You can look at a practical and name its hazards, the controls needed and how the waste must be handled.",
+"Your one page risk assessment is a real document a lab supervisor can read and discuss with you.",
+"It opens supervised bench access in busier labs, and gives you a confident answer when interviewers ask about safety."
+],
+"virtuallab": [
+"You can practise PCR or gel electrophoresis steps and explain each one, even where equipment is limited at your school.",
+"Your written protocol in your own words shows a supervisor that you understand the method and not just the button clicks.",
+"It opens a faster start in real lab sessions, and shows initiative when you apply for placements or project supervision."
+],
+"assay": [
+"You can say what each major method measures, how it can go wrong and which control would catch the error.",
+"Your method notes, with errors and controls listed, give a lecturer or lab supervisor clear evidence of real understanding.",
+"It opens bench work in research, clinical and industrial labs, and helps with troubleshooting questions in practical exams and interviews."
+],
+"clinchem": [
+"You can link a liver, kidney, glucose or lipid result to what it suggests and what might mislead it.",
+"Your five test summary, with causes of false results, is a study sheet that a lecturer or pathology scientist can check.",
+"It opens hospital laboratory placements and chemical pathology study, where interpreting results carefully matters as much as running them."
+],
+"foodchem": [
+"You can work through the steps of proximate analysis and calculate moisture, ash, protein, fat and fibre from raw readings.",
+"Your worked example shows each calculation clearly, so a supervisor can follow it from sample weight to final percentage.",
+"It opens food and drink lab placements, quality control tasks and nutrition related project topics."
+],
+"regs": [
+"You can tell which Nigerian regulator covers a product or test, and what registration a first job might ask about.",
+"Your written note for your target field shows employers and supervisors that you have researched how the industry is controlled.",
+"It opens sharper placement choices and interview answers, and saves you from applying to fields that do not fit your plans."
+],
+"intern": [
+"You can pick a SIWES placement deliberately, with a shortlist and contacts, while many classmates take whatever is left.",
+"Your list of five organisations and the emails you sent show a supervisor or department that you planned early.",
+"It opens placements closer to your target field, and real supervisors who may later write you a useful reference."
+],
+"cv": [
+"You can present your methods, software and projects on one page so that a recruiter finds them in seconds.",
+"Your one page CV and matching LinkedIn profile give recruiters and lecturers something consistent and easy to check.",
+"It opens placement applications, graduate job boards and recommendation requests, because people can see exactly what you are able to do."
+],
+"network": [
+"You can ask working biochemists sharp questions and learn what their jobs involve day to day.",
+"Your notes from three short conversations show real, recent information about a career path, not guesses from course outlines.",
+"It opens introductions to placement supervisors, referrals and honest advice before you commit to a field or postgraduate route."
+],
+"grad": [
+"You can compare postgraduate programmes side by side, with deadlines, grade requirements and documents, long before applications close.",
+"Your programme table shows a referee or supervisor that your plan is realistic and that you know what to prepare.",
+"It opens MSc and scholarship applications submitted on time, with referees and documents ready rather than arranged in a rush."
+],
+"pxl": [
+"You can turn raw practical readings into clean tables with formulas and charts while most classmates still copy numbers by hand.",
+"You can show a rebuilt practical report table with working formulas and a labelled chart that a lecturer can open and check.",
+"This opens up data entry and reporting tasks during SIWES, and makes your final-year project results easier to organise and present."
+],
+"pstats": [
+"You can pick a suitable test for two groups and explain what a p-value does and does not tell you.",
+"You can show a short analysis of your own practical data, with the test named, the result stated and the reasoning written out.",
+"This opens up a calmer final-year project defence, and gives you a base for research assistant work and postgraduate study."
+],
+"pprism": [
+"You can plot group means with error bars and run a post-test in Prism, while many classmates only use default Excel charts.",
+"You can show a publication-style figure from your own practical data, with the correct test noted underneath for a supervisor to review.",
+"This opens up research assistant tasks in university labs that already use Prism, and helps you prepare figures for a thesis."
+],
+"pr": [
+"You can load a dataset, clean it and plot it with code, so your analysis can be repeated exactly by anyone.",
+"You can show a saved script and a plot made from your own dataset, which a supervisor can rerun and inspect.",
+"This opens up remote data tasks, research assistant work and postgraduate programmes where a script is expected rather than a spreadsheet."
+],
+"plit": [
+"You can search PubMed for your topic and judge quickly what each paper actually found, instead of reading everything from start to end.",
+"You can show a short list of recent papers on your project topic, each with two lines summarising the finding.",
+"This opens up a stronger literature review for your final-year project, and a firmer footing for postgraduate applications and research meetings."
+],
+"pzot": [
+"You can collect papers in Zotero and produce a correctly formatted bibliography in minutes, while classmates retype references by hand.",
+"You can show a tidy library of sources and a bibliography in your department's citation style, ready for a supervisor to check.",
+"This opens up smoother project and thesis writing, with fewer citation corrections and more time left for the actual science."
+],
+"pecg": [
+"You can place the twelve leads correctly and record a clean resting ECG, a hands-on skill many classmates have only seen on slides.",
+"You can show a set of recorded or practised traces, each labelled with the rhythm you named and your reasons.",
+"This opens up SIWES placements in cardiac or cardiology units, and supports later work in cardiac physiology testing as a trainee."
+],
+"pspiro": [
+"You can explain FEV1, FVC and the ratio, and tell whether a breathing effort was good enough to trust.",
+"You can show interpreted sample spirometry reports, with each value explained in plain words and the effort quality commented on.",
+"This opens up SIWES placements in lung function or respiratory units, and supports measurement work in clinics and research studies."
+],
+"pvitals": [
+"You can choose the right cuff size, position a person properly and record blood pressure that agrees with a digital monitor.",
+"You can show a table of readings from classmates, compared with a digital monitor, with the technique you used written beside it.",
+"This opens up clinic and hospital placements where vital signs are taken first, and supports data collection in research projects."
+],
+"peeg": [
+"You can name the main brainwave bands and explain which state each one reflects, before you ever touch the equipment.",
+"You can show a one-page matching chart of wave bands, their frequencies and states, explained in your own words.",
+"This opens up observation visits to neurophysiology units, and helps you follow what staff are doing during a recording session."
+],
+"panimal": [
+"You can apply the ARRIVE items to a study design and explain humane handling, which many classmates have never had to do.",
+"You can show a marked checklist of ARRIVE items for your own project, with a note on how each will be met.",
+"This opens up animal house work in university labs, and makes a project proposal easier for an ethics committee to review."
+],
+"psafe": [
+"You can handle blood samples, sharps and waste in the correct order, and explain why each step matters to a supervisor.",
+"You can show a one-page handling checklist you wrote yourself and compared against your own lab's written rules.",
+"This opens up hospital and diagnostic lab placements, where supervisors prefer trainees who handle samples safely, and gives you a clear interview answer."
+],
+"pcalc": [
+"You can work out dilutions, molarity and unit conversions correctly, so your solutions are right before the experiment starts.",
+"You can show worked calculation pages and a dilution series you prepared, with every step written out for checking.",
+"This opens up bench tasks in research labs and diagnostic units, where preparing solutions is often given to trainees first."
+],
+"pcvresp": [
+"You can explain cardiac output, gas exchange and blood pressure control from memory, with pressure and volume curves drawn by hand.",
+"You can show your own hand-drawn cardiac cycle diagram, checked against lecture notes, that a lecturer can quiz you on.",
+"This opens up clinical physiology placements and interviews, and gives you a solid base for cardiorespiratory research projects."
+],
+"pneuro": [
+"You can explain an action potential, a synapse and a reflex step by step without reading from notes.",
+"You can show a short written or spoken explanation with the gaps you found and fixed, which a lecturer can test.",
+"This opens up neurophysiology placements and research projects, where you need to understand the signals before interpreting them."
+],
+"pendo": [
+"You can trace how insulin, glucagon and thyroid hormones regulate each other, and explain what happens when a loop fails.",
+"You can show feedback loop diagrams drawn from memory, covering glucose control and the thyroid axis, with each arrow explained.",
+"This opens up placements in diabetes, thyroid or fertility testing units, and supports projects on metabolic health."
+],
+"ppharm": [
+"You can follow one drug through absorption, distribution, metabolism and excretion, and explain why dose and timing matter.",
+"You can show a worked example of a familiar drug traced through all four steps, with each stage in plain words.",
+"This opens up pharmaceutical and research laboratory roles, and prepares you for postgraduate study in pharmacology or related areas."
+],
+"pex": [
+"You can estimate maximum heart rate, set training zones and explain which energy system a sprint and a long run rely on.",
+"You can show your own zone chart and a short written comparison of energy systems that a coach or lecturer can review.",
+"This opens up gym, sports club and rehabilitation placements, and supports fitness testing projects with clear, measurable outcomes."
+],
+"pdesign": [
+"You can design a study with a clear question, groups, sample size, outcome and ethics step, not just a topic.",
+"You can show a one-page project design that a supervisor can mark up before you collect any data.",
+"This opens up stronger final-year projects, research assistant applications and MSc proposals, which all begin with a sound design."
+],
+"pcv": [
+"You can present your equipment skills, software and projects on one clean page, while many classmates send a long list of courses.",
+"You can show a one-page CV and a matching LinkedIn profile that recruiters can scan in under a minute.",
+"This opens up SIWES and internship applications, where a reader decides quickly who gets a reply."
+],
+"pwrite": [
+"You can write an abstract in 150 words that states the question, method, result and meaning clearly.",
+"You can show a rewritten abstract from your own practical report, which a lecturer can compare with your first draft.",
+"This opens up clearer project reports, and supports applications for research posts and postgraduate study where writing samples are read."
+],
+"pbls": [
+"You can respond calmly to a collapse or cardiac arrest using trained first aid and CPR steps, which most classmates have not practised.",
+"You can show a course certificate from a training provider, listed on your CV with the date and provider named.",
+"This opens up gym, clinic and sports placements where staff must be able to respond, and makes your CV more concrete."
+],
+"psiwes": [
+"You can target the right physiology-related placements early and approach them with a CV, while others wait for a posting.",
+"You can show a list of five places you contacted, with the emails sent and any replies you received.",
+"This opens up SIWES placements in hospital units, diagnostic centres or research institutes, and the first working contacts that come with them."
+],
+"pnet": [
+"You can ask working physiologists good questions and learn what a normal day involves, so your plans rest on real information.",
+"You can show a short set of interview notes from lecturers, alumni and clinic or lab staff, with what you learned from each.",
+"This opens up introductions to placements, project supervisors and possible career paths, often through people who already know your name."
+],
+"ppost": [
+"You can compare postgraduate programmes, entry requirements and deadlines, and name a supervisor whose work matches your interest.",
+"You can show a plan listing three programmes, their requirements and dates, and one supervisor, ready to discuss with a lecturer.",
+"This opens up MSc or PhD applications that are prepared early, with a project idea and a supervisor to approach."
+],
+"psales": [
+"You can explain what a health or lab product does in plain words and make a clear one-minute pitch to a buyer.",
+"You can show a written pitch for one product, such as a glucometer, that a clinic manager or lecturer can judge.",
+"This opens up sales and technical support roles with diagnostics, pharmaceutical and equipment companies, where science knowledge helps you explain products honestly."
+],
+"so-excel": [
+"You can turn a messy pile of survey answers into clean tables, formulas and a pivot table while classmates still count by hand.",
+"You can show a tidy spreadsheet with ten cleaned responses, a pivot table and one chart that makes a clear pattern visible.",
+"You can take on data entry and summary tasks in a placement, an NGO office, an HR team or a research firm."
+],
+"so-stats": [
+"You can pick a suitable test for comparing two groups and explain in plain words what a p value says.",
+"You can show a short report comparing two groups in a small dataset, with the test you chose and why.",
+"You can read the results sections of journal papers and reports with confidence, and handle the analysis chapter of your final year project."
+],
+"so-jamovi": [
+"You can run a crosstab and chi square test yourself on real data, instead of only describing what numbers might mean.",
+"You can show an output file from jamovi with your tables and test results, plus a few lines reading them correctly.",
+"You can help a lecturer, supervisor or research team with analysis tasks, and it gives you a free base for postgraduate methods courses."
+],
+"so-kobo": [
+"You can build a mobile survey, test it on a phone and export the answers, which most classmates have never done.",
+"You can show a working ten question KoboToolbox form and the exported results file from your own test responses.",
+"You can join field data collection work with NGOs or research firms, and run the data side of a class or project survey."
+],
+"so-qual": [
+"You can interview people, read transcripts closely and sort what they said into themes, rather than just quoting a few lines.",
+"You can show two transcripts with coded extracts and a short list of themes, each backed by quotes from your interviews.",
+"You can assist on evaluation or qualitative research teams, and you are better prepared to analyse the interviews in your own project."
+],
+"so-vis": [
+"You can turn a dull table or confusing chart into one clear picture with a plain title and honest labels.",
+"You can show a before and after version of a published chart, so anyone can see your improvements at a glance.",
+"You can make charts for reports, slides and social posts in a communications, research or programme team, and for your project defence."
+],
+"so-design": [
+"You can plan a study properly, choosing a sample, a method and an ethics safeguard before collecting anything, which many students leave to chance.",
+"You can show a one page study design with your question, sample, method and a named ethical risk and how you would handle it.",
+"You can write a stronger proposal for your final year project, and you are ready for research assistant work and postgraduate applications."
+],
+"so-data": [
+"You can find trusted Nigerian and African data quickly and tell how each source defines the same indicator.",
+"You can show a comparison of one indicator, such as youth unemployment, across three sources, with notes on where they differ.",
+"You can support policy, NGO or media work that needs evidence fast, and build a solid background chapter for your project."
+],
+"so-me": [
+"You can break a programme into a goal, indicators and a plan for collecting data, using the language funders expect.",
+"You can show a short write up of a real programme with its goal, three indicators and how each would be measured.",
+"You can help an M and E officer or programme team in an internship, and it supports later study in evaluation."
+],
+"so-dev": [
+"You can follow and join conversations about needs assessment, accountability, protection and the project cycle, where others feel lost in the jargon.",
+"You can show a completion of a free introductory course and your own list of five new terms explained in plain language.",
+"You can walk into an NGO or agency interview or volunteering role already knowing how aid programmes are usually organised."
+],
+"so-safe": [
+"You can explain consent, confidentiality and reporting steps in plain language, and spot when a situation must be passed to the right person.",
+"You can show a course completion and a short note listing the reporting steps it taught, written in your own words.",
+"You can answer safeguarding questions in interviews with more confidence, and it helps you be considered for work and volunteering with communities and children."
+],
+"so-policy": [
+"You can turn evidence into a two page brief with a problem, proof and a clear recommendation that a busy reader will finish.",
+"You can show a written policy brief on a local issue, a piece that lecturers and employers can read in minutes.",
+"You can help with briefing work at a ministry, think tank or advocacy group, and it sharpens your writing for postgraduate study."
+],
+"so-hr": [
+"You can plan a recruitment process from advertising to shortlisting and interview questions, using what a job description asks for.",
+"You can show a recruitment plan built from a real sample job description, ready to discuss in an interview.",
+"You can support an HR team with hiring and onboarding tasks during a placement or volunteering, and start working towards a professional HR route."
+],
+"so-justice": [
+"You can explain in plain language what the Child's Rights Act, the VAPP Act and the ACJA cover and who enforces them.",
+"You can show a one page summary of the three laws, written clearly enough for a non lawyer to follow.",
+"You can take part more usefully in welfare, security and justice placements, while knowing when to refer a case to legal professionals."
+],
+"so-lit": [
+"You can find strong sources on your topic in Google Scholar and AJOL and keep them organised from the start.",
+"You can show a Zotero library of ten relevant sources, each with a one line note on what it says.",
+"You can start your literature review early and with ease, and the same habit carries into scholarship and postgraduate applications."
+],
+"so-write": [
+"You can write a clear executive summary in 200 plain words, which many classmates find hard to do.",
+"You can show a rewritten report summary and a stronger introduction from your own essay, side by side with the originals.",
+"You can take on report and proposal drafting in a placement, freelance writing tasks, and the writing of your own project."
+],
+"so-media": [
+"You can explain a social issue so that a general reader understands it, without academic jargon.",
+"You can show a published or submitted 600 word explainer that you wrote and sent to a campus or student outlet.",
+"You can apply for communications, content or advocacy tasks with real writing samples, and build a public name in your field."
+],
+"so-intern": [
+"You can approach organisations directly and ask for a placement, rather than waiting for your NYSC posting to decide your experience.",
+"You can show a list of five target organisations with a named contact and the short request you sent to each.",
+"You can line up internships, volunteering and an NYSC placement that fit your field, long before the season begins."
+],
+"so-cv": [
+"You can present your methods, software skills and projects on one page in the order that recruiters scan.",
+"You can show a one page CV and a matching LinkedIn profile that anyone can check in a minute.",
+"You can apply for internships, jobs and scholarships with a ready profile, and be found by recruiters on job boards."
+],
+"so-network": [
+"You can ask lecturers, alumni and past interns smart questions in short conversations and learn what the work is really like.",
+"You can show notes from three conversations, with the questions you asked and what you learned from each answer.",
+"You can get advice, introductions and leads to placements from people who already know your name and your interests."
+],
+"so-grad": [
+"You can compare postgraduate programmes and scholarships by deadline, grade requirement and documents, so you plan a year ahead.",
+"You can show a table of five programmes with each deadline, grade requirement and the documents you still need to prepare.",
+"You can apply for an MSc or a scholarship on time, with referees and documents ready, and keep research and teaching paths open."
+]
+}
