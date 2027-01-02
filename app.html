@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ofcourse-theme')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OfCourse: career guides and skills roadmaps for Nigerian students</title>
 <meta name="description" content="Free field guides, skills roadmaps, quizzes and interview prep for Nigerian university students. See what graduates really do and start building skills this week.">
@@ -16,8 +16,7 @@
 /* Layout: single-column app shell, sticky header, bottom tabs on phones. Motif: a reaction energy profile; orange is the catalysed path, and every finished skill lowers it. */
 :root{--bg:#F2F6F4;--surface:#fff;--ink:#0F1F1D;--muted:#52645F;--line:#D5E0DC;--teal:#0B6B63;--tealsoft:#DDEFEB;--accent:#C2410C;--on-accent:#fff;
 --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1413;--surface:#121E1C;--ink:#E6F0ED;--muted:#9DB3AD;--line:#24352F;--teal:#4FC3B5;--tealsoft:#15302C;--accent:#FF8A3D;--on-accent:#1A0E05;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1413;--surface:#121E1C;--ink:#E6F0ED;--muted:#9DB3AD;--line:#24352F;--teal:#4FC3B5;--tealsoft:#15302C;--accent:#FF8A3D;--on-accent:#1A0E05;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#14201F;--surface:#1F2F2D;--ink:#F3F8F6;--muted:#BCCEC9;--line:#3A4F4B;--teal:#63D2C2;--tealsoft:#24423D;--accent:#FF8A3D;--on-accent:#1A0E05;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body);-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -405,9 +404,9 @@ function vQuiz(){
 function vSkills(){return vPlan()}
 function vPlan(){
   var f=S.target&&fMap[S.target];
-  if(!f){return '<span class="lbl">My plan</span><h1 style="margin:10px 0 0">Choose a target field</h1><p class="lead">Your plan tracks the skills for one field at a time. Pick a field below, or take the quiz first.</p><div class="row" style="margin-top:18px"><a class="btn pri" href="#quiz">Find my field</a></div><div class="fgrid" style="margin-top:26px">'+FIELDS.map(function(x){return '<div class="fc"><h3>'+x.name+'</h3><p>'+x.tag+'</p><div class="row" style="margin-top:4px"><button class="btn sm pri" data-target="'+x.id+'" aria-pressed="false">Set as target</button><a class="btn sm" href="#field-'+x.id+'">Read</a></div></div>'}).join('')+'</div>'+foot()}
+  if(!f){return '<span class="lbl">Roadmap</span><h1 style="margin:10px 0 0">Choose a target field</h1><p class="lead">Your plan tracks the skills for one field at a time. Pick a field below, or take the quiz first.</p><div class="row" style="margin-top:18px"><a class="btn pri" href="#quiz">Find my field</a></div><div class="fgrid" style="margin-top:26px">'+FIELDS.map(function(x){return '<div class="fc"><h3>'+x.name+'</h3><p>'+x.tag+'</p><div class="row" style="margin-top:4px"><button class="btn sm pri" data-target="'+x.id+'" aria-pressed="false">Set as target</button><a class="btn sm" href="#field-'+x.id+'">Read</a></div></div>'}).join('')+'</div>'+foot()}
   var r=ready(f),ns=nextSkill(f);
-  return '<span class="lbl">My plan</span><h1 style="margin:10px 0 0">'+f.name+'</h1><section class="fhead" style="margin-top:20px"><div class="panel"><span class="lbl">Readiness</span><div class="big" style="margin:6px 0 10px">'+pct(r)+'%</div><div class="bar" aria-hidden="true"><i style="width:'+pct(r)+'%"></i></div>'+
+  return '<span class="lbl">Roadmap</span><h1 style="margin:10px 0 0">'+f.name+'</h1><section class="fhead" style="margin-top:20px"><div class="panel"><span class="lbl">Readiness</span><div class="big" style="margin:6px 0 10px">'+pct(r)+'%</div><div class="bar" aria-hidden="true"><i style="width:'+pct(r)+'%"></i></div>'+
   '<p style="margin-top:12px">'+(ns?'<b>Next up:</b> '+sMap[ns].title+' (about '+sMap[ns].hrs+' h).':'<b>Every skill for this field is done.</b> Talk to someone working in it, and start applying.')+'</p><p class="mut" style="margin-top:6px">'+doneCount()+' of '+SKILLS.length+' skills done across the whole library.</p></div>'+
   '<div class="panel" style="padding:14px 14px 12px">'+eg(r,false)+LEGEND+'</div></section>'+
   '<section class="sec"><h2>Your road map</h2><p class="mut" style="margin:-6px 0 4px">Finish each skill to open the next one.</p>'+roadmap(f)+'</section>'+
@@ -430,7 +429,7 @@ function draw(){
   else {html=vHome();base="home"}
   app.innerHTML=html;
   document.querySelectorAll("[data-r]").forEach(function(a){if(a.dataset.r===base)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  var t=h.indexOf("field-")===0&&fMap[h.slice(6)]?fMap[h.slice(6)].name:({quiz:"Find my field",skills:"Skills",plan:"My plan",fields:"Fields"})[h];
+  var t=h.indexOf("field-")===0&&fMap[h.slice(6)]?fMap[h.slice(6)].name:({quiz:"Find my field",skills:"Skills",plan:"Roadmap",fields:"Fields"})[h];
   document.title=t?t+" · OfCourse":"OfCourse: career guides and skills roadmaps for Nigerian students";
 }
 function render(keep){

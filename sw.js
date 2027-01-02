@@ -1,8 +1,8 @@
 /* OfCourse service worker: opens fast and works offline on weak mobile data.
    Pages: network first (3.5 s), then the saved copy. Everything else: saved copy first, refreshed quietly in the background.
    Account and sync calls (Supabase) are never touched. */
-var V='oc-v1';
-var CORE=['index.html','app.html','theme.css','premium.css','gamify.js','extras.js','extras-physio.js','auth.js','cv.js','story.js','learn.js','quiz.js','scope.js','landing.js','coursemap.js','coursenav.js','gate.js','skillplus.js','edge.json','share.js','remind.js','courses/index.json','quizbank.json','quizbank-physio.json','courses/sociology.quizbank.json','certificate.js','fonts/fonts.css','fonts/bricolage-grotesque.woff','fonts/hanken-grotesk.woff','fonts/ibm-plex-mono.woff','fonts/sora.woff','fonts/plus-jakarta-sans.woff','fonts/cormorant-garamond.woff','fonts/cormorant-garamond-italic.woff','fonts/outfit.woff','fonts/pinyon-script.woff','manifest.json','icon-192.png','favicon-32.png'];
+var V='oc-v2';
+var CORE=['index.html','app.html','theme.css','premium.css','gamify.js','extras.js','extras-physio.js','auth.js','cv.js','story.js','learn.js','quiz.js','scope.js','landing.js','coursemap.js','coursenav.js','gate.js','ui.js','skillplus.js','edge.json','share.js','remind.js','courses/index.json','quizbank.json','quizbank-physio.json','courses/sociology.quizbank.json','certificate.js','fonts/fonts.css','fonts/bricolage-grotesque.woff','fonts/hanken-grotesk.woff','fonts/ibm-plex-mono.woff','fonts/sora.woff','fonts/plus-jakarta-sans.woff','fonts/cormorant-garamond.woff','fonts/cormorant-garamond-italic.woff','fonts/outfit.woff','fonts/pinyon-script.woff','manifest.json','icon-192.png','favicon-32.png'];
 var EXT=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//;
 function put(c,u){return fetch(u).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}
 self.addEventListener('install',function(e){

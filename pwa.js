@@ -42,6 +42,7 @@ function css(){
   '.pwa-r{display:flex;gap:8px;justify-content:flex-end}.pwa button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer;border:1.5px solid var(--line,#D5E0DC);background:transparent;color:var(--ink,#0F1F1D)}'+
   '.pwa button.pri{background:var(--teal,#0B6B63);border-color:var(--teal,#0B6B63);color:#fff}'+
   '.pwa-t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:900;background:#0F1F1D;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;max-width:86vw;text-align:center}'+
+  '@media print{.pwa,.pwa-t,#oc-at,#oc-t{display:none!important}}'+
   '@keyframes pwain{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.pwa{animation:none}}';
   document.head.appendChild(s);
 }
@@ -52,8 +53,9 @@ function body(){
   if(ios)return{h:'Install OfCourse',t:'Tap the Share button, then Add to Home Screen. It opens fast, works offline and uses less data.'};
   return{h:'Install OfCourse',t:'Open your browser menu and tap Install app or Add to Home Screen. It works offline and uses less data.'};
 }
-function show(){
-  if(banner||!want())return;
+function used(){try{return Object.keys(window.OC.S().done||{}).length>0}catch(e){return false}}
+function show(asked){
+  if(banner||!want()||(asked!==true&&!used()))return;
   var b=body();mode=deferred?'p':'m';
   banner=document.createElement('div');banner.className='pwa';banner.setAttribute('role','dialog');banner.setAttribute('aria-label','Install OfCourse');
   banner.innerHTML='<b></b><p></p><div class="pwa-r"><button data-pwa="no">Not now</button>'+(b.go?'<button class="pri" data-pwa="go"></button>':'')+'</div>';
@@ -76,7 +78,7 @@ window.addEventListener('appinstalled',function(){var s=st();s.done=1;save(s);hi
 var tt=null;function toast(m){var t=document.querySelector('.pwa-t');if(!t){t=document.createElement('div');t.className='pwa-t';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(function(){t.remove()},3500)}
 window.addEventListener('offline',function(){toast('You are offline. Your progress is saved on this device.')});
 window.addEventListener('online',function(){toast('Back online.')});
-window.OCPwa={install:function(){st().done=0;var s=st();s.done=0;s.n=0;save(s);show()}};
+window.OCPwa={install:function(){st().done=0;var s=st();s.done=0;s.n=0;save(s);show(true)}};
 function boot(){head();css();sw();if(want())timer=setTimeout(show,WAITMS)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

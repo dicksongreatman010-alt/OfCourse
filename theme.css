@@ -1,6 +1,5 @@
-:root{--bg:#F6F8F7;--surface:#fff;--ink:#0E1B1A;--muted:#4D605C;--line:#DAE3E0;--teal:#0A5F59;--tealsoft:#E2F0ED;--accent:#C2410C;--on-accent:#fff;--display:'Sora',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--sh:0 1px 2px rgba(10,40,36,.05),0 12px 32px -16px rgba(10,40,36,.2)}
-@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--bg:#0A1211;--surface:#101C1A;--ink:#E8F1EE;--muted:#9AB0AA;--line:#223430;--teal:#4CC2B3;--tealsoft:#12302B;--accent:#FF8A3D;--on-accent:#1A0E05;--sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.55)}}
-:root[data-theme='dark']{--bg:#0A1211;--surface:#101C1A;--ink:#E8F1EE;--muted:#9AB0AA;--line:#223430;--teal:#4CC2B3;--tealsoft:#12302B;--accent:#FF8A3D;--on-accent:#1A0E05;--sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.55)}
+:root{--bg:#FBF9F4;--surface:#fff;--ink:#14120F;--muted:#55605D;--line:#DCD6C9;--teal:#0B6B63;--tealsoft:#E2F0ED;--accent:#B9430B;--on-accent:#fff;--display:'Sora',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--sh:0 1px 2px rgba(10,40,36,.05),0 12px 32px -16px rgba(10,40,36,.2)}
+:root[data-theme='dark']{color-scheme:dark;--bg:#14201F;--surface:#1F2F2D;--ink:#F3F8F6;--muted:#BCCEC9;--line:#3A4F4B;--teal:#63D2C2;--tealsoft:#24423D;--accent:#FF8A3D;--on-accent:#1A0E05;--sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.55)}
 body{font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:700;letter-spacing:-.03em}
 h2{font-size:1.7rem}h3{font-size:1.12rem}
@@ -31,7 +30,6 @@ h2{font-size:1.7rem}h3{font-size:1.12rem}
 .hero .lbl{color:#9ED9CF}
 .hero .btn:not(.pri){border-color:rgba(255,255,255,.55);color:#fff}
 .hero .btn:not(.pri):hover{background:rgba(255,255,255,.12)}
-@media (prefers-color-scheme:dark){:root:not([data-theme='light']) .hero{background:linear-gradient(140deg,#0B2926,#103430);border:1px solid var(--line);box-shadow:none}}
 :root[data-theme='dark'] .hero{background:linear-gradient(140deg,#0B2926,#103430);border:1px solid var(--line);box-shadow:none}
 .cvd h1{font-size:1.8rem}
 #st{margin-top:56px}

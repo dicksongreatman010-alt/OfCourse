@@ -4,6 +4,7 @@
 var SB_URL='https://oacpyrlihpplfqbqmvxk.supabase.co';
 var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hY3B5cmxpaHBwbGZxYnFtdnhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDQ0NTUsImV4cCI6MjExMzg4MDQ1NX0.AuiZ4yiUUZN4P8FHwHYE1ROWJB4Jh4mHoTyliEPhncg';
 var LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+var GID='367754980708-8vjfrrljhc5aitqi60b3ubev006505d7.apps.googleusercontent.com';
 var AK='biochem-catalyst-v1',GK='ofcourse-gamify-v1',XK='ofcourse-extras-v1',RK='ofcourse-rank-v1',MK='ofcourse-sync-v1';
 var WATCH={};WATCH[AK]=1;WATCH[GK]=1;WATCH[XK]=1;WATCH[RK]=1;
 var rawSet=Storage.prototype.setItem,applying=false;
@@ -178,7 +179,36 @@ function header(){
 function card(title,body){
   return '<div class="oc-card"><div class="oc-h"><h3 id="oc-mt">'+title+'</h3>'+(gated()?'':'<button class="oc-x" data-oa="close" aria-label="Close">&times;</button>')+'</div>'+body+'</div>';
 }
+function gform(){return gated()?document.getElementById('oc-gate-form'):null}
+function gateHtml(){
+  if(!sb&&!libFail)return '<p class="mut">Loading sign-in\u2026</p>';
+  if(libFail||!sb)return '<p class="mut" style="margin-bottom:14px">Connect to the internet to sign in the first time.</p><button class="btn pri" type="button" data-oa="reload">Try again</button>';
+  var err=ui.err?'<p class="oc-err" role="alert">'+esc(ui.err)+'</p>':'';
+  if(ui.step==='code')return '<form data-f="code" novalidate><p class="mut" style="margin-bottom:12px">'+esc(ui.msg)+'</p><label class="lbl" for="oc-code">Code from your email</label><input id="oc-code" class="oc-in" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required>'+err+'<button class="btn pri" type="submit" style="margin-top:14px"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Checking\u2026':'Sign in')+'</button></form><button class="oc-alt" type="button" data-oa="resend">'+(ui.cool>0?'Send again in '+ui.cool+'s':'Send a new code')+'</button> <button class="oc-alt" type="button" data-oa="back">Change email</button>';
+  return '<div id="oc-gis" class="oc-gis"><button class="btn pri" type="button" data-oa="google">Continue with Google</button></div><button class="oc-alt" id="oc-galt" type="button" data-oa="google" hidden>Google button not working? Try this</button><p class="mut" style="margin:14px 0">or use your email</p><form data-f="email" novalidate><label class="lbl" for="oc-email">Email address</label><input id="oc-email" class="oc-in" type="email" autocomplete="email" required value="'+esc(ui.email)+'">'+err+'<button class="btn" type="submit" style="margin-top:12px"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending\u2026':'Email me a code')+'</button></form>';
+}
+/* Google's own button keeps the sign-in on ofcourse.com.ng, so Google names this site rather than the database. */
+var gisP=null;
+function gis(){if(window.google&&window.google.accounts)return Promise.resolve();if(!gisP)gisP=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=function(){gisP=null;s.remove();no()};document.head.appendChild(s)});return gisP}
+async function mountGoogle(){
+  if(!window.crypto||!crypto.subtle)return;
+  try{await gis()}catch(e){return}
+  var raw=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(24)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
+  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+  var hash=Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
+  var el=document.getElementById('oc-gis');if(!el||el.getAttribute('data-done')||!window.google)return;
+  el.setAttribute('data-done','1');
+  window.google.accounts.id.initialize({client_id:GID,nonce:hash,callback:function(r){idToken(r.credential,raw)}});
+  var w=Math.max(220,Math.min(400,el.clientWidth||320));el.innerHTML='';
+  window.google.accounts.id.renderButton(el,{theme:document.documentElement.getAttribute('data-theme')==='dark'?'filled_black':'outline',size:'large',text:'continue_with',shape:'pill',width:w});
+  var alt=document.getElementById('oc-galt');if(alt)alt.hidden=false;
+}
+async function idToken(token,raw){
+  var r;try{r=await sb.auth.signInWithIdToken({provider:'google',token:token,nonce:raw})}catch(e){r={error:e}}
+  if(r.error){ui.err='Google sign-in did not go through. Use your email, or try the other Google link.';mrender()}
+}
 function mhtml(){
+  if(gform())return gateHtml();
   if(!sb&&!libFail)return card('Sign in','<p class="mut">Loading…</p>');
   if(libFail||!sb)return card('Sign-in unavailable','<p class="mut">We could not reach the sign-in service. Your progress is still saved on this device.</p><div class="row" style="margin-top:14px"><button class="btn sm" data-oa="close">Close</button></div>');
   if(user)return card('Your account','<p>Signed in as <b>'+esc(user.email||'')+'</b></p><p class="mut" id="oc-st" style="margin:6px 0 14px">'+esc(status||'Synced')+'</p><p class="mut" style="font-size:.88rem;margin-bottom:14px">Your skills, streaks, badges and projects are saved to your account and follow you to other devices.</p>'+devHtml()+'<div class="row"><button class="btn sm pri" data-oa="sync">Sync now</button><button class="btn sm" data-oa="out">Sign out</button></div>');
@@ -186,26 +216,31 @@ function mhtml(){
   if(ui.step==='code')return card('Enter your code','<form data-f="code" novalidate><p class="mut" style="margin-bottom:12px">'+esc(ui.msg)+'</p><label class="lbl" for="oc-code">Code from your email</label><input id="oc-code" class="oc-in" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required placeholder="123456">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Checking…':'Verify and sign in')+'</button></div><div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-oa="resend"'+(ui.cool>0||ui.busy?' disabled':'')+'>'+(ui.cool>0?'Resend in '+ui.cool+'s':'Resend code')+'</button><button class="btn sm" type="button" data-oa="back">Change email</button></div></form>');
   return card(gated()?'Sign in to continue':'Save your progress','<button class="btn pri" type="button" data-oa="google" style="width:100%">Continue with Google</button><p class="mut" style="text-align:center;margin:12px 0">or use your email</p><form data-f="email" novalidate><p class="mut" style="margin-bottom:12px">Sign in to keep your skills, streaks and projects on every device.'+(gated()?'':' You can keep using OfCourse without an account.')+'</p><label class="lbl" for="oc-email">Email</label><input id="oc-email" class="oc-in" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="'+esc(ui.email)+'">'+err+'<div class="row" style="margin-top:14px"><button class="btn pri" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'Sending…':'Email me a code')+'</button></div><p class="mut" style="font-size:.8rem;margin-top:12px">We store your email and your progress, and nothing else. No password needed. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p></form>');
 }
+function bind(m){
+  if(m._oc)return;m._oc=1;
+  m.addEventListener('click',function(e){if(e.target===m&&m.id==='oc-m'){closeM();return}var t=e.target.closest('[data-oa]');if(t)act(t.dataset.oa)});
+  m.addEventListener('submit',function(e){e.preventDefault();var f=e.target.getAttribute('data-f');
+    if(f==='email'){var v=(document.getElementById('oc-email').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ui.err='Enter a valid email address.';mrender();return}sendCode(v)}
+    else if(f==='code'){var c=(document.getElementById('oc-code').value||'').replace(/\D/g,'');if(c.length<6){ui.err='Enter the code from the email.';mrender();return}verify(c)}});
+  m.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
+}
 function modal(){
   var m=document.getElementById('oc-m');
-  if(!m){m=document.createElement('div');m.id='oc-m';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','oc-mt');m.hidden=true;document.body.appendChild(m);
-    m.addEventListener('click',function(e){if(e.target===m){closeM();return}var t=e.target.closest('[data-oa]');if(t)act(t.dataset.oa)});
-    m.addEventListener('submit',function(e){e.preventDefault();var f=e.target.getAttribute('data-f');
-      if(f==='email'){var v=(document.getElementById('oc-email').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ui.err='Enter a valid email address.';mrender();return}sendCode(v)}
-      else if(f==='code'){var c=(document.getElementById('oc-code').value||'').replace(/\D/g,'');if(c.length<6){ui.err='Enter the code from the email.';mrender();return}verify(c)}});
-    m.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-  }
+  if(!m){m=document.createElement('div');m.id='oc-m';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','oc-mt');m.hidden=true;document.body.appendChild(m);bind(m)}
   return m;
 }
 function mrender(keepFocus){
   if(!ui.open)return;
-  var m=modal(),act=document.activeElement,id=act&&m.contains(act)?act.id:'',val=act&&act.value;
+  var g=gform(),m=g||modal(),act=document.activeElement,id=act&&m.contains(act)?act.id:'',val=act&&act.value;
+  if(g){bind(g);var om=document.getElementById('oc-m');if(om)om.hidden=true;var em=document.getElementById('oc-email');if(em&&ui.step==='email')ui.email=em.value}
   m.innerHTML=mhtml();
   if(keepFocus&&id){var e=document.getElementById(id);if(e){e.focus();if(val!==undefined&&e.tagName==='INPUT')e.value=val}}
-  else{var f=m.querySelector('input,button.btn.pri,button');if(f)f.focus()}
+  else if(!g){var f=m.querySelector('input,button.btn.pri,button');if(f)f.focus()}
+  else if(ui.step==='code'){var c=document.getElementById('oc-code');if(c)c.focus()}
+  if(document.getElementById('oc-gis'))mountGoogle();
 }
 window.OCAuthOpen=function(){openM()};
-function openM(){lastFocus=document.activeElement;ui.open=true;ui.err='';var m=modal();m.hidden=false;mrender()}
+function openM(){lastFocus=document.activeElement;var again=ui.open;ui.open=true;ui.err='';if(!gform())modal().hidden=false;mrender(again)}
 function closeM(){if(gated()&&ui.open)return;ui.open=false;var m=document.getElementById('oc-m');if(m)m.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function google(){if(!sb)return;sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}}).then(function(r){if(r&&r.error){ui.err='Google sign-in is not available right now. Use your email instead.';mrender()}})}
 function act(a){
@@ -214,6 +249,7 @@ function act(a){
   else if(a==='resend'){if(ui.cool<=0&&ui.email)sendCode(ui.email)}
   else if(a==='sync'){pull()}else if(a==='others'){signOthers()}
   else if(a==='google'){google()}
+  else if(a==='reload'){location.reload()}
   else if(a==='out'){sb.auth.signOut().then(function(){closeM();toast('Signed out.')})}
 }
 
@@ -238,6 +274,7 @@ function css(){
 /* ---------- boot ---------- */
 window.__ocMerge=mergeSnap;
 css();mountHeader();
+if(window.OCGateOn)openM();
 try{var pm=sessionStorage.getItem('oc-msg');if(pm){sessionStorage.removeItem('oc-msg');toast(pm)}}catch(e){}
 window.addEventListener('online',function(){if(user)pull()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&user&&Date.now()-lastPull>120000)pull()});
